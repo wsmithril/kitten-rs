@@ -1,0 +1,353 @@
+use super::{Command, add, costs, header, queue_buttons, split_row};
+use crate::{icons, model::BuildingTarget};
+use eframe::egui;
+use kitten_core::{
+    Action, ActivationChange, BuildAmount, Game, SaleAmount, TimeUpgrade,
+    content::{BuildingStage, Price, Purchase, VoidUpgrade},
+    queue::QueueTarget,
+};
+
+impl BuildingTarget {
+    fn count(self, game: &Game) -> i64 {
+        match self {
+            Self::Bonfire(id) => i64::from(game.count(id)),
+            Self::Space(id) => i64::from(game.item_count(id)),
+            Self::Time(id) => game.item_count(id.purchase()),
+        }
+    }
+
+    fn prices(self, game: &Game) -> Vec<Price> {
+        match self {
+            Self::Bonfire(id) => game.building_prices(id),
+            Self::Space(id) => game.space_building_prices(id),
+            Self::Time(id) => game.time_upgrade_prices(id),
+        }
+    }
+
+    fn purchase(self, amount: BuildAmount) -> Option<Action> {
+        match self {
+            Self::Bonfire(building) => Some(Action::BuildBatch { building, amount }),
+            Self::Space(building) => Some(Action::BuildSpace { building, amount }),
+            Self::Time(TimeUpgrade::VoidSpace(VoidUpgrade::UsedCryochambers)) => None,
+            Self::Time(upgrade) => Some(Action::BuildTime { upgrade, amount }),
+        }
+    }
+
+    fn can_purchase(self, game: &Game) -> bool {
+        match self {
+            Self::Bonfire(id) => game.building_purchase_check(id).is_ok(),
+            Self::Space(id) => game.space_building_purchase_check(id).is_ok(),
+            Self::Time(id) => game.time_upgrade_purchase_check(id).is_ok(),
+        }
+    }
+
+    fn sale(self, amount: SaleAmount) -> Option<Action> {
+        match self {
+            Self::Bonfire(building) => Some(Action::SellBatch { building, amount }),
+            Self::Space(building) => Some(Action::SellSpace { building, amount }),
+            Self::Time(_) => None,
+        }
+    }
+
+    fn queue_target(self) -> QueueTarget {
+        match self {
+            Self::Bonfire(id) => QueueTarget::Building(id),
+            Self::Space(id) => QueueTarget::Purchase(Purchase::Space(id)),
+            Self::Time(id) => QueueTarget::Purchase(id.purchase()),
+        }
+    }
+
+    fn has_controls(self, game: &Game) -> bool {
+        match self {
+            Self::Bonfire(id) => {
+                let state = &game.buildings[id];
+                game.building_togglable(id)
+                    || game.building_on_off_togglable(id)
+                    || state.automation.is_some()
+                    || [BuildingStage::Base, BuildingStage::Upgraded]
+                        .into_iter()
+                        .any(|stage| {
+                            id.definition().stages.get(stage.index()).is_some()
+                                && stage != state.stage
+                        })
+            }
+            Self::Space(id) => game.space_building_togglable(id),
+            Self::Time(id) => {
+                game.time_upgrade_togglable(id)
+                    || matches!(id, TimeUpgrade::Chronoforge(id) if game.items.chronoforge[id as usize].automation.is_some())
+            }
+        }
+    }
+}
+
+pub(super) fn show(
+    ui: &mut egui::Ui,
+    game: &Game,
+    target: BuildingTarget,
+    title: &str,
+    details: &str,
+    commands: &mut Vec<Command>,
+) {
+    let count = target.count(game);
+    let emblem = match target {
+        BuildingTarget::Bonfire(id) => icons::building(id, game.buildings[id].stage),
+        BuildingTarget::Space(id) => icons::space(id),
+        BuildingTarget::Time(id) => icons::time(id),
+    };
+    header(ui, title, details, &count.to_string(), Some(emblem), |ui| {
+        if target.has_controls(game) {
+            ui.menu_button("⚙", |ui| {
+                let before = commands.len();
+                controls(ui, game, target, commands);
+                if commands.len() > before {
+                    ui.close();
+                }
+            })
+            .response
+            .on_hover_text("Building controls");
+        }
+    });
+    let Some(one) = target.purchase(BuildAmount::Count(1)) else {
+        return;
+    };
+    let ready = target.can_purchase(game);
+    split_row(ui, 118.0, |left, right| {
+        add(left, commands, "+1", ready, one);
+        if let Some(all) = target.purchase(BuildAmount::All) {
+            add(left, commands, "+All", ready, all);
+        }
+        if let Some(all) = target.sale(SaleAmount::All) {
+            add(right, commands, "ALL", count > 0, all);
+        }
+        if let Some(one) = target.sale(SaleAmount::Count(1)) {
+            add(right, commands, "Sell 1", count > 0, one);
+        }
+    });
+    split_row(ui, 118.0, |left, right| {
+        costs(left, &target.prices(game));
+        queue_buttons(right, game, target.queue_target(), commands);
+    });
+}
+
+fn controls(ui: &mut egui::Ui, game: &Game, target: BuildingTarget, commands: &mut Vec<Command>) {
+    match target {
+        BuildingTarget::Bonfire(building) => {
+            let state = &game.buildings[building];
+            if game.building_togglable(building) || game.building_on_off_togglable(building) {
+                ui.label(format!("Active {} / {}", state.active, state.count));
+                add(
+                    ui,
+                    commands,
+                    "Toggle",
+                    state.count > 0,
+                    Action::Toggle(building),
+                );
+            }
+            if game.building_togglable(building) {
+                ui.horizontal(|ui| {
+                    for (label, change) in [
+                        ("−1", ActivationChange::Decrease(1)),
+                        ("+1", ActivationChange::Increase(1)),
+                        ("−25", ActivationChange::Decrease(25)),
+                        ("+25", ActivationChange::Increase(25)),
+                    ] {
+                        add(
+                            ui,
+                            commands,
+                            label,
+                            true,
+                            Action::ChangeBuildingActive { building, change },
+                        );
+                    }
+                });
+                ui.horizontal(|ui| {
+                    for (label, change) in [
+                        ("Disable all", ActivationChange::DisableAll),
+                        ("Enable all", ActivationChange::EnableAll),
+                    ] {
+                        add(
+                            ui,
+                            commands,
+                            label,
+                            true,
+                            Action::ChangeBuildingActive { building, change },
+                        );
+                    }
+                });
+            }
+            if let Some(enabled) = state.automation {
+                add(
+                    ui,
+                    commands,
+                    if enabled { "Auto: on" } else { "Auto: off" },
+                    true,
+                    Action::Automate(building),
+                );
+            }
+            for stage in [BuildingStage::Base, BuildingStage::Upgraded] {
+                if building.definition().stages.get(stage.index()).is_some() && stage != state.stage
+                {
+                    add(
+                        ui,
+                        commands,
+                        if stage == BuildingStage::Base {
+                            "Downgrade"
+                        } else {
+                            "Upgrade"
+                        },
+                        game.stage_change_check(building, stage).is_ok(),
+                        Action::SetStage { building, stage },
+                    );
+                }
+            }
+        }
+        BuildingTarget::Space(building) => {
+            let count = game.item_count(building);
+            let active = game.item_on(building);
+            if game.space_building_togglable(building) {
+                ui.label(format!("Active {active} / {count}"));
+                add(
+                    ui,
+                    commands,
+                    "Toggle",
+                    count > 0,
+                    Action::ToggleSpaceBuilding(building),
+                );
+                ui.horizontal(|ui| {
+                    add(
+                        ui,
+                        commands,
+                        "−1",
+                        active > 0,
+                        Action::ChangeSpaceActive {
+                            building,
+                            delta: -1,
+                        },
+                    );
+                    add(
+                        ui,
+                        commands,
+                        "+1",
+                        active < count,
+                        Action::ChangeSpaceActive { building, delta: 1 },
+                    );
+                });
+            }
+        }
+        BuildingTarget::Time(upgrade) => {
+            let count = game.item_count(upgrade.purchase());
+            let active = game.item_on(upgrade.purchase());
+            if game.time_upgrade_togglable(upgrade) {
+                ui.label(format!("Active {active} / {count}"));
+                add(
+                    ui,
+                    commands,
+                    "Toggle",
+                    count > 0,
+                    Action::ToggleTimeUpgrade(upgrade),
+                );
+                ui.horizontal(|ui| {
+                    add(
+                        ui,
+                        commands,
+                        "−1",
+                        active > 0,
+                        Action::ChangeTimeActive { upgrade, delta: -1 },
+                    );
+                    add(
+                        ui,
+                        commands,
+                        "+1",
+                        active < count,
+                        Action::ChangeTimeActive { upgrade, delta: 1 },
+                    );
+                });
+            }
+            if let TimeUpgrade::Chronoforge(id) = upgrade
+                && let Some(enabled) = game.items.chronoforge[id as usize].automation
+            {
+                add(
+                    ui,
+                    commands,
+                    if enabled { "Auto: on" } else { "Auto: off" },
+                    true,
+                    Action::AutomateTimeUpgrade(id),
+                );
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use kitten_core::content::{Building, ChronoforgeUpgrade, SpaceBuilding};
+
+    #[test]
+    fn building_card_actions_keep_their_explicit_quantities_and_domain() {
+        let bonfire = BuildingTarget::Bonfire(Building::Library);
+        assert!(matches!(
+            bonfire.purchase(BuildAmount::Count(1)),
+            Some(Action::BuildBatch {
+                building: Building::Library,
+                amount: BuildAmount::Count(1)
+            })
+        ));
+        assert!(matches!(
+            bonfire.sale(SaleAmount::Count(1)),
+            Some(Action::SellBatch {
+                building: Building::Library,
+                amount: SaleAmount::Count(1)
+            })
+        ));
+        assert_eq!(
+            bonfire.queue_target(),
+            QueueTarget::Building(Building::Library)
+        );
+        let space = BuildingTarget::Space(SpaceBuilding::MoonBase);
+        assert!(matches!(
+            space.purchase(BuildAmount::All),
+            Some(Action::BuildSpace {
+                building: SpaceBuilding::MoonBase,
+                amount: BuildAmount::All
+            })
+        ));
+        assert!(matches!(
+            space.sale(SaleAmount::All),
+            Some(Action::SellSpace {
+                building: SpaceBuilding::MoonBase,
+                amount: SaleAmount::All
+            })
+        ));
+        assert_eq!(
+            space.queue_target(),
+            QueueTarget::Purchase(Purchase::Space(SpaceBuilding::MoonBase))
+        );
+        let time = BuildingTarget::Time(TimeUpgrade::Chronoforge(ChronoforgeUpgrade::BlastFurnace));
+        assert!(matches!(
+            time.purchase(BuildAmount::Count(1)),
+            Some(Action::BuildTime {
+                amount: BuildAmount::Count(1),
+                ..
+            })
+        ));
+        assert!(time.sale(SaleAmount::Count(1)).is_none());
+        let used = BuildingTarget::Time(TimeUpgrade::VoidSpace(VoidUpgrade::UsedCryochambers));
+        assert!(used.purchase(BuildAmount::Count(1)).is_none());
+        assert!(used.purchase(BuildAmount::All).is_none());
+    }
+
+    #[test]
+    fn controls_follow_the_buildings_actual_capabilities_and_signed_counts() {
+        let mut game = Game::default();
+        assert!(!BuildingTarget::Bonfire(Building::Field).has_controls(&game));
+        assert!(BuildingTarget::Bonfire(Building::Library).has_controls(&game));
+        assert!(BuildingTarget::Bonfire(Building::Steamworks).has_controls(&game));
+        let id = VoidUpgrade::UsedCryochambers;
+        game.items.void_space[id as usize].count = -2;
+        assert_eq!(
+            BuildingTarget::Time(TimeUpgrade::VoidSpace(id)).count(&game),
+            -2
+        );
+    }
+}

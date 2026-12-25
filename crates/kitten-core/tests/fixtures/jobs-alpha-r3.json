@@ -1,0 +1,1329 @@
+[
+  {
+    "upgrades": [],
+    "jobs": [
+      {
+        "job": "woodcutter",
+        "production": [
+          {
+            "resource": "wood",
+            "per_tick": 0.018
+          }
+        ]
+      },
+      {
+        "job": "farmer",
+        "production": [
+          {
+            "resource": "catnip",
+            "per_tick": 1
+          }
+        ]
+      },
+      {
+        "job": "scholar",
+        "production": [
+          {
+            "resource": "science",
+            "per_tick": 0.035
+          }
+        ]
+      },
+      {
+        "job": "hunter",
+        "production": [
+          {
+            "resource": "manpower",
+            "per_tick": 0.06
+          }
+        ]
+      },
+      {
+        "job": "miner",
+        "production": [
+          {
+            "resource": "minerals",
+            "per_tick": 0.05
+          }
+        ]
+      },
+      {
+        "job": "priest",
+        "production": [
+          {
+            "resource": "faith",
+            "per_tick": 0.0015
+          }
+        ]
+      },
+      {
+        "job": "geologist",
+        "production": [
+          {
+            "resource": "coal",
+            "per_tick": 0.015
+          }
+        ]
+      },
+      {
+        "job": "engineer",
+        "production": []
+      },
+      {
+        "job": "ambassador",
+        "production": []
+      }
+    ]
+  },
+  {
+    "upgrades": [
+      "astrophysicists"
+    ],
+    "jobs": [
+      {
+        "job": "woodcutter",
+        "production": [
+          {
+            "resource": "wood",
+            "per_tick": 0.018
+          }
+        ]
+      },
+      {
+        "job": "farmer",
+        "production": [
+          {
+            "resource": "catnip",
+            "per_tick": 1
+          }
+        ]
+      },
+      {
+        "job": "scholar",
+        "production": [
+          {
+            "resource": "science",
+            "per_tick": 0.035
+          },
+          {
+            "resource": "starchart",
+            "per_tick": 0.0001
+          }
+        ]
+      },
+      {
+        "job": "hunter",
+        "production": [
+          {
+            "resource": "manpower",
+            "per_tick": 0.06
+          }
+        ]
+      },
+      {
+        "job": "miner",
+        "production": [
+          {
+            "resource": "minerals",
+            "per_tick": 0.05
+          }
+        ]
+      },
+      {
+        "job": "priest",
+        "production": [
+          {
+            "resource": "faith",
+            "per_tick": 0.0015
+          }
+        ]
+      },
+      {
+        "job": "geologist",
+        "production": [
+          {
+            "resource": "coal",
+            "per_tick": 0.015
+          }
+        ]
+      },
+      {
+        "job": "engineer",
+        "production": []
+      },
+      {
+        "job": "ambassador",
+        "production": []
+      }
+    ]
+  },
+  {
+    "upgrades": [
+      "miningDrill"
+    ],
+    "jobs": [
+      {
+        "job": "woodcutter",
+        "production": [
+          {
+            "resource": "wood",
+            "per_tick": 0.018
+          }
+        ]
+      },
+      {
+        "job": "farmer",
+        "production": [
+          {
+            "resource": "catnip",
+            "per_tick": 1
+          }
+        ]
+      },
+      {
+        "job": "scholar",
+        "production": [
+          {
+            "resource": "science",
+            "per_tick": 0.035
+          }
+        ]
+      },
+      {
+        "job": "hunter",
+        "production": [
+          {
+            "resource": "manpower",
+            "per_tick": 0.06
+          }
+        ]
+      },
+      {
+        "job": "miner",
+        "production": [
+          {
+            "resource": "minerals",
+            "per_tick": 0.05
+          }
+        ]
+      },
+      {
+        "job": "priest",
+        "production": [
+          {
+            "resource": "faith",
+            "per_tick": 0.0015
+          }
+        ]
+      },
+      {
+        "job": "geologist",
+        "production": [
+          {
+            "resource": "coal",
+            "per_tick": 0.025
+          }
+        ]
+      },
+      {
+        "job": "engineer",
+        "production": []
+      },
+      {
+        "job": "ambassador",
+        "production": []
+      }
+    ]
+  },
+  {
+    "upgrades": [
+      "astrophysicists",
+      "miningDrill"
+    ],
+    "jobs": [
+      {
+        "job": "woodcutter",
+        "production": [
+          {
+            "resource": "wood",
+            "per_tick": 0.018
+          }
+        ]
+      },
+      {
+        "job": "farmer",
+        "production": [
+          {
+            "resource": "catnip",
+            "per_tick": 1
+          }
+        ]
+      },
+      {
+        "job": "scholar",
+        "production": [
+          {
+            "resource": "science",
+            "per_tick": 0.035
+          },
+          {
+            "resource": "starchart",
+            "per_tick": 0.0001
+          }
+        ]
+      },
+      {
+        "job": "hunter",
+        "production": [
+          {
+            "resource": "manpower",
+            "per_tick": 0.06
+          }
+        ]
+      },
+      {
+        "job": "miner",
+        "production": [
+          {
+            "resource": "minerals",
+            "per_tick": 0.05
+          }
+        ]
+      },
+      {
+        "job": "priest",
+        "production": [
+          {
+            "resource": "faith",
+            "per_tick": 0.0015
+          }
+        ]
+      },
+      {
+        "job": "geologist",
+        "production": [
+          {
+            "resource": "coal",
+            "per_tick": 0.025
+          }
+        ]
+      },
+      {
+        "job": "engineer",
+        "production": []
+      },
+      {
+        "job": "ambassador",
+        "production": []
+      }
+    ]
+  },
+  {
+    "upgrades": [
+      "unobtainiumDrill"
+    ],
+    "jobs": [
+      {
+        "job": "woodcutter",
+        "production": [
+          {
+            "resource": "wood",
+            "per_tick": 0.018
+          }
+        ]
+      },
+      {
+        "job": "farmer",
+        "production": [
+          {
+            "resource": "catnip",
+            "per_tick": 1
+          }
+        ]
+      },
+      {
+        "job": "scholar",
+        "production": [
+          {
+            "resource": "science",
+            "per_tick": 0.035
+          }
+        ]
+      },
+      {
+        "job": "hunter",
+        "production": [
+          {
+            "resource": "manpower",
+            "per_tick": 0.06
+          }
+        ]
+      },
+      {
+        "job": "miner",
+        "production": [
+          {
+            "resource": "minerals",
+            "per_tick": 0.05
+          }
+        ]
+      },
+      {
+        "job": "priest",
+        "production": [
+          {
+            "resource": "faith",
+            "per_tick": 0.0015
+          }
+        ]
+      },
+      {
+        "job": "geologist",
+        "production": [
+          {
+            "resource": "coal",
+            "per_tick": 0.03
+          }
+        ]
+      },
+      {
+        "job": "engineer",
+        "production": []
+      },
+      {
+        "job": "ambassador",
+        "production": []
+      }
+    ]
+  },
+  {
+    "upgrades": [
+      "astrophysicists",
+      "unobtainiumDrill"
+    ],
+    "jobs": [
+      {
+        "job": "woodcutter",
+        "production": [
+          {
+            "resource": "wood",
+            "per_tick": 0.018
+          }
+        ]
+      },
+      {
+        "job": "farmer",
+        "production": [
+          {
+            "resource": "catnip",
+            "per_tick": 1
+          }
+        ]
+      },
+      {
+        "job": "scholar",
+        "production": [
+          {
+            "resource": "science",
+            "per_tick": 0.035
+          },
+          {
+            "resource": "starchart",
+            "per_tick": 0.0001
+          }
+        ]
+      },
+      {
+        "job": "hunter",
+        "production": [
+          {
+            "resource": "manpower",
+            "per_tick": 0.06
+          }
+        ]
+      },
+      {
+        "job": "miner",
+        "production": [
+          {
+            "resource": "minerals",
+            "per_tick": 0.05
+          }
+        ]
+      },
+      {
+        "job": "priest",
+        "production": [
+          {
+            "resource": "faith",
+            "per_tick": 0.0015
+          }
+        ]
+      },
+      {
+        "job": "geologist",
+        "production": [
+          {
+            "resource": "coal",
+            "per_tick": 0.03
+          }
+        ]
+      },
+      {
+        "job": "engineer",
+        "production": []
+      },
+      {
+        "job": "ambassador",
+        "production": []
+      }
+    ]
+  },
+  {
+    "upgrades": [
+      "miningDrill",
+      "unobtainiumDrill"
+    ],
+    "jobs": [
+      {
+        "job": "woodcutter",
+        "production": [
+          {
+            "resource": "wood",
+            "per_tick": 0.018
+          }
+        ]
+      },
+      {
+        "job": "farmer",
+        "production": [
+          {
+            "resource": "catnip",
+            "per_tick": 1
+          }
+        ]
+      },
+      {
+        "job": "scholar",
+        "production": [
+          {
+            "resource": "science",
+            "per_tick": 0.035
+          }
+        ]
+      },
+      {
+        "job": "hunter",
+        "production": [
+          {
+            "resource": "manpower",
+            "per_tick": 0.06
+          }
+        ]
+      },
+      {
+        "job": "miner",
+        "production": [
+          {
+            "resource": "minerals",
+            "per_tick": 0.05
+          }
+        ]
+      },
+      {
+        "job": "priest",
+        "production": [
+          {
+            "resource": "faith",
+            "per_tick": 0.0015
+          }
+        ]
+      },
+      {
+        "job": "geologist",
+        "production": [
+          {
+            "resource": "coal",
+            "per_tick": 0.04
+          }
+        ]
+      },
+      {
+        "job": "engineer",
+        "production": []
+      },
+      {
+        "job": "ambassador",
+        "production": []
+      }
+    ]
+  },
+  {
+    "upgrades": [
+      "astrophysicists",
+      "miningDrill",
+      "unobtainiumDrill"
+    ],
+    "jobs": [
+      {
+        "job": "woodcutter",
+        "production": [
+          {
+            "resource": "wood",
+            "per_tick": 0.018
+          }
+        ]
+      },
+      {
+        "job": "farmer",
+        "production": [
+          {
+            "resource": "catnip",
+            "per_tick": 1
+          }
+        ]
+      },
+      {
+        "job": "scholar",
+        "production": [
+          {
+            "resource": "science",
+            "per_tick": 0.035
+          },
+          {
+            "resource": "starchart",
+            "per_tick": 0.0001
+          }
+        ]
+      },
+      {
+        "job": "hunter",
+        "production": [
+          {
+            "resource": "manpower",
+            "per_tick": 0.06
+          }
+        ]
+      },
+      {
+        "job": "miner",
+        "production": [
+          {
+            "resource": "minerals",
+            "per_tick": 0.05
+          }
+        ]
+      },
+      {
+        "job": "priest",
+        "production": [
+          {
+            "resource": "faith",
+            "per_tick": 0.0015
+          }
+        ]
+      },
+      {
+        "job": "geologist",
+        "production": [
+          {
+            "resource": "coal",
+            "per_tick": 0.04
+          }
+        ]
+      },
+      {
+        "job": "engineer",
+        "production": []
+      },
+      {
+        "job": "ambassador",
+        "production": []
+      }
+    ]
+  },
+  {
+    "upgrades": [
+      "geodesy"
+    ],
+    "jobs": [
+      {
+        "job": "woodcutter",
+        "production": [
+          {
+            "resource": "wood",
+            "per_tick": 0.018
+          }
+        ]
+      },
+      {
+        "job": "farmer",
+        "production": [
+          {
+            "resource": "catnip",
+            "per_tick": 1
+          }
+        ]
+      },
+      {
+        "job": "scholar",
+        "production": [
+          {
+            "resource": "science",
+            "per_tick": 0.035
+          }
+        ]
+      },
+      {
+        "job": "hunter",
+        "production": [
+          {
+            "resource": "manpower",
+            "per_tick": 0.06
+          }
+        ]
+      },
+      {
+        "job": "miner",
+        "production": [
+          {
+            "resource": "minerals",
+            "per_tick": 0.05
+          }
+        ]
+      },
+      {
+        "job": "priest",
+        "production": [
+          {
+            "resource": "faith",
+            "per_tick": 0.0015
+          }
+        ]
+      },
+      {
+        "job": "geologist",
+        "production": [
+          {
+            "resource": "coal",
+            "per_tick": 0.0225
+          },
+          {
+            "resource": "gold",
+            "per_tick": 0.0008
+          }
+        ]
+      },
+      {
+        "job": "engineer",
+        "production": []
+      },
+      {
+        "job": "ambassador",
+        "production": []
+      }
+    ]
+  },
+  {
+    "upgrades": [
+      "astrophysicists",
+      "geodesy"
+    ],
+    "jobs": [
+      {
+        "job": "woodcutter",
+        "production": [
+          {
+            "resource": "wood",
+            "per_tick": 0.018
+          }
+        ]
+      },
+      {
+        "job": "farmer",
+        "production": [
+          {
+            "resource": "catnip",
+            "per_tick": 1
+          }
+        ]
+      },
+      {
+        "job": "scholar",
+        "production": [
+          {
+            "resource": "science",
+            "per_tick": 0.035
+          },
+          {
+            "resource": "starchart",
+            "per_tick": 0.0001
+          }
+        ]
+      },
+      {
+        "job": "hunter",
+        "production": [
+          {
+            "resource": "manpower",
+            "per_tick": 0.06
+          }
+        ]
+      },
+      {
+        "job": "miner",
+        "production": [
+          {
+            "resource": "minerals",
+            "per_tick": 0.05
+          }
+        ]
+      },
+      {
+        "job": "priest",
+        "production": [
+          {
+            "resource": "faith",
+            "per_tick": 0.0015
+          }
+        ]
+      },
+      {
+        "job": "geologist",
+        "production": [
+          {
+            "resource": "coal",
+            "per_tick": 0.0225
+          },
+          {
+            "resource": "gold",
+            "per_tick": 0.0008
+          }
+        ]
+      },
+      {
+        "job": "engineer",
+        "production": []
+      },
+      {
+        "job": "ambassador",
+        "production": []
+      }
+    ]
+  },
+  {
+    "upgrades": [
+      "miningDrill",
+      "geodesy"
+    ],
+    "jobs": [
+      {
+        "job": "woodcutter",
+        "production": [
+          {
+            "resource": "wood",
+            "per_tick": 0.018
+          }
+        ]
+      },
+      {
+        "job": "farmer",
+        "production": [
+          {
+            "resource": "catnip",
+            "per_tick": 1
+          }
+        ]
+      },
+      {
+        "job": "scholar",
+        "production": [
+          {
+            "resource": "science",
+            "per_tick": 0.035
+          }
+        ]
+      },
+      {
+        "job": "hunter",
+        "production": [
+          {
+            "resource": "manpower",
+            "per_tick": 0.06
+          }
+        ]
+      },
+      {
+        "job": "miner",
+        "production": [
+          {
+            "resource": "minerals",
+            "per_tick": 0.05
+          }
+        ]
+      },
+      {
+        "job": "priest",
+        "production": [
+          {
+            "resource": "faith",
+            "per_tick": 0.0015
+          }
+        ]
+      },
+      {
+        "job": "geologist",
+        "production": [
+          {
+            "resource": "coal",
+            "per_tick": 0.0325
+          },
+          {
+            "resource": "gold",
+            "per_tick": 0.0013
+          }
+        ]
+      },
+      {
+        "job": "engineer",
+        "production": []
+      },
+      {
+        "job": "ambassador",
+        "production": []
+      }
+    ]
+  },
+  {
+    "upgrades": [
+      "astrophysicists",
+      "miningDrill",
+      "geodesy"
+    ],
+    "jobs": [
+      {
+        "job": "woodcutter",
+        "production": [
+          {
+            "resource": "wood",
+            "per_tick": 0.018
+          }
+        ]
+      },
+      {
+        "job": "farmer",
+        "production": [
+          {
+            "resource": "catnip",
+            "per_tick": 1
+          }
+        ]
+      },
+      {
+        "job": "scholar",
+        "production": [
+          {
+            "resource": "science",
+            "per_tick": 0.035
+          },
+          {
+            "resource": "starchart",
+            "per_tick": 0.0001
+          }
+        ]
+      },
+      {
+        "job": "hunter",
+        "production": [
+          {
+            "resource": "manpower",
+            "per_tick": 0.06
+          }
+        ]
+      },
+      {
+        "job": "miner",
+        "production": [
+          {
+            "resource": "minerals",
+            "per_tick": 0.05
+          }
+        ]
+      },
+      {
+        "job": "priest",
+        "production": [
+          {
+            "resource": "faith",
+            "per_tick": 0.0015
+          }
+        ]
+      },
+      {
+        "job": "geologist",
+        "production": [
+          {
+            "resource": "coal",
+            "per_tick": 0.0325
+          },
+          {
+            "resource": "gold",
+            "per_tick": 0.0013
+          }
+        ]
+      },
+      {
+        "job": "engineer",
+        "production": []
+      },
+      {
+        "job": "ambassador",
+        "production": []
+      }
+    ]
+  },
+  {
+    "upgrades": [
+      "unobtainiumDrill",
+      "geodesy"
+    ],
+    "jobs": [
+      {
+        "job": "woodcutter",
+        "production": [
+          {
+            "resource": "wood",
+            "per_tick": 0.018
+          }
+        ]
+      },
+      {
+        "job": "farmer",
+        "production": [
+          {
+            "resource": "catnip",
+            "per_tick": 1
+          }
+        ]
+      },
+      {
+        "job": "scholar",
+        "production": [
+          {
+            "resource": "science",
+            "per_tick": 0.035
+          }
+        ]
+      },
+      {
+        "job": "hunter",
+        "production": [
+          {
+            "resource": "manpower",
+            "per_tick": 0.06
+          }
+        ]
+      },
+      {
+        "job": "miner",
+        "production": [
+          {
+            "resource": "minerals",
+            "per_tick": 0.05
+          }
+        ]
+      },
+      {
+        "job": "priest",
+        "production": [
+          {
+            "resource": "faith",
+            "per_tick": 0.0015
+          }
+        ]
+      },
+      {
+        "job": "geologist",
+        "production": [
+          {
+            "resource": "coal",
+            "per_tick": 0.0375
+          },
+          {
+            "resource": "gold",
+            "per_tick": 0.0013
+          }
+        ]
+      },
+      {
+        "job": "engineer",
+        "production": []
+      },
+      {
+        "job": "ambassador",
+        "production": []
+      }
+    ]
+  },
+  {
+    "upgrades": [
+      "astrophysicists",
+      "unobtainiumDrill",
+      "geodesy"
+    ],
+    "jobs": [
+      {
+        "job": "woodcutter",
+        "production": [
+          {
+            "resource": "wood",
+            "per_tick": 0.018
+          }
+        ]
+      },
+      {
+        "job": "farmer",
+        "production": [
+          {
+            "resource": "catnip",
+            "per_tick": 1
+          }
+        ]
+      },
+      {
+        "job": "scholar",
+        "production": [
+          {
+            "resource": "science",
+            "per_tick": 0.035
+          },
+          {
+            "resource": "starchart",
+            "per_tick": 0.0001
+          }
+        ]
+      },
+      {
+        "job": "hunter",
+        "production": [
+          {
+            "resource": "manpower",
+            "per_tick": 0.06
+          }
+        ]
+      },
+      {
+        "job": "miner",
+        "production": [
+          {
+            "resource": "minerals",
+            "per_tick": 0.05
+          }
+        ]
+      },
+      {
+        "job": "priest",
+        "production": [
+          {
+            "resource": "faith",
+            "per_tick": 0.0015
+          }
+        ]
+      },
+      {
+        "job": "geologist",
+        "production": [
+          {
+            "resource": "coal",
+            "per_tick": 0.0375
+          },
+          {
+            "resource": "gold",
+            "per_tick": 0.0013
+          }
+        ]
+      },
+      {
+        "job": "engineer",
+        "production": []
+      },
+      {
+        "job": "ambassador",
+        "production": []
+      }
+    ]
+  },
+  {
+    "upgrades": [
+      "miningDrill",
+      "unobtainiumDrill",
+      "geodesy"
+    ],
+    "jobs": [
+      {
+        "job": "woodcutter",
+        "production": [
+          {
+            "resource": "wood",
+            "per_tick": 0.018
+          }
+        ]
+      },
+      {
+        "job": "farmer",
+        "production": [
+          {
+            "resource": "catnip",
+            "per_tick": 1
+          }
+        ]
+      },
+      {
+        "job": "scholar",
+        "production": [
+          {
+            "resource": "science",
+            "per_tick": 0.035
+          }
+        ]
+      },
+      {
+        "job": "hunter",
+        "production": [
+          {
+            "resource": "manpower",
+            "per_tick": 0.06
+          }
+        ]
+      },
+      {
+        "job": "miner",
+        "production": [
+          {
+            "resource": "minerals",
+            "per_tick": 0.05
+          }
+        ]
+      },
+      {
+        "job": "priest",
+        "production": [
+          {
+            "resource": "faith",
+            "per_tick": 0.0015
+          }
+        ]
+      },
+      {
+        "job": "geologist",
+        "production": [
+          {
+            "resource": "coal",
+            "per_tick": 0.0475
+          },
+          {
+            "resource": "gold",
+            "per_tick": 0.0018
+          }
+        ]
+      },
+      {
+        "job": "engineer",
+        "production": []
+      },
+      {
+        "job": "ambassador",
+        "production": []
+      }
+    ]
+  },
+  {
+    "upgrades": [
+      "astrophysicists",
+      "miningDrill",
+      "unobtainiumDrill",
+      "geodesy"
+    ],
+    "jobs": [
+      {
+        "job": "woodcutter",
+        "production": [
+          {
+            "resource": "wood",
+            "per_tick": 0.018
+          }
+        ]
+      },
+      {
+        "job": "farmer",
+        "production": [
+          {
+            "resource": "catnip",
+            "per_tick": 1
+          }
+        ]
+      },
+      {
+        "job": "scholar",
+        "production": [
+          {
+            "resource": "science",
+            "per_tick": 0.035
+          },
+          {
+            "resource": "starchart",
+            "per_tick": 0.0001
+          }
+        ]
+      },
+      {
+        "job": "hunter",
+        "production": [
+          {
+            "resource": "manpower",
+            "per_tick": 0.06
+          }
+        ]
+      },
+      {
+        "job": "miner",
+        "production": [
+          {
+            "resource": "minerals",
+            "per_tick": 0.05
+          }
+        ]
+      },
+      {
+        "job": "priest",
+        "production": [
+          {
+            "resource": "faith",
+            "per_tick": 0.0015
+          }
+        ]
+      },
+      {
+        "job": "geologist",
+        "production": [
+          {
+            "resource": "coal",
+            "per_tick": 0.0475
+          },
+          {
+            "resource": "gold",
+            "per_tick": 0.0018
+          }
+        ]
+      },
+      {
+        "job": "engineer",
+        "production": []
+      },
+      {
+        "job": "ambassador",
+        "production": []
+      }
+    ]
+  }
+]

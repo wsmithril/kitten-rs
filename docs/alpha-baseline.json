@@ -1,0 +1,399 @@
+{
+  "target": "https://kittensgame.com/alpha/",
+  "source": "User-confirmed Firefox loaded-script URL list",
+  "sampling_date_utc": "2026-12-24",
+  "version": {
+    "version": "1.6.1.2",
+    "versionCode": 1006102,
+    "platform": "web"
+  },
+  "build": {
+    "buildRevision": 3
+  },
+  "save_version": 15,
+  "runtime_environment": {
+    "hostname": "kittensgame.com",
+    "path": "/alpha/",
+    "feature_flag_branch": "main",
+    "verification_status": "Effective flags verified by executing the archived engine with the official host and path"
+  },
+  "reference_archive_status": "All 35 alpha-hosted runtime scripts and five supporting responses archived locally",
+  "notes": [
+    "Fingerprints identify archived response bodies. Query revisions do not guarantee immutable source content.",
+    "All 35 alpha-hosted runtime scripts are archived locally. External hosting and analytics URLs retain the user-provided list entries.",
+    "Opening behavior fixtures execute the archived JavaScript engine with deterministic clocks and random input."
+  ],
+  "loaded_scripts": [
+    {
+      "url": "https://kittensgame.com/alpha/config.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 689,
+      "sha256": "17d6e21caa87f9e6e6d0a16d7dc1a82f5e71324d17f1beb0cead8bcadd210291",
+      "observed_at_utc": "2026-12-24T07:08:24+00:00",
+      "local_path": "reference/alpha-r3/config.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/core.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 73800,
+      "sha256": "5f866d0bf6a74cbe2305b0f8dd0b32303a2ae0eed436e8a6752c577f9faa8f55",
+      "observed_at_utc": "2026-12-24T07:08:24+00:00",
+      "local_path": "reference/alpha-r3/core.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/game.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 181356,
+      "sha256": "d7a7dbec418285f307e49ec071a5e2619c88cc5546f3654d52d8ea713082cb48",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/game.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/i18n.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 5147,
+      "sha256": "245478a79dca79ec8c086a85ac2f62f00d6474c08f40bbb76c98405db61496e2",
+      "observed_at_utc": "2026-12-24T07:08:24+00:00",
+      "local_path": "reference/alpha-r3/i18n.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/achievements.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 33525,
+      "sha256": "200121e7e9bf26041f0d24809bfd13f5386d906ec7e35215511a7d51882065cf",
+      "observed_at_utc": "2026-12-24T07:08:24+00:00",
+      "local_path": "reference/alpha-r3/js/achievements.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/buildings.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 111816,
+      "sha256": "90cc8d9abe3283413326895358d1604e299f3581b81e01b9c87d1d3b7beb83d5",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/buildings.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/calendar.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 41700,
+      "sha256": "b41a0c191f2c65dc63e2b5faa85b559a1bb6471cb3b532ccae02eb96f1a6d7ef",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/calendar.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/challenges.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 49245,
+      "sha256": "108ac32109fb8bc5be4ae8c83e59f0fb0fb96654a49e753d20d0cb4f066323f7",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/challenges.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/diplomacy.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 75130,
+      "sha256": "500d277facee2d78f75189c1ff4b8158309e012f45d57a8c4677191923ee2c3c",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/diplomacy.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/math.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 3966,
+      "sha256": "986afd402faa04d4ad511189d630f7cce2b179657778fad05b563f8482adccb5",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/math.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/prestige.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 18505,
+      "sha256": "006a9f567c02e5b31db25cb377c583fc1f5263f69edf69b9d3ea62fca5bd7ddd",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/prestige.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/religion.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 118226,
+      "sha256": "0b0bbc742d9dae817ae45a6a57f62e306adc4b6737a4e4ceb5fb4de2e5ed851d",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/religion.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/resources.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 31245,
+      "sha256": "059e1b600f35e7750d5e881f39263e520b578c31f26ea4b72ddb85b22eba544b",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/resources.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/science.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 85190,
+      "sha256": "9844fcec010f3378062408ff32e4145733eba5bfdf9fe38007d69939a79f5844",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/science.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/settings.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 16916,
+      "sha256": "efbbf0ae308e2246e097dd6596426e8c5530d770d027a2652500c2022ce42690",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/settings.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/space.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 46565,
+      "sha256": "ff10f483218c5f98c9794ac97f461b33df12463ebf09cb073b075e427a74155d",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/space.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/stats.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 6825,
+      "sha256": "244208d3b44ab26c9011626562399e7ea4379188c66efb2275e4532b229d90b2",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/stats.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/time.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 112421,
+      "sha256": "6a0509ab72c594e584cd3de6fc0d3de0c7459625b22b871cdf786ed0ec378f5e",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/time.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/toolbar.js?rev_=3",
+      "role": "presentation",
+      "status": "fingerprinted",
+      "bytes": 7818,
+      "sha256": "29d64e8128fa28c47c7bc70a6c017ffb8a1b525a8889c4ba4c6dca6212f2d0de",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/toolbar.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/ui.js?rev_=3",
+      "role": "presentation",
+      "status": "fingerprinted",
+      "bytes": 39225,
+      "sha256": "df3af0e6ca1ccbdc30ab1bb72d0ca09fca83be70a88034a697a9cf3acf1362c4",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/ui.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/village.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 177558,
+      "sha256": "27b3be82d94b94e178ef47d3650a1448b49a4a6e2e89a38ece44b2d34857009b",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/village.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/void.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 1874,
+      "sha256": "420c8e8435f509d181515a54f767759b934d2ad71a795473f8f3a3dfe866e966",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/void.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/workshop.js?rev_=3",
+      "role": "gameplay_and_content",
+      "status": "fingerprinted",
+      "bytes": 92285,
+      "sha256": "06cc22790418560328a9b3b2a470528016c065a4d308ade42471fa37e8669e66",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/workshop.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/jsx/chiral.jsx.js?rev_=3",
+      "role": "presentation",
+      "status": "fingerprinted",
+      "bytes": 5377,
+      "sha256": "6882ecf3345a7a2a677afc20195b057daad0da21d9dd04a8f930cad73d5bd81f",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/jsx/chiral.jsx.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/jsx/left.jsx.js?rev_=3",
+      "role": "presentation",
+      "status": "fingerprinted",
+      "bytes": 36768,
+      "sha256": "51e4216a8dcec93d8b224a664513066b4f420832628437ccd4919de29fa07789",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/jsx/left.jsx.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/jsx/mid.jsx.js?rev_=3",
+      "role": "presentation",
+      "status": "fingerprinted",
+      "bytes": 392,
+      "sha256": "74c6f89caf2bee39058f9e4ab33ecbfa4059340e80ebbd23135be1e1f45f2dff",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/jsx/mid.jsx.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/jsx/queue.jsx.js?rev_=3",
+      "role": "presentation",
+      "status": "fingerprinted",
+      "bytes": 8176,
+      "sha256": "3917fec0384c694c560634658e7d006d2c5554eedf61f4a1fa3d23582f00363f",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/jsx/queue.jsx.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/js/jsx/toolbar.jsx.js?rev_=3",
+      "role": "presentation",
+      "status": "fingerprinted",
+      "bytes": 27640,
+      "sha256": "ff792bd5f026bf428b4f4d6ba0d2c33e883652b294a7b9f18b23cd71715e13f9",
+      "observed_at_utc": "2026-12-24T07:08:25+00:00",
+      "local_path": "reference/alpha-r3/js/jsx/toolbar.jsx.js"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/lib/dojo.xd.js",
+      "role": "browser_dependency",
+      "status": "fingerprinted",
+      "local_path": "reference/alpha-r3/lib/dojo.xd.js",
+      "bytes": 104346,
+      "sha256": "f15c75810ec4a7bfca8969202629e3d64b2dc275b8cd6925a9bab48d14c64e56",
+      "observed_at_utc": "2026-12-24T07:16:57+00:00"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/lib/dropbox_v2.js",
+      "role": "browser_dependency",
+      "status": "fingerprinted",
+      "local_path": "reference/alpha-r3/lib/dropbox_v2.js",
+      "bytes": 52085,
+      "sha256": "f27f6dd3702393af7aa83dd98ca193e99163a267c228af793c3aabe5e1103dac",
+      "observed_at_utc": "2026-12-24T07:16:57+00:00"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/lib/jQuery.js?v=_2",
+      "role": "browser_dependency",
+      "status": "fingerprinted",
+      "local_path": "reference/alpha-r3/lib/jQuery.js",
+      "bytes": 89500,
+      "sha256": "80f04717f32ea0320c5e8618fbacedd1fee3a8775ad8292140a6113551d4b5b0",
+      "observed_at_utc": "2026-12-24T07:16:57+00:00"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/lib/lz-string.js",
+      "role": "save_codec",
+      "status": "fingerprinted",
+      "local_path": "reference/alpha-r3/lib/lz-string.js",
+      "bytes": 5056,
+      "sha256": "4c9e09142a25452215ba894f509f2c595634e7db05daba21affad2bc4361296a",
+      "observed_at_utc": "2026-12-24T07:16:56+00:00"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/lib/md5.js",
+      "role": "browser_dependency",
+      "status": "fingerprinted",
+      "local_path": "reference/alpha-r3/lib/md5.js",
+      "bytes": 5511,
+      "sha256": "f2d81cd43cb15b053ea84968d49c1df5a4d9894f07fb2dd0299b6dc9e0a82258",
+      "observed_at_utc": "2026-12-24T07:16:57+00:00"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/lib/react.min.js",
+      "role": "browser_dependency",
+      "status": "fingerprinted",
+      "local_path": "reference/alpha-r3/lib/react.min.js",
+      "bytes": 132193,
+      "sha256": "aa28495fb48762b0f8dd1b73bd9dd0b32562705511f6c60b2bf54d69bb17bf37",
+      "observed_at_utc": "2026-12-24T07:16:57+00:00"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/lib/system.js",
+      "role": "browser_dependency",
+      "status": "fingerprinted",
+      "local_path": "reference/alpha-r3/lib/system.js",
+      "bytes": 48034,
+      "sha256": "61a81a3f6215f88dc9b9a2ceea836042c46abaf8c8b9695dc291f3105dfe848f",
+      "observed_at_utc": "2026-12-24T07:16:57+00:00"
+    },
+    {
+      "url": "https://kittensgame.com/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js",
+      "role": "hosting",
+      "status": "listed"
+    },
+    {
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-0QBDX221PR",
+      "role": "analytics",
+      "status": "listed"
+    }
+  ],
+  "supporting_observations": [
+    {
+      "url": "https://kittensgame.com/alpha/version.json",
+      "bytes": 73,
+      "sha256": "61638ab2b6d7a024861731942a39d5f038f65dc2467787aa6da252f657f5dea4",
+      "observed_at_utc": "2026-12-24T07:04:48+00:00",
+      "local_path": "reference/alpha-r3/version.json"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/build.version.json",
+      "bytes": 19,
+      "sha256": "2ded75fb429ef4a70595cef5100d0af83ad743d2bb8e5f567a351f3885b23a9f",
+      "observed_at_utc": "2026-12-24T07:04:46+00:00",
+      "local_path": "reference/alpha-r3/build.version.json"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/index.html",
+      "bytes": 27957,
+      "sha256": "2d2dad39f0ec914e6e99fb10db8d7da396bbbb4710f1db5cc90a159284b211be",
+      "observed_at_utc": "2026-12-24T07:04:46+00:00",
+      "local_path": "reference/alpha-r3/index.html"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/license.txt",
+      "bytes": 437,
+      "sha256": "73ccf7a19740d3c8eaed4f4571a2e771360833afb2c523ad16d6e80944f57c85",
+      "observed_at_utc": "2026-12-24T07:06:48+00:00",
+      "local_path": "reference/alpha-r3/license.txt"
+    },
+    {
+      "url": "https://kittensgame.com/alpha/res/i18n/en.json",
+      "bytes": 185632,
+      "sha256": "5ea475824ecc653abab9c7d1c4fa55e1c23f6e244250deafb7280cd38a6031ef",
+      "observed_at_utc": "2026-12-24T07:06:48+00:00",
+      "local_path": "reference/alpha-r3/res/i18n/en.json"
+    }
+  ],
+  "auxiliary_files": [
+    {
+      "url": "https://raw.githubusercontent.com/nuclear-unicorn/kittensgame/6dee9c8ffe21eff60fc835ce18f48622c68920e7/test/declare.js",
+      "role": "Headless Dojo class inheritance helper",
+      "local_path": "reference/harness/declare.cjs",
+      "bytes": 16536,
+      "sha256": "550faf4278d9cd0030371fa857749a091f7921e47c44a29ca6529d033ac1bf0e"
+    }
+  ]
+}

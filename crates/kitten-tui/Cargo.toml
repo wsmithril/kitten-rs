@@ -1,0 +1,23 @@
+[package]
+name = "kitten-tui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "kitten-rs"
+path = "src/main.rs"
+
+[dependencies]
+chrono = { version = "=0.4.44", default-features = false, features = ["clock", "std"] }
+kitten-core = { path = "../kitten-core" }
+ratatui = { version = "0.30.2", default-features = false, features = ["crossterm"] }
+crossterm = "0.29"
+rand = "0.9"
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+

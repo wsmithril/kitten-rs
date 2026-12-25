@@ -1,0 +1,1334 @@
+[
+  {
+    "path": "resources.catnip.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.wood.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.science.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.minerals.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.coal.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.iron.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.titanium.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.gold.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.oil.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.uranium.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.unobtainium.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.antimatter.isRefundable",
+    "source": "function(game) {\n\t\t\treturn game.resPool.energyProd >= game.resPool.energyCons;\n\t\t}"
+  },
+  {
+    "path": "resources.manpower.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.culture.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.faith.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.kittens.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.zebras.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.starchart.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.temporalFlux.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.gflops.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.hashrates.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.furs.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.ivory.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.spice.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.unicorns.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.alicorn.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.necrocorn.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.tears.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.karma.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.paragon.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.burnedParagon.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.timeCrystal.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.sorrow.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.relic.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.void.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.elderBox.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.wrappingPaper.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.blackcoin.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.bloodstone.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.tMythril.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.beam.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.slab.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.plate.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.steel.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.concrate.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.gear.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.alloy.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.eludium.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.scaffold.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.ship.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.tanker.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.kerosene.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.plastic.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.microchip.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.parchment.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.manuscript.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.compedium.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.blueprint.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.thorium.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "resources.megalith.isRefundable",
+    "source": "function(game) {\n\t\t\t\t\treturn !this.isNotRefundable;\n\t\t\t\t}"
+  },
+  {
+    "path": "buildings.library.calculateEffects",
+    "source": "function(self, game){\n\t\t\tvar stageMeta = self.stages[self.stage];\n\t\t\tvar effects = {\n\t\t\t\t\"scienceRatio\": 0.1,\n\t\t\t\t\"scienceMax\": 250,\n\t\t\t\t\"cultureMax\": 10,\n\t\t\t};\n\n\t\t\tvar libraryRatio = game.getEffect(\"libraryRatio\");\n\t\t\teffects[\"scienceMax\"] *= (1 + game.bld.get(\"observatory\").on * libraryRatio);\n\n\t\t\tif (self.stage == 1){\n\t\t\t\teffects[\"scienceMaxCompendia\"] = 1000;\n\t\t\t\teffects[\"scienceMax\"] *= 3;\t//250->750 base science boos for data centers\n\t\t\t\teffects[\"cultureMax\"] = 250;\n\n\t\t\t\tvar biolabBonus = game.bld.get(\"biolab\").val * game.getEffect(\"uplinkDCRatio\");\n\t\t\t\tif (game.workshop.get(\"uplink\").researched){\n\t\t\t\t\teffects[\"scienceMaxCompendia\"] *= (1 + biolabBonus);\n\t\t\t\t\teffects[\"scienceMax\"] *= (1 + biolabBonus);\n\t\t\t\t\teffects[\"cultureMax\"] *= (1 + biolabBonus);\n\t\t\t\t}\n\n\t\t\t\teffects[\"energyConsumption\"] = 2;\n\t\t\t\tif (game.workshop.get(\"cryocomputing\").researched){\n\t\t\t\t\teffects[\"energyConsumption\"] = 1;\n\t\t\t\t}\n\t\t\t\t//effects[\"cathPollutionPerTickProd\"] = effects[\"energyConsumption\"];\n\n\t\t\t\tif (game.workshop.get(\"machineLearning\").researched){\n                    var dataCenterAIRatio = game.getEffect(\"dataCenterAIRatio\");\n                    dataCenterAIRatio *= (1 + game.getEffect(\"aiCoreUpgradeBonus\") || 0);\n\t\t\t\t\teffects[\"scienceMaxCompendia\"] *= (1 + game.bld.get(\"aiCore\").on * dataCenterAIRatio);\n\t\t\t\t\teffects[\"scienceMax\"] *= (1 + game.bld.get(\"aiCore\").on * dataCenterAIRatio);\n\t\t\t\t\teffects[\"cultureMax\"] *= (1 + game.bld.get(\"aiCore\").on * dataCenterAIRatio);\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tstageMeta.effects = effects;\n\t\t\tif (self.val){\n\t\t\t\tgame.time.queue.unlockQueueSource(\"tech\");\n\t\t\t\tgame.time.queue.unlockQueueSource(\"policies\");\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "buildings.barn.calculateEffects",
+    "source": "function (self, game){\n\t\t\tvar effects = {\n\t\t\t\t\"catnipMax\": 5000,\n\t\t\t\t\"woodMax\": 200,\n\t\t\t\t\"mineralsMax\": 250,\n\t\t\t\t\"coalMax\": 60,\n\t\t\t\t\"ironMax\": 50,\n\t\t\t\t\"titaniumMax\": 2,\n\t\t\t\t\"goldMax\": 10\n\t\t\t};\n\n\t\t\tself.effects = game.resPool.addBarnWarehouseRatio(effects);\n\t\t}"
+  },
+  {
+    "path": "buildings.pasture.stages.1.calculateEffects",
+    "source": "function(self, game) {\n\t\t\t\t\tself.effects = {\n\t\t\t\t\t\t\"energyProduction\": self.calculateEnergyProduction(game, game.calendar.season)\n\t\t\t\t\t};\n\t\t\t\t}"
+  },
+  {
+    "path": "buildings.pasture.stages.1.calculateEnergyProduction",
+    "source": "function(game, season) {\n\t\t\t\t\tif (game.challenges.isActive(\"winterIsComing\")){\n\t\t\t\t\t\tseason = 3;\n\t\t\t\t\t}\n\n\t\t\t\t\tvar energyProduction = 2 * (1 + game.getEffect(\"solarFarmRatio\"));\n\t\t\t\t\tif (season == 3) {\n\t\t\t\t\t\tenergyProduction *= 0.75;\n\t\t\t\t\t} else if (season == 1) {\n\t\t\t\t\t\tenergyProduction /= 0.75;\n\t\t\t\t\t\tenergyProduction *= 1 + game.getEffect(\"summerSolarFarmRatio\"); //LDR specified in challenges.js\n\t\t\t\t\t}\n\n\t\t\t\t\tvar seasonRatio = game.getEffect(\"solarFarmSeasonRatio\");\n\t\t\t\t\tif ((season == 3 && seasonRatio == 1) || (season != 1 && seasonRatio == 2)){\n\t\t\t\t\t\tenergyProduction *= (1 + 0.15 * seasonRatio);\n\t\t\t\t\t}\n\n\t\t\t\t\treturn energyProduction;\n\n\t\t\t\t}"
+  },
+  {
+    "path": "buildings.pasture.calculateEffects",
+    "source": "function(self, game){\n\t\t\tvar stageMeta = self.stages[self.stage];\n\t\t\tif (stageMeta.calculateEffects) {\n\t\t\t\tstageMeta.calculateEffects(stageMeta, game);\n\t\t\t}\n        }"
+  },
+  {
+    "path": "buildings.aqueduct.calculateEffects",
+    "source": "function(self, game){\n            var stageMeta = self.stages[self.stage];\n            if (self.stage == 0){\n                //do nothing\n            } else if (self.stage == 1){\n                var effects = {\n                    \"energyProduction\": 5\n                };\n                effects[\"energyProduction\"] *= 1 + game.getEffect(\"hydroPlantRatio\");\n                stageMeta.effects = effects;\n            }\n\t\t}"
+  },
+  {
+    "path": "buildings.academy.calculateEffects",
+    "source": "function(self, game){\n\t\t\tif (game.workshop.getZebraUpgrade(\"minerologyDepartment\").researched) {\n\t\t\t\tself.effects[\"academyMeteorBonus\"] = 0.01;\n\t\t\t} else {\n\t\t\t\tself.effects[\"academyMeteorBonus\"] = 0;\n\t\t\t}\n\t\t\tif (game.challenges.isActive(\"anarchy\")) {\n\t\t\t\t//Kittens can't learn skills in Anarchy anyways; might as well set skillXP to 0 so it's hidden from the tooltip.\n\t\t\t\tself.effects[\"skillXP\"] = 0;\n\t\t\t} else {\n\t\t\t\tself.effects[\"skillXP\"] = 0.0005;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "buildings.observatory.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tvar ratio = 1 + game.getEffect(\"observatoryRatio\");\n\t\t\tself.effects[\"scienceRatio\"] = ratio * 0.25;\n\t\t\tself.effects[\"scienceMax\"] = ratio * (game.workshop.get(\"astrolabe\").researched ? 1500 : 1000);\n\t\t}"
+  },
+  {
+    "path": "buildings.biolab.calculateEffects",
+    "source": "function(self, game){\n\t\t\tif (game.workshop.get(\"biofuel\").researched){\n\t\t\t\tself.togglable = true;\n\t\t\t\tself.effects[\"catnipPerTickCon\"] = -1;\n\t\t\t\tself.effects[\"oilPerTickProd\"] = 0.02 * (1 + game.getEffect(\"biofuelRatio\"));\n\t\t\t\tself.effects[\"energyConsumption\"] = 1 * (1 + game.getEffect(\"biolabEnergyRatio\"));\n\t\t\t} else {\n\t\t\t\tself.togglable = false;\n\t\t\t\tself.effects[\"catnipPerTickCon\"] = 0;\n\t\t\t\tself.effects[\"oilPerTickProd\"] = 0;\n\t\t\t\tself.effects[\"energyConsumption\"] = 0;\n\t\t\t}\n\n\t\t\tif (game.workshop.get(\"petri\").researched){\n\t\t\t\tself.effects[\"compediumCraftRatio\"] = 0.01;\n\t\t\t\tself.effects[\"compediumGlobalCraftRatio\"] = 0.001;\n\t\t\t}\n\n\t\t\tself.effects[\"scienceMax\"] = 1500;\n\t\t\tif (game.workshop.get(\"uplink\").researched && game.bld.get(\"library\").stage == 1){\n\t\t\t\tvar datacenterBonus = game.bld.get(\"library\").val * game.getEffect(\"uplinkLabRatio\");\n\t\t\t\tself.effects[\"scienceMax\"] *= (1 + datacenterBonus);\n\t\t\t}\n\n\t\t\tfor (var i in self.effects) {\n\t\t\t\tself.effectsCalculated[i] = self.effects[i];\n\t\t\t}\n\t\t\tself.effects[\"scienceMax\"] *= (1 + game.getEffect(\"biolabBiofuelScienceMaxRatio\") * self.on);\n\n\t\t}"
+  },
+  {
+    "path": "buildings.biolab.action",
+    "source": "function(self, game){\n\t\t\tif (game.workshop.get(\"biofuel\").researched){\n\n\t\t\t\tvar amt = game.resPool.getAmtDependsOnStock(\n\t\t\t\t\t[{res: \"catnip\", amt: -self.effectsCalculated[\"catnipPerTickCon\"]}],\n\t\t\t\t\tself.on\n\t\t\t\t);\n\t\t\t\tfor (var i in self.effects) {\n\t\t\t\t\tif (i == \"catnipPerTickCon\" ||\n\t\t\t\t\t\ti == \"oilPerTickProd\" ){\n\t\t\t\t\t\t\tself.effects[i] = self.effectsCalculated[i] * amt;\n\t\t\t\t\t\t}\n\t\t\t\t}\n\n\t\t\t\tif (self.val) {\n\t\t\t\t\tself.effects[\"scienceRatio\"] = 0.35 * (1 + self.on / self.val);\n\t\t\t\t\tself.effects[\"scienceMax\"] = self.effectsCalculated[\"scienceMax\"] * (1 + game.getEffect(\"biolabBiofuelScienceMaxRatio\") * self.on);\n\t\t\t\t}\n\n\t\t\t\treturn amt;\n\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "buildings.warehouse.calculateEffects",
+    "source": "function(self, game){\n\t\t\tvar stageMeta = self.stages[self.stage];\n            if (self.stage == 0){\n                var effects = {\n\t\t\t\t\t\"catnipMax\": 0,\n\t\t\t\t\t\"woodMax\": 150,\n\t\t\t\t\t\"mineralsMax\": 200,\n\t\t\t\t\t\"coalMax\": 30,\n\t\t\t\t\t\"ironMax\": 25,\n\t\t\t\t\t\"titaniumMax\": 10,\n\t\t\t\t\t\"goldMax\": 5\n\t\t\t\t};\n\t\n\t\t\t\tif (game.workshop.get(\"silos\").researched){\n\t\t\t\t\teffects[\"catnipMax\"] = 750;\n\t\t\t\t}\n\t\n\t\t\t\tstageMeta.effects = game.resPool.addBarnWarehouseRatio(effects);\n            } else if (self.stage == 1){\n\t\t\tvar effects = {\n\t\t\t\t\t\"moonBaseStorageBonus\": 0.0085,\n\t\t\t\t\t\"planetCrackerStorageBonus\": 0.0085,\n\t\t\t\t\t\"cryostationStorageBonus\": 0.0085,\n\t\t\t\t\t\"energyConsumption\": 5,\n\t\t\t\t\t\"tradeVolume\": 0\n\t\t\t};\n\t\t\tif (self.on >= 10) {\n\t\t\t\t//The first 10 Spaceports each cost 5Wt to run.\n\t\t\t\t//The 11th Spaceport costs 6Wt to run.\n\t\t\t\t//The 12th Spaceport costs 7Wt to run.\n\t\t\t\t//etc.\n\t\t\t\teffects[ \"energyConsumption\" ] = 0.5 * (self.on - 9) + 45 / self.on;\n\t\t\t}\n\t\t\tif (game.workshop.get(\"freightfulExchange\").researched){\n\t\t\t\tstageMeta.description = $I(\"buildings.spaceport.desc\") + \"<br>\" + $I(\"buildings.spaceport.desc.automation\");\n\t\t\t} else {\n\t\t\t\tstageMeta.description = $I(\"buildings.spaceport.desc\");\n\t\t\t}\n\t\t\tif (game.workshop.get(\"freightfulExchange\").researched && self.isAutomationEnabled === null){\n\t\t\t\tself.isAutomationEnabled = true;\n\t\t\t\tstageMeta.isAutomationEnabled = true;\n\t\t\t} else if (!game.workshop.get(\"freightfulExchange\").researched && self.isAutomationEnabled !== null) {\n\t\t\t\tself.isAutomationEnabled = null;\n\t\t\t\tstageMeta.isAutomationEnabled = null;\n\t\t\t}\n\t\t\tif (self.isAutomationEnabled){\n\t\t\t\teffects[\"tradeVolume\"] = 0.5 + (game.workshop.get(\"transportSuperposition\").researched? 0.5 : 0);\n\t\t\t} else {\n\t\t\t\teffects[\"tradeVolume\"] = 0;\n\t\t\t}\n                stageMeta.effects = effects;\n            }\n\t\t}"
+  },
+  {
+    "path": "buildings.harbor.calculateEffects",
+    "source": "function(self, game){\n\t\t\tvar effects = {\n\t\t\t\t\"catnipMax\": 2500,\n\t\t\t\t\"woodMax\": 700,\n\t\t\t\t\"mineralsMax\": 950,\n\t\t\t\t\"coalMax\": 100,\n\t\t\t\t\"ironMax\": 150,\n\t\t\t\t\"titaniumMax\": 50,\n\t\t\t\t\"goldMax\": 25\n\t\t\t};\n\n\t\t\teffects[\"coalMax\"] *= (1 + game.getEffect(\"harborCoalRatio\"));\n\n\t\t\tvar cargoShips = game.workshop.get(\"cargoShips\");\n\t\t\tif (cargoShips.researched){\n\t\t\t\tvar shipVal = game.resPool.get(\"ship\").value;\n\n\t\t\t\t//100% to 225% with slow falldown on the 75%\n\t\t\t\tvar limit = 2.25 + game.getEffect(\"shipLimit\") * game.bld.get(\"reactor\").on * (1 + game.getEffect(\"harborLimitRatioPolicy\"));\n\t\t\t\tvar ratio = 1 + game.getLimitedDR(cargoShips.effects[\"harborRatio\"] * shipVal, limit);\n\n\t\t\t\teffects[\"catnipMax\"] *= ratio;\n\t\t\t\teffects[\"woodMax\"] *= ratio;\n\t\t\t\teffects[\"mineralsMax\"] *= ratio;\n\t\t\t\teffects[\"coalMax\"] *= ratio;\n\t\t\t\teffects[\"ironMax\"] *= ratio;\n\t\t\t\teffects[\"titaniumMax\"] *= ratio;\n\t\t\t\teffects[\"goldMax\"] *= ratio;\n\t\t\t}\n\n\t\t\tself.effects = game.resPool.addBarnWarehouseRatio(effects);\n\t\t}"
+  },
+  {
+    "path": "buildings.mine.calculateEffects",
+    "source": "function(self, game){\n\t\t\tvar effects = {\n\t\t\t\t\"mineralsRatio\": 0.2,\n\t\t\t\t\"coalPerTickBase\": 0,\n\t\t\t\t\"cathPollutionPerTickProd\": 0.08\n\t\t\t};\n\n\t\t\tif (game.workshop.get(\"deepMining\").researched){\n\t\t\t\t//fun but ugly hack\n\t\t\t\teffects[\"coalPerTickBase\"] = 0.003;\n\t\t\t}\n\n\t\t\tself.effects = effects;\n\t\t\tself.togglable = game.science.get(\"ecology\").researched;\n\t\t}"
+  },
+  {
+    "path": "buildings.quarry.calculateEffects",
+    "source": "function(self, game){\n\t\t\tvar effects = {\n\t\t\t\t\"mineralsRatio\": 0.35,\n\t\t\t\t\"coalPerTickBase\": 0.015,\n\t\t\t\t\"uraniumPerTickBase\": 0,\n\t\t\t\t\"cathPollutionPerTickProd\": 0.25,\n\t\t\t\t\"slabCraftRatio\": 0\n\t\t\t};\n\t\t\tif (game.workshop.get(\"orbitalGeodesy\").researched){\n\t\t\t\teffects[\"uraniumPerTickBase\"] = 0.0005; //4% of accelerator output\n\t\t\t}\n\t\t\tif (game.science.getPolicy(\"nagaRelationsMasons\").researched){\n\t\t\t\teffects[\"slabCraftRatio\"] = game.getEffect(\"quarrySlabCraftBonus\");\n\t\t\t}\n\t\t\tself.effects = effects;\n\t\t\tself.togglable = game.science.get(\"ecology\").researched;\n\t\t}"
+  },
+  {
+    "path": "buildings.smelter.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tvar smelterRatio = (1 + game.getEffect(\"smelterRatio\"));\n\t\t\tself.effects[\"ironPerTickAutoprod\"] = 0.02 * smelterRatio;\n\n\t\t\tif (game.workshop.get(\"goldOre\").researched){\n\t\t\t\tself.effects[\"goldPerTickAutoprod\"] = 0.001;\n\t\t\t} else {\n\t\t\t\tself.effects[\"goldPerTickAutoprod\"] = 0;\n\t\t\t}\n\n\t\t\tif (game.workshop.get(\"coalFurnace\").researched){\n\t\t\t\tself.effects[\"coalPerTickAutoprod\"] = 0.005 * smelterRatio;\n\t\t\t} else {\n\t\t\t\tself.effects[\"coalPerTickAutoprod\"] = 0;\n\t\t\t}\n\n\t\t\tif (game.workshop.get(\"nuclearSmelters\").researched){\n\t\t\t\tself.effects[\"titaniumPerTickAutoprod\"] = 0.0015;\n\t\t\t} else {\n\t\t\t\tself.effects[\"titaniumPerTickAutoprod\"] = 0;\n\t\t\t}\n\n\t\t\tself.effects[\"woodPerTickCon\"] = -0.05;\n\t\t\tself.effects[\"mineralsPerTickCon\"] = -0.1;\n\n\t\t\tfor (var i in self.effects) {\n\t\t\t\tself.effectsCalculated[i] = self.effects[i];\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "buildings.smelter.action",
+    "source": "function(self, game){\n\t\t\t// TODO: How to integrate autoProdRatio with calculateEffects?\n\n\t\t\tif (self.on < 1){\n\t\t\t\treturn;\n\t\t\t}\n\n\t\t\t//safe switch for IW to save precious resources, as per players request\n\t\t\t//only if option is enabled, because Chris says so\n\t\t\tvar iron = game.resPool.get(\"iron\");\n\t\t\tif (game.ironWill && game.opts.IWSmelter && iron.value > iron.maxValue * 0.95){\n\t\t\t\tself.on = 0;\n\t\t\t\treturn;\n\t\t\t}\n\n\t\t\tvar amt = game.resPool.getAmtDependsOnStock(\n\t\t\t\t[{res: \"wood\", amt: -self.effectsCalculated[\"woodPerTickCon\"]},\n\t\t\t\t {res: \"minerals\", amt: -self.effectsCalculated[\"mineralsPerTickCon\"]}],\n\t\t\t\tself.on\n\t\t\t);\n\t\t\tfor (var i in self.effects) {\n\t\t\t\tif (i == \"woodPerTickCon\" ||\n\t\t\t\t\ti == \"mineralsPerTickCon\" ||\n\t\t\t\t\ti == \"coalPerTickAutoprod\" ||\n\t\t\t\t\ti == \"ironPerTickAutoprod\" ||\n\t\t\t\t\ti == \"titaniumPerTickAutoprod\" ||\n\t\t\t\t\ti == \"goldPerTickAutoprod\" ) {\n\t\t\t\t\tself.effects[i] = self.effectsCalculated[i] * amt;\n\t\t\t\t}\n\t\t\t}\n\n\t\t\treturn amt;\n\t\t}"
+  },
+  {
+    "path": "buildings.calciner.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tself.basicProductionCalculation(self, game);\n\t\t\tself.steelProductionCalculation(self, game);\n\t\t}"
+  },
+  {
+    "path": "buildings.calciner.basicProductionCalculation",
+    "source": "function(self, game) {\n\t\t\tself.effects[\"mineralsPerTickCon\"] = -1.5;\n\t\t\tself.effects[\"oilPerTickCon\"] = -0.024; //base + 0.01\n\t\t\tvar calcinerRatio = game.getEffect(\"calcinerRatio\");\n\t\t\tself.effects[\"ironPerTickAutoprod\"] = 0.15 * ( 1 + calcinerRatio );\n\t\t\tself.effects[\"titaniumPerTickAutoprod\"] = 0.0005 * ( 1 + calcinerRatio * 3 );\n\n\t\t\tself.effectsCalculated[\"mineralsPerTickCon\"] = self.effects[\"mineralsPerTickCon\"];\n\t\t\tself.effectsCalculated[\"oilPerTickCon\"] = self.effects[\"oilPerTickCon\"];\n\t\t\tself.effectsCalculated[\"ironPerTickAutoprod\"] = self.effects[\"ironPerTickAutoprod\"];\n\t\t\tself.effectsCalculated[\"titaniumPerTickAutoprod\"] = self.effects[\"titaniumPerTickAutoprod\"];\n\t\t}"
+  },
+  {
+    "path": "buildings.calciner.steelProductionCalculation",
+    "source": "function(self, game, calledByAction) {\n\t\t\tself.effects[\"coalPerTickCon\"] = 0;\n\t\t\tself.effects[\"ironPerTickCon\"] = 0;\n\t\t\tself.effects[\"steelPerTickProd\"] = 0;\n\n\t\t\tvar steelRatio = game.getEffect(\"calcinerSteelRatio\");\n\t\t\tif (steelRatio == 0) {\n\t\t\t\tself.description = $I(\"buildings.calciner.desc\");\n\t\t\t\tself.isAutomationEnabled = null;\n\t\t\t} else {\n\t\t\t\tself.description = $I(\"buildings.calciner.desc\") + \"<br>\" +\n\t\t\t\t\t$I(\"buildings.calciner.desc.automation\", [(100 * steelRatio).toFixed()]);\n\t\t\t\tif (self.isAutomationEnabled == null) {\n\t\t\t\t\tself.isAutomationEnabled = true;\n\t\t\t\t}\n\n\t\t\t\tif (self.isAutomationEnabled) {\n\n\t\t\t\t\t// Second conversion of some of the iron that was just created, to steel\n\t\t\t\t\tvar difference = self.effects[\"ironPerTickAutoprod\"] * steelRatio * game.bld.getAutoProductionRatio(); //HACK\n\t\t\t\t\t// Cycle Effect\n\t\t\t\t\tvar effectsTemp = {};\n\t\t\t\t\teffectsTemp[\"iron\"] = difference;\n\t\t\t\t\tgame.calendar.cycleEffectsFestival(effectsTemp);\n\t\t\t\t\tdifference = effectsTemp[\"iron\"];\n\n\t\t\t\t\t//necrocracy global effect\n\t\t\t\t\tdifference *= (1 + (game.resPool.get(\"sorrow\").value * game.getEffect(\"blsProductionBonus\")));\n\t\t\t\t\t//policy ratio effects\n\t\t\t\t\tdifference *= (1 + game.getEffect(\"ironPolicyRatio\"));\n\n\t\t\t\t\tself.effects[\"coalPerTickCon\"] = -difference;\n\t\t\t\t\tself.effects[\"ironPerTickCon\"] = -difference;\n\t\t\t\t\tself.effects[\"steelPerTickProd\"] = difference / 100;\n\n\t\t\t\t\tif (calledByAction){\n\t\t\t\t\t\tvar amt = game.resPool.getAmtDependsOnStock(\n\t\t\t\t\t\t\t[{res: \"coal\", amt: -self.effects[\"coalPerTickCon\"]},\n\t\t\t\t\t\t\t{res: \"iron\", amt: -self.effects[\"ironPerTickCon\"]}],\n\t\t\t\t\t\t\tself.on\n\t\t\t\t\t\t);\n\n\t\t\t\t\t\tself.effects[\"coalPerTickCon\"] *= amt;\n\t\t\t\t\t\tself.effects[\"ironPerTickCon\"] *= amt;\n\n\t\t\t\t\t\t// Automated production, metallurgist leader won't help here\n\t\t\t\t\t\tself.effects[\"steelPerTickProd\"] *= amt * (1 + game.getCraftRatio() * game.getEffect(\"calcinerSteelCraftRatio\") + game.bld.get(\"reactor\").on * game.getEffect(\"calcinerSteelReactorBonus\")) *\n\t\t\t\t\t\t(1 + game.getEffect(\"calcinerSteelRatioBonus\"));\n\n\t\t\t\t\t\treturn amt;\n\t\t\t\t\t}\n\t\t\t\t\telse {\n\t\t\t\t\t\tself.effects[\"steelPerTickProd\"] *= (1 + game.getCraftRatio() * game.getEffect(\"calcinerSteelCraftRatio\") + game.bld.get(\"reactor\").on * game.getEffect(\"calcinerSteelReactorBonus\"));\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\treturn -1;\n\t\t}"
+  },
+  {
+    "path": "buildings.calciner.action",
+    "source": "function(self, game){\n\t\t\t// TODO: How to integrate autoProdRatio with calculateEffects?\n\n\t\t\tif (self.on < 1){\n\t\t\t\treturn;\n\t\t\t}\n\n\t\t\tvar amt = game.resPool.getAmtDependsOnStock(\n\t\t\t\t[{res: \"minerals\", amt: -self.effectsCalculated[\"mineralsPerTickCon\"]},\n\t\t\t\t {res: \"oil\", amt: -self.effectsCalculated[\"oilPerTickCon\"]}],\n\t\t\t\tself.on\n\t\t\t);\n\t\t\tself.effects[\"mineralsPerTickCon\"] = self.effectsCalculated[\"mineralsPerTickCon\"] * amt;\n\t\t\tself.effects[\"oilPerTickCon\"] = self.effectsCalculated[\"oilPerTickCon\"] * amt;\n\t\t\tself.effects[\"ironPerTickAutoprod\"] = self.effectsCalculated[\"ironPerTickAutoprod\"] * amt;\n\t\t\tself.effects[\"titaniumPerTickAutoprod\"] = self.effectsCalculated[\"titaniumPerTickAutoprod\"] * amt;\n\n\t\t\tvar amtFinal = amt;\n\n\t\t\t//self.effects[\"coalPerTickAutoprod\"] = self.effects[\"ironPerTickAutoprod\"] * game.getEffect(\"calcinerCoalRatio\");\n\n\t\t\tamt = self.steelProductionCalculation(self, game, true);\n\t\t\tif (amt > -1){\n\t\t\t\tamtFinal = (amt + amtFinal)/2;\n\t\t\t}\n\t\t\treturn amtFinal;\n\t\t}"
+  },
+  {
+    "path": "buildings.steamworks.calculateEffects",
+    "source": "function(self, game){\n\t\t\tself.effects[\"coalRatioGlobal\"] = -0.8 + game.getEffect(\"coalRatioGlobalReduction\");\n\n\t\t\tvar amt = 0;\n\t\t\tif (game.workshop.get(\"printingPress\").researched){\n\t\t\t\tamt = 0.0005;\t\t\t\t\t\t// 2 per year per SW\n\n\t\t\t\tif (game.workshop.get(\"offsetPress\").researched){\n\t\t\t\t\tamt *= 4;\n\t\t\t\t}\n\t\t\t\tif (game.workshop.get(\"photolithography\").researched){\n\t\t\t\t\tamt *= 4;\n\t\t\t\t}\n\t\t\t}\n\t\t\tself.effects[\"manuscriptPerTickProd\"] = amt;\n\t\t\tself.effects[\"magnetoBoostRatio\"] = 0.15 + game.getEffect(\"magnetoBoostBonusPolicy\");\n\n\t\t\t//Update description to explain what automation does:\n\t\t\tif (game.workshop.get(\"factoryAutomation\").researched) {\n\t\t\t\tself.description = $I(\"buildings.steamworks.desc\") + \"<br>\" + $I(\"buildings.steamworks.desc.automation\");\n\t\t\t} else {\n\t\t\t\tself.description = $I(\"buildings.steamworks.desc\");\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "buildings.steamworks.action",
+    "source": "function(self, game) {\n\t\t\tif (game.workshop.get(\"factoryAutomation\").researched) {\n\t\t\t\tif (self.isAutomationEnabled == null) { //force non-null value\n\t\t\t\t\tself.isAutomationEnabled = true;\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tself.isAutomationEnabled = null;\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tif (self.on < 1 || self.jammed) {\n\t\t\t\treturn;\n\t\t\t}\n\n\t\t\tvar wood = game.resPool.get(\"wood\");\n\t\t\tvar minerals = game.resPool.get(\"minerals\");\n\t\t\tvar iron = game.resPool.get(\"iron\");\n\n\t\t\tif (wood.maxValue == 0 || minerals.maxValue == 0) {\n\t\t\t\t// Hack to prevent factory automation from starting\n\t\t\t\t// when the page is first loaded, before caps are\n\t\t\t\treturn;\n\t\t\t}\n\n\t\t\tvar baseAutomationRate = 0.02;\n\t\t\t// Cap automation at 90% of resource cap to prevent trying to craft more than you have\n\t\t\tvar automationRate = Math.min(baseAutomationRate * (self.on + 1), 0.9);\n\n\t\t\tvar newCrafter = function(consumedResource, craftedResourceName, isAllowed) {\n\t\t\t\tvar consumedQuantity = consumedResource.value * automationRate;\n\t\t\t\treturn {\n\t\t\t\t\tnumberOfCrafts: isAllowed && consumedResource.value >= consumedResource.maxValue * (1 - baseAutomationRate)\n\t\t\t\t\t\t? Math.max(0, Math.floor(consumedQuantity / game.workshop.getCraft(craftedResourceName).prices[0].val))\n\t\t\t\t\t\t: 0,\n\t\t\t\t\tcraft: function() {\n\t\t\t\t\t\tif (this.numberOfCrafts > 0) {\n\t\t\t\t\t\t\tgame.workshop.craft(craftedResourceName, this.numberOfCrafts, true /*suppressUndo*/);\n\t\t\t\t\t\t\t// Automated production, metallurgist leader won't help here\n\t\t\t\t\t\t\tgame.msg($I(\"bld.msg.automation.\" + craftedResourceName + \"s\", [game.getDisplayValueExt(consumedQuantity), game.getDisplayValueExt(this.numberOfCrafts * (1 + game.getCraftRatio()))]), null, \"workshopAutomation\", true);\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t};\n\t\t\t};\n\n\t\t\tvar beamCrafter = newCrafter(wood, \"beam\", true);\n\t\t\tvar slabCrafter = newCrafter(minerals, \"slab\", true);\n\t\t\tvar plateCrafter = newCrafter(iron, \"plate\", game.workshop.get(\"pneumaticPress\").researched);\n\n\t\t\tif (beamCrafter.numberOfCrafts == 0 && slabCrafter.numberOfCrafts == 0 && plateCrafter.numberOfCrafts == 0) {\n\t\t\t\treturn;\n\t\t\t}\n\n\t\t\t//Jam until next year\n\t\t\tself.jammed = true;\n\n\t\t\tif (!self.isAutomationEnabled) {\n\t\t\t\tgame.msg($I(\"bld.msg.automation.skip\"), null, \"workshopAutomation\");\n\t\t\t\treturn;\n\t\t\t}\n\n\t\t\tbeamCrafter.craft();\n\t\t\tslabCrafter.craft();\n\t\t\tplateCrafter.craft();\n\t\t\tgame.msg($I(\"bld.msg.automation\"), null, \"workshopAutomation\");\n\t\t}"
+  },
+  {
+    "path": "buildings.magneto.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tvar maxPhantoms = self.getMaxPhantoms(self, game);\n\t\t\tif (maxPhantoms > 0) {\n\t\t\t\tself.description = $I(\"buildings.magneto.desc\") + \"<br>\" + $I(\"buildings.magneto.phantoms\", [maxPhantoms]);\n\t\t\t} else {\n\t\t\t\tself.description = $I(\"buildings.magneto.desc\");\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "buildings.magneto.action",
+    "source": "function(self, game){\n\t\t\tvar oil = game.resPool.get(\"oil\");\n\t\t\tif (oil.value + self.effects[\"oilPerTick\"] <= 0){\n\t\t\t\tself.on--;//Turn off one per tick until oil flow is sufficient\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "buildings.magneto.getMaxPhantoms",
+    "source": "function(self, game) {\n\t\t\tvar hydroPlant = game.bld.getBuildingExt(\"aqueduct\").meta;\n\t\t\tif (hydroPlant.stage == 1 && game.science.getPolicy(\"lizardRelationsEcologists\").researched) {\n\t\t\t\treturn Math.floor(Math.min(hydroPlant.on / 3, self.val * 0.8));\n\t\t\t}\n\t\t\t//Else, policy isn't active\n\t\t\treturn 0;\n\t\t}"
+  },
+  {
+    "path": "buildings.magneto.getPhantomMagnetos",
+    "source": "function(self, game) {\n\t\t\tif (self.on == 0) {\n\t\t\t\t//At least 1 real Magneto must be on to benefit from phantoms.\n\t\t\t\treturn 0;\n\t\t\t}\n\t\t\t//Can't benefit from more phantoms than there are inactive Magnetos\n\t\t\treturn Math.min(self.getMaxPhantoms(self, game), self.val - self.on);\n\t\t}"
+  },
+  {
+    "path": "buildings.lumberMill.calculateEffects",
+    "source": "function(self, game){\n\t\t\tself.effects[\"woodRatio\"] = 0.1 + game.getEffect(\"lumberMillRatio\") * 0.1;\n\t\t}"
+  },
+  {
+    "path": "buildings.oilWell.calculateEffects",
+    "source": "function(self, game) {\n\t\t\t//The upgrade that optionally increases oil prod at the cost of energy:\n\t\t\tvar hasPumpjack = game.workshop.get(\"pumpjack\").researched;\n\t\t\tself.togglable = hasPumpjack;\n\n\t\t\tif (hasPumpjack) {\n\t\t\t\tself.description = $I(\"buildings.oilWell.desc\") + \"<br>\" + $I(\"buildings.oilWell.desc.automation\");\n\t\t\t\tif (self.isAutomationEnabled == null) { //force non-null value\n\t\t\t\t\tself.isAutomationEnabled = true;\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tself.description = $I(\"buildings.oilWell.desc\");\n\t\t\t\tself.isAutomationEnabled = null;\n\t\t\t}\n\n\t\t\tvar oilRatio = 1 + game.getEffect(\"oilWellRatio\");\n\t\t\tif (self.isAutomationEnabled == false) {\n\t\t\t\toilRatio -= game.workshop.get(\"pumpjack\").effects[\"oilWellRatio\"];\n\t\t\t}\n\t\t\tself.effects[\"oilPerTickBase\"] = 0.02 * oilRatio;\n\n\t\t\tself.effects[\"energyConsumption\"] = self.isAutomationEnabled\n\t\t\t\t? 1 : 0;\n\t\t\tself.effects[\"cathPollutionPerTickProd\"] = self.isAutomationEnabled\n\t\t\t\t? 1 : 0;\n\t\t}"
+  },
+  {
+    "path": "buildings.workshop.calculateEffects",
+    "source": "function(self, game){\n\t\t\tif (self.val) {\n\t\t\t\tgame.time.queue.unlockQueueSource(\"upgrades\");\n\t\t\t\tif (self.val > 1) {\n\t\t\t\t\tvar thePolicy = game.science.getPolicy(\"scientificCommunism\");\n\t\t\t\t\tif (!thePolicy.researched) {\n\t\t\t\t\t\tthePolicy.blocked = true;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "buildings.factory.calculateEffects",
+    "source": "function(self, game){\n\t\t\tif (self.val > 0) {\n\t\t\t\tvar thePolicy = game.science.getPolicy(\"scientificCommunism\");\n\t\t\t\tif (!thePolicy.researched) {\n\t\t\t\t\tthePolicy.blocked = true;\n\t\t\t\t}\n\t\t\t}\n\t\t\tvar effects = {\n\t\t\t\t\"craftRatio\": 0.05 * (1 + game.getEffect(\"environmentFactoryCraftBonus\"))\n\t\t\t};\n\n\t\t\tif (game.workshop.get(\"factoryLogistics\").researched){\n\t\t\t\teffects[\"craftRatio\"] = 0.06 * (1 + game.getEffect(\"environmentFactoryCraftBonus\"));\n\t\t\t}\n\n\t\t\teffects[\"energyConsumption\"] = 2;\n\t\t\tif (game.workshop.get(\"carbonSequestration\").researched){\n\t\t\t\tself.description = $I(\"buildings.factory.desc\") + \"<br>\" + $I(\"buildings.factory.desc.automation\");\n\t\t\t\tself.isAutomationEnabled = (self.isAutomationEnabled === null) ? true : self.isAutomationEnabled;\n\t\t\t} else {\n\t\t\t\tself.description = $I(\"buildings.factory.desc\");\n\t\t\t\tself.isAutomationEnabled = null;\n\t\t\t}\n\t\t\teffects[\"energyConsumption\"] *= (self.isAutomationEnabled)? 2 : 1;\n\t\t\teffects[\"cathPollutionPerTickProd\"] = (self.isAutomationEnabled)? 0: (game.workshop.get(\"carbonSequestration\").researched)? 1 : 2;\n\t\t\teffects[\"cathPollutionPerTickCon\"] = (self.isAutomationEnabled)? -2: 0;\n\t\t\tself.effects = effects;\n\t\t}"
+  },
+  {
+    "path": "buildings.reactor.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tself.effects[\"uraniumPerTick\"] = -0.001 * (1 - game.getEffect(\"uraniumRatio\"));\n\t\t\tif (game.workshop.get(\"thoriumReactors\").researched) {\n\t\t\t\tself.description = $I(\"buildings.reactor.desc\") + \"<br>\" + $I(\"buildings.reactor.desc.automation\");\n\t\t\t\tif (self.isAutomationEnabled == null ) {\n\t\t\t\t\tself.isAutomationEnabled = true; //force non-null value\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tself.description = $I(\"buildings.reactor.desc\");\n\t\t\t\tself.isAutomationEnabled = null;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "buildings.reactor.action",
+    "source": "function(self, game) {\n\t\t\tif (game.resPool.get(\"uranium\").value + self.effects[\"uraniumPerTick\"] <= 0) {\n\t\t\t\tself.on = 0;\n\t\t\t}\n\n\t\t\tvar stopAutomation = self.isAutomationEnabled == false || (self.isAutomationEnabled && game.resPool.get(\"thorium\").value <= 0);\n\t\t\tself.effects[\"thoriumPerTick\"] = stopAutomation ? 0 : game.getEffect(\"reactorThoriumPerTick\");\n\n\t\t\tvar energyRatio = 1 + game.getEffect(\"reactorEnergyRatio\");\n\t\t\tif (stopAutomation) {\n\t\t\t\tenergyRatio -= game.workshop.get(\"thoriumReactors\").effects[\"reactorEnergyRatio\"];\n\t\t\t\tself.isAutomationEnabled = false;\n\t\t\t}\n\t\t\tself.effects[\"energyProduction\"] = 10 * energyRatio;\n\t\t}"
+  },
+  {
+    "path": "buildings.accelerator.calculateEffects",
+    "source": "function(self, game){\n\t\t\tself.effects[\"energyConsumption\"] = 2;\n\n\t\t\tself.effects[\"scienceMax\"] = 0;\n\t\t\tif (game.workshop.get(\"lhc\").researched){\n\t\t\t\tself.effects[\"scienceMax\"] = 2500;\n\t\t\t}\n\n\t\t\t//------------- limit upgrades ------------\n\t\t\tvar capRatio = 0;\n\t\t\tif (game.workshop.get(\"energyRifts\").researched){\n\t\t\t\tcapRatio = (1 + game.getEffect(\"acceleratorRatio\"));\n\t\t\t}\n\n\t\t\tself.effects[\"catnipMax\"]   = 30000 * capRatio;\n\t\t\tself.effects[\"woodMax\"]     = 20000 * capRatio;\n\t\t\tself.effects[\"mineralsMax\"] = 25000 * capRatio;\n\t\t\tself.effects[\"coalMax\"]     =  2500 * capRatio;\n\t\t\tself.effects[\"ironMax\"]     =  7500 * capRatio;\n\t\t\tself.effects[\"titaniumMax\"] =   750 * capRatio;\n\t\t\tself.effects[\"goldMax\"]     =   250 * capRatio;\n\t\t}"
+  },
+  {
+    "path": "buildings.accelerator.action",
+    "source": "function(self, game){\n\t\t\t// TODO: How to integrate autoProdRatio with calculateEffects?\n\n\t\t\tself.effects[\"titaniumPerTickCon\"] = -0.015;\n\t\t\tself.effects[\"uraniumPerTickAutoprod\"] = 0.0025;\n\n\t\t\tvar amt = game.resPool.getAmtDependsOnStock(\n\t\t\t\t[{res: \"titanium\", amt: -self.effects[\"titaniumPerTickCon\"]}],\n\t\t\t\tself.on\n\t\t\t);\n\t\t\tself.effects[\"titaniumPerTickCon\"] *= amt;\n\t\t\tself.effects[\"uraniumPerTickAutoprod\"] *= amt;\n\n\t\t\treturn amt;\n\t\t}"
+  },
+  {
+    "path": "buildings.tradepost.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tself.effects[\"standingRatio\"] = game.workshop.get(\"caravanserai\").researched ? 0.0035 : 0;\n       }"
+  },
+  {
+    "path": "buildings.mint.calculateEffects",
+    "source": "function (self, game){\n\t\t\tself.effects[\"goldMax\"] = 100 * (1 + game.getEffect(\"warehouseRatio\"));\n\t\t}"
+  },
+  {
+    "path": "buildings.mint.action",
+    "source": "function(self, game){\n\t\t\t// TODO: How to integrate max manpower with calculateEffects?\n\n\t\t\tif (self.on < 1){\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tself.effects[\"goldPerTickCon\"] = -0.005; //~5 smelters\n\t\t\tself.effects[\"manpowerPerTickCon\"] = -0.75;\n\n\t\t\tvar manpower = game.resPool.get(\"manpower\");\n\t\t\tvar mpratio = (manpower.maxValue * 0.007) / 100;\n\t\t\tvar autocracyBonus = game.getEffect(\"rankLeaderBonusConversion\") * ((game.village.leader) ? game.village.leader.rank : 0);\n\n\t\t\t//hidden 1% boost to mints from village level\n\t\t\tmpratio *= (1 + game.village.map.villageLevel * 0.005);\n\t\t\tmpratio *= (1 + game.getEffect(\"mintRatio\"));\n\t\t\tself.effects[\"fursPerTickProd\"]  = mpratio * (1 + autocracyBonus / 2) * 1.25;\t//2\n\t\t\tself.effects[\"ivoryPerTickProd\"] = mpratio * (1 + autocracyBonus / 6) * 0.3 * (1 + game.getEffect(\"mintIvoryRatio\"));\t//1.5\n\n\t\t\tvar amt = game.resPool.getAmtDependsOnStock(\n\t\t\t\t[{res: \"gold\", amt: -self.effects[\"goldPerTickCon\"]},\n\t\t\t\t {res: \"manpower\", amt: -self.effects[\"manpowerPerTickCon\"]}],\n\t\t\t\tself.on\n\t\t\t);\n\t\t\tself.effects[\"goldPerTickCon\"] *= amt;\n\t\t\tself.effects[\"manpowerPerTickCon\"] *= amt;\n\t\t\tself.effects[\"fursPerTickProd\"] *= amt;\n\t\t\tself.effects[\"ivoryPerTickProd\"] *= amt;\n\n\t\t\treturn amt;\n\t\t}"
+  },
+  {
+    "path": "buildings.brewery.calculateEffects",
+    "source": "function(self, game){\n\t\t\tself.effects = {\n\t\t\t\t\"catnipPerTickCon\" : -1 * (1 + game.getEffect(\"breweryConsumptionRatio\")),\n\t\t\t\t\"spicePerTickCon\" : -0.1 * (1 + game.getEffect(\"breweryConsumptionRatio\")),\n\t\t\t\t\"festivalRatio\" : 0.01,\n\t\t\t\t\"festivalArrivalRatio\" : 0.001,\n\t\t\t\t\"manpowerRatio\" : game.getEffect(\"breweryPolicyManpowerRatio\")\n\t\t\t};\n\t\t\tself.effectsCalculated = dojo.clone(self.effects);\n\t\t}"
+  },
+  {
+    "path": "buildings.brewery.action",
+    "source": "function(self, game) {\n\t\t\tvar amt = game.resPool.getAmtDependsOnStock(\n\t\t\t\t[{res: \"catnip\", amt: -self.effectsCalculated[\"catnipPerTickCon\"]},\n\t\t\t\t {res: \"spice\", amt: -self.effectsCalculated[\"spicePerTickCon\"]}],\n\t\t\t\tself.on\n\t\t\t);\n\t\t\tself.effects[\"catnipPerTickCon\"] = self.effectsCalculated[\"catnipPerTickCon\"] * amt;\n\t\t\tself.effects[\"spicePerTickCon\"] = self.effectsCalculated[\"spicePerTickCon\"] * amt;\n\t\t\tself.effects[\"festivalRatio\"] = self.effectsCalculated[\"festivalRatio\"] * amt;\n\t\t\tself.effects[\"festivalArrivalRatio\"] = self.effectsCalculated[\"festivalArrivalRatio\"] * amt;\n\t\t\tself.effects[\"manpowerRatio\"] = self.effectsCalculated[\"manpowerRatio\"] * amt;\n\t\t\treturn amt;\n\t\t}"
+  },
+  {
+    "path": "buildings.amphitheatre.action",
+    "source": "function(self, game){\n\t\t\t//very ugly and crappy stuff\n\t\t\tif (self.stage == 1){\n\t\t\t\tvar btower = self.stages[1];\n\n\t\t\t\tbtower.effects[\"culturePerTickBase\"] = 1;\n\t\t\t\tbtower.effects[\"cultureMax\"] = 300;\n\n\t\t\t\tvar energyRatio = (game.resPool.energyProd / game.resPool.energyCons);\n\t\t\t\tif (energyRatio > 1){\n\t\t\t\t\tif (energyRatio > 1.75){\n\t\t\t\t\t\tenergyRatio = 1.75;\n\t\t\t\t\t}\n\t\t\t\t\tbtower.effects[\"culturePerTickBase\"] = Math.floor(energyRatio * 1000) / 1000;\n\t\t\t\t\tbtower.effects[\"cultureMax\"] = Math.floor( (300 * energyRatio) * 1000) / 1000;\n\t\t\t\t}\n\n\t\t\t\tvar broadcastTowerRatio = game.getEffect(\"broadcastTowerRatio\");\n\t\t\t\tvar totalRatio = game.space.getBuilding(\"sattelite\").on * broadcastTowerRatio;\n\n\t\t\t\tbtower.effects[\"culturePerTickBase\"] *= ( 1 + totalRatio);\n\t\t\t\tbtower.effects[\"cultureMax\"] *= ( 1 + totalRatio);\n\t\t\t}\n        }"
+  },
+  {
+    "path": "buildings.chapel.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tvar effects = {\n\t\t\t\t\"culturePerTickBase\" : 0.05,\n\t\t\t\t\"faithPerTickBase\" : 0,\n\t\t\t\t\"cultureMax\" : 200,\n\t\t\t\t\"faithMax\" : 0\n\t\t\t};\n\t\t\tif (game.challenges.isActive(\"atheism\")) {\n\t\t\t\tself.description = $I(\"buildings.chapel.desc.atheism\");\n\t\t\t} else {\n\t\t\t\tself.description = $I(\"buildings.chapel.desc\");\n\t\t\t\teffects[\"faithPerTickBase\"] = 0.005;\n\t\t\t\tvar frescoes = game.religion.getRU(\"frescoes\");\n\t\t\t\tif (frescoes.on) {\n\t\t\t\t\t//The stripe parameter can be tweaked as needed for the sake of balancing.\n\t\t\t\t\teffects[\"faithMax\"] = game.getUnlimitedDR( frescoes.on, 1.65 /*stripe*/ ) * game.resPool.get(\"karma\").value;\n\t\t\t\t}\n\t\t\t}\n\t\t\tself.effects = effects;\n\t\t}"
+  },
+  {
+    "path": "buildings.temple.calculateEffects",
+    "source": "function(self, game){\n\t\t\tif (!game.challenges.isActive(\"atheism\")) {\n\t\t\t\tself.description = $I(\"buildings.temple.desc\");\n\t\t\t\tself.flavor = $I(\"buildings.temple.flavor\");\n\t\t\t\tif (self.val > 0){\n                    game.time.queue.unlockQueueSource(\"religion\");\n                }\n\t\t\t\tvar effects = {\n\t\t\t\t\t\"culturePerTickBase\" : 0.1,\n\t\t\t\t\t\"faithPerTickBase\" : 0,\n\t\t\t\t\t\"happiness\" : 0,\n\t\t\t\t\t\"manpowerMax\" : 0,\n\t\t\t\t\t\"scienceMax\" : 0,\n\t\t\t\t\t\"cultureMax\" : 0,\n\t\t\t\t\t\"faithMax\": 100\n\t\t\t\t};\n\n\t\t\t\tvar theology = game.science.get(\"theology\");\n\t\t\t\tif (theology.researched){\n\t\t\t\t\teffects[\"faithPerTickBase\"] = 0.0015;\n\t\t\t\t}\n\n\t\t\t\tvar stainedGlass = game.religion.getRU(\"stainedGlass\");\n\t\t\t\tif (stainedGlass.on){\n\t\t\t\t\teffects[\"culturePerTickBase\"] += 0.05 * stainedGlass.on;\n\t\t\t\t}\n\n\t\t\t\tvar scholastics = game.religion.getRU(\"scholasticism\");\n\t\t\t\tif (scholastics.on){\n\t\t\t\t\teffects[\"scienceMax\"] = 400 + 100 * scholastics.on;\n\t\t\t\t}\n\n\t\t\t\tvar sunAltar = game.religion.getRU(\"sunAltar\");\n\t\t\t\tif (sunAltar.on){\n\t\t\t\t\teffects[\"happiness\"] = 0.4 + 0.1 * sunAltar.on;\n\t\t\t\t\teffects[\"faithMax\"] += 50 * sunAltar.on;\n\t\t\t\t}\n\n\t\t\t\tvar goldenSpire = game.religion.getRU(\"goldenSpire\");\n\t\t\t\tif (goldenSpire.on){\n\t\t\t\t\teffects[\"faithMax\"] *= (1 + (0.4 + 0.1 * goldenSpire.on));\n\t\t\t\t}\n\n\t\t\t\tvar basilica = game.religion.getRU(\"basilica\");\n\t\t\t\tif (basilica.on){\n\t\t\t\t\teffects[\"culturePerTickBase\"] += 0.2 + 0.05 * (basilica.on - 1);\n\t\t\t\t\teffects[\"cultureMax\"] = 75 + 50 * basilica.on;\n\t\t\t\t}\n\n\t\t\t\tvar templars = game.religion.getRU(\"templars\");\n\t\t\t\tif (templars.on){\n\t\t\t\t\teffects[\"manpowerMax\"] = 50 + 25 * templars.on;\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tself.description = $I(\"buildings.temple.desc.atheism\");\n\t\t\t\tself.flavor = $I(\"buildings.temple.flavor.atheism\");\n\t\t\t\tvar effects = {\n\t\t\t\t\t\"culturePerTickBase\" : 0.1\n\t\t\t\t};\n\t\t\t}\n\n\t\t\tself.effects = effects;\n\t\t}"
+  },
+  {
+    "path": "buildings.unicornPasture.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tself.effects[\"unicornsPerTickBase\"] = 0.001;\n\t\t\tif (game.challenges.isActive(\"unicornTears\")) {\n\t\t\t\tself.effects[\"unicornsMax\"] = 50;\n\t\t\t\t//If combo of Atheism + Unicorn Tears, compensate for lack of SR bonus:\n\t\t\t\tif (game.challenges.isActive(\"atheism\")) {\n\t\t\t\t\tself.effects[\"unicornsPerTickBase\"] *= 5;\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tself.effects[\"unicornsMax\"] = 0;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "buildings.ziggurat.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tvar effects = {\n\t\t\t\tcultureMaxRatio: 0.08,\n\t\t\t\tunicornsMax: 0,\n\t\t\t\ttearsMax: 0\n\t\t\t};\n\t\t\tif (game.science.getPolicy(\"nagaRelationsCultists\").researched) {\n\t\t\t\tgame.upgrade(\n\t\t\t\t\tself.upgrades\n\t\t\t\t);\n\t\t\t\tvar multiplier = game.getEffect(\"zigguratTempleEffectPolicy\");\n\t\t\t\tvar templeEffects = Object.assign({}, game.bld.getBuildingExt(\"temple\").meta.effects);\n\t\t\t\t\n\t\t\t\tfor (var key in templeEffects) {\n\t\t\t\t\ttempleEffects[key] *= multiplier;\n\t\t\t\t}\n\t\t\t\t//Object.keys(templeEffects).forEach(key => {\n\t\t\t\t//\ttempleEffects[key] *= multiplier;\n\t\t\t\t//});\n\t\t\t\teffects = Object.assign(effects, templeEffects);\n\t\t\t}\n\t\t\teffects[\"cultureMaxRatio\"] = 0.08 + game.getEffect(\"cultureMaxRatioBonus\");\n\t\t\tif (game.challenges.isActive(\"unicornTears\")) {\n\t\t\t\teffects[\"unicornsMax\"] = 700;\n\t\t\t\teffects[\"tearsMax\"] = 3;\n\t\t\t}\n\t\t\tself.effects = effects;\n\t\t\tif (self.val){\n\t\t\t\tgame.time.queue.unlockQueueSource(\"zigguratUpgrades\");\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "buildings.chronosphere.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tself.effects[\"energyConsumption\"] = 20;\n\t\t\tself.effects[\"temporalFluxProduction\"] = game.getEffect(\"temporalFluxProductionChronosphere\");\n\t\t}"
+  },
+  {
+    "path": "buildings.aiCore.updateEffects",
+    "source": "function(self, game) {\n\t\t\t// Core #1: 2  ; Total:  2  ; Average: 2    =  8/4 = (3*1+5)/4\n\t\t\t// Core #2: 3.5; Total:  5.5; Average: 2.75 = 11/4 = (3*2+5)/4\n\t\t\t// Core #3: 5  ; Total: 10.5; Average: 3.5  = 14/4 = (3*3+5)/4\n\t\t\t// Core #4: 6.5; Total: 17  ; Average: 4.25 = 17/4 = (3*4+5)/4\n\t\t\t// etc.\n\t\t\tself.effects[\"energyConsumption\"] = (3 * self.on + 5) / 4;\n            var gflopsPerTickBase = 0.02 * (1 + game.getEffect(\"aiCoreProductivness\"));\n            self.effects[\"gflopsPerTickBase\"] = gflopsPerTickBase;\n\t\t\tself.effects[\"aiLevel\"] = Math.round(Math.log(Math.max(game.resPool.get(\"gflops\").value, 1)));\n\t\t}"
+  },
+  {
+    "path": "buildings.aiCore.action",
+    "source": "function(self, game) {\n\t\t\tgame.resPool.get(\"gflops\").value += self.effects[\"gflopsPerTickBase\"] * self.on;\n\t\t\tself.updateEffects(self, game);\n\t\t}"
+  },
+  {
+    "path": "buildings.aiCore.canSell",
+    "source": "function(self, game){\n\t\t\tif ((game.science.getPolicy(\"transkittenism\").researched == true) || (self.effects[\"aiLevel\"] < 15)){\n\t\t\t\treturn true;\n\t\t\t}\n\t\t\tgame.systemShockMode = true;\n\t\t\t// Send message since achievement pop takes time or may have already occurred.\n\t\t\tgame.msg($I(\"buildings.aicore.attemptsell\"));\n\t\t\treturn false;\n\t\t}"
+  },
+  {
+    "path": "buildings.zebraOutpost.calculateEffects",
+    "source": "function(self, game){\n\t\t\tif (game.workshop.getZebraUpgrade(\"darkRevolution\").researched){\n\t\t\t\tself.effects[\"zebraPreparations\"] = game.ironWill? 1:0.1;\n\t\t\t\tself.jammed = false;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "buildings.zebraOutpost.action",
+    "source": "function(self, game){\n\t\t\tif (self.val < 1 || self.jammed){\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tgame.upgrade(\n\t\t\t\tself.upgrades\n\t\t\t);\n\t\t\tself.jammed = true;\n\t\t}"
+  },
+  {
+    "path": "buildings.zebraWorkshop.calculateEffects",
+    "source": "function(self, game){\n\t\t\tif (game.workshop.getZebraUpgrade(\"bloodstoneInstitute\").researched){\n\t\t\t\tself.effects[\"bloodstoneRatio\"] = 0.01 * game.getLimitedDR(self.on * (game.ironWill? 1:0.1) * (game.karmaZebras + 1), game.getEffect(\"zebraPreparations\") + 40) / self.on;\n\t\t\t}\n\t\t\tif (self.val) {\n\t\t\t\tgame.time.queue.unlockQueueSource(\"zebraUpgrades\");\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "buildings.ivoryTemple.calculateEffects",
+    "source": "function(self, game){\n\t\t\tif (game.workshop.getZebraUpgrade(\"whispers\").researched && self.on > 0 && self.isAutomationEnabled == null){\n\t\t\t\tself.isAutomationEnabled = true;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "buildings.ivoryTemple.action",
+    "source": "function(self, game){\n\t\t\tif (self.isAutomationEnabled){\n\t\t\t\tself.effects = {\n\t\t\t\t\t\"ivoryPerTickCon\": -200,\n\t\t\t\t\t\"mineralsPerTickProd\": 2,\n\t\t\t\t\t\"titaniumPerTickCon\": -2,\n\t\t\t\t\t\"alicornPerTickCon\": -0.00002,\n\t\t\t\t\t\"tMythrilPerTick\": 0.00005,\n\t\t\t\t\t\"manpowerMax\": 10\n\t\t\t\t};\n\t\t\t} else {\n\t\t\t\tself.effects = {\n\t\t\t\t\t\"ivoryPerTickCon\": -100,\n\t\t\t\t\t\"mineralsPerTickProd\": 1,\n\t\t\t\t\t\"titaniumPerTickCon\": 0,\n\t\t\t\t\t\"alicornPerTickCon\": 0,\n\t\t\t\t\t\"tMythrilPerTick\": 0,\n\t\t\t\t\t\"manpowerMax\": 10\n\t\t\t\t};\n\t\t\t}\n\t\t\tvar amt = game.resPool.getAmtDependsOnStock(\n\t\t\t\t[{res: \"ivory\", amt: -self.effects[\"ivoryPerTickCon\"]},\n\t\t\t\t{res: \"titanium\", amt: -self.effects[\"titaniumPerTickCon\"]},\n\t\t\t\t{res: \"alicorn\", amt: -self.effects[\"alicornPerTickCon\"]}],\n\t\t\t\tself.on\n\t\t\t);\n\t\t\tself.effects[\"ivoryPerTickCon\"] *= amt;\n\t\t\tself.effects[\"mineralsPerTickProd\"] *= amt;\n\t\t\tself.effects[\"titaniumPerTickCon\"] *= amt;\n\t\t\tself.effects[\"alicornPerTickCon\"] *= amt;\n\t\t\tself.effects[\"tMythrilPerTick\"] *= amt;\n\t\t}"
+  },
+  {
+    "path": "jobs.scholar.calculateEffects",
+    "source": "function(self, game){\n\t\t\tvar modifiers = {\n\t\t\t\t\"science\" : 0.035\n\t\t\t};\n\n\t\t\tif (game.workshop.get(\"astrophysicists\").researched){\n\t\t\t\tmodifiers[\"starchart\"] = 0.0001;\t//i'm not entirely sure if it is too little or too much\n\t\t\t}\n\n\t\t\tself.modifiers = modifiers;\n\t\t}"
+  },
+  {
+    "path": "jobs.priest.calculateEffects",
+    "source": "function (self, game) {\n\t\t\tif (game.challenges.isActive(\"atheism\")){\n\t\t\t\tself.unlocked = false;\n\t\t\t\tfor (var i in game.village.sim.kittens){\n\t\t\t\t\tvar kitten = game.village.sim.kittens[i];\n\t\t\t\t\tif (kitten.job == \"priest\"){\n\t\t\t\t\t\tgame.village.unassignJob(kitten);\n\t\t\t\t\t\tconsole.warn(\"Kitten was unasigned from being a priest in atheism! \" + kitten.name + \" \" + kitten.surname);\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "jobs.priest.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn !game.challenges.isActive(\"atheism\");\n\t\t}"
+  },
+  {
+    "path": "jobs.geologist.calculateEffects",
+    "source": "function(self, game){\n\t\t\tvar coal = 0.015;\n\t\t\tvar gold = 0;\n\n\t\t\tif (game.workshop.get(\"miningDrill\").researched){\n\t\t\t\tcoal += 0.010;\n\t\t\t\tgold += 0.0005;\n\t\t\t}\n\t\t\tif (game.workshop.get(\"unobtainiumDrill\").researched){\n\t\t\t\tcoal += 0.015;\n\t\t\t\tgold += 0.0005;\n\t\t\t}\n\t\t\tif (game.workshop.get(\"geodesy\").researched){\n\t\t\t\tcoal += 0.0075;\n\t\t\t\tgold += 0.0008;\n\t\t\t} else {\n\t\t\t\t// Drills don't add gold before geodesy.\n\t\t\t\tgold = 0;\n\t\t\t}\n\n\t\t\tvar modifiers = {\n\t\t\t\t\"coal\" : coal\n\t\t\t};\n\t\t\tif (gold > 0){\n\t\t\t\tmodifiers[\"gold\"] = gold;\n\t\t\t}\n\n\t\t\tself.modifiers = modifiers;\n\t\t}"
+  },
+  {
+    "path": "jobs.ambassador.calculateEffects",
+    "source": "function(self, game) {\n\t\t\t//--- UPDATE DESCRIPTION\n\t\t\tvar scalesBasedOnEmbassies = game.getEffect(\"embassiesPerAmbassadorSlot\") > 0; //Boolean variable\n\t\t\tvar baseDescription = $I(\"village.job.ambassador.desc\");\n\t\t\tvar limitDescription = $I(\"village.job.ambassador.limit.per.race\");\n\n\t\t\tif (scalesBasedOnEmbassies) {\n\t\t\t\tvar computedLimit = game.village.getJobLimit(self.name);\n\t\t\t\tlimitDescription = $I(\"village.job.ambassador.limit.calculated\", [computedLimit]);\n\t\t\t}\n\t\t\tself.description = baseDescription + \"<br>\" + limitDescription;\n\t\t\tif (game.religion.getTU(\"holyGenocide\").val > 0) {\n\t\t\t\tself.description += \"<br>\" + $I(\"village.job.notAffectedHG\");\n\t\t\t}\n\n\t\t\t//--- UPDATE RESOURCE CONSUMPTION\n\t\t\tif (self.value > 5) {\n\t\t\t\tvar scalingBase = self.value - 5;\n\t\t\t\tself.modifiers[\"cultureConsumptionAmbassadors\"] = 20 * (1 + 0.025*scalingBase); //Quadratic scaling\n\t\t\t\tself.modifiers[\"spiceConsumptionAmbassadors\"] = 0.8 * (1 + 0.001*scalingBase*scalingBase); //Cubic scaling\n\t\t\t} else {\n\t\t\t\tself.modifiers[\"cultureConsumptionAmbassadors\"] = 20;\n\t\t\t\tself.modifiers[\"spiceConsumptionAmbassadors\"] = 0.8;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "techs.cryptotheology.handler",
+    "source": "function(game) {\n\t\t\tgame.time.queue.unlockQueueSource(\"transcendenceUpgrades\");\n\t\t}"
+  },
+  {
+    "path": "techs.voidSpace.handler",
+    "source": "function(game) {\n\t\t\t//This function is called at the time this tech is researched.\n\t\t\t//It's also called during the game-load process, but only if this tech is already researched.\n\t\t\tgame.time.queue.unlockQueueSource(\"voidSpace\");\n\t\t}"
+  },
+  {
+    "path": "upgrades.chronoforge.calculateEffects",
+    "source": "function(self, game){\n\t\t\tif (self.researched){\n\t\t\t\tgame.time.queue.unlockQueueSource(\"chronoforge\");\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "upgrades.compositeBow.calculateEffects",
+    "source": "function(self, game){\n\t\t\tself.effects[\"manpowerJobRatio\"] = 0.5 * (1 + game.getEffect(\"weaponEfficency\")); //weaponEfficency can't go beyond -1, see challenges.js for more info\n\t\t\t// give a small amount of catpower storage in iron will.\n\t\t\t// together with bolas and huntingArmor, this makes the base catpower\n\t\t\t// max 1000 (when at 0 paragon), which is necessary for unlocking trading\n\t\t\tself.effects[\"manpowerMax\"] = game.ironWill ? 100 : 0;\n\t\t}"
+  },
+  {
+    "path": "upgrades.crossbow.calculateEffects",
+    "source": "function(self, game){\n\t\t\tself.effects[\"manpowerJobRatio\"] = 0.25 * (1 + game.getEffect(\"weaponEfficency\")); //weaponEfficency can't go beyond -1, see challenges.js for more info\n\t\t}"
+  },
+  {
+    "path": "upgrades.railgun.calculateEffects",
+    "source": "function(self, game){\n\t\t\tself.effects[\"manpowerJobRatio\"] = 0.25 * (1 + game.getEffect(\"weaponEfficency\")); //weaponEfficency can't go beyond -1, see challenges.js for more info\n\t\t}"
+  },
+  {
+    "path": "upgrades.bolas.calculateEffects",
+    "source": "function(self, game){\n\t\t\tself.effects[\"manpowerMax\"] = game.ironWill ? 200 : 0;\n\t\t}"
+  },
+  {
+    "path": "upgrades.huntingArmor.calculateEffects",
+    "source": "function(self, game){\n\t\t\tself.effects[\"manpowerMax\"] = game.ironWill ? 600 : 0;\n\t\t}"
+  },
+  {
+    "path": "upgrades.transportSuperposition.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.workshop.get(\"freightfulExchange\").researched && game.science.get(\"dimensionalPhysics\").researched;\n\t\t}"
+  },
+  {
+    "path": "upgrades.advancedRefinement.handler",
+    "source": "function(game){\n\t\t\tgame.workshop.getCraft(\"wood\").prices = [{name: \"catnip\", val: 50}];\n\t\t}"
+  },
+  {
+    "path": "upgrades.unicornSelection.calculateEffects",
+    "source": "function(self, game) {\n\t\t\t//Increase max unicorns by +50%, but only in the Unicorn Tears Challenge:\n\t\t\tself.effects[\"unicornsMaxRatio\"] = game.challenges.isActive(\"unicornTears\") ? 0.5 : 0;\n\t\t}"
+  },
+  {
+    "path": "upgrades.alicornStable.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tif (game.challenges.isActive(\"unicornTears\")) {\n\t\t\t\tself.description = $I(\"workshop.alicornStable.desc\");\n\t\t\t\tself.effects[\"alicornMax\"] = 0.2;\n\t\t\t} else {\n\t\t\t\tself.description = $I(\"workshop.alicornStable.desc.noChallenge\");\n\t\t\t\tself.effects[\"alicornMax\"] = 0;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "upgrades.seti.handler",
+    "source": "function(game) {\n\t\t\tgame.console.lockFilter(\"astronomicalEvent\");\n\t\t\tif (game.calendar.observeRemainingTime > 0) {\n\t\t\t\tgame.calendar.observeHandler();\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "policies.liberty.calculateEffects",
+    "source": "function(self, game){\n\t\t\tself.effects[\"maxKittens\"] = game.ironWill ? 0 : 1;\n\t\t}"
+  },
+  {
+    "path": "policies.authocracy.calculateEffects",
+    "source": "function(self, game){\n\t\t\tvar uncappedHousing = 0;\n\t\t\tfor (var i = 0; i < game.bld.buildingGroups.length; i++){\n\t\t\t\tif (game.bld.buildingGroups[i].name == \"population\"){\n\t\t\t\t\tfor (var k = 0; k < game.bld.buildingGroups[i].buildings.length; k++){\n\t\t\t\t\t\tvar building = game.bld.getBuildingExt(game.bld.buildingGroups[i].buildings[k]);\n\t\t\t\t\t\tif (!game.resPool.isStorageLimited(game.bld.getPrices(building.meta.name))){\n\t\t\t\t\t\t\tuncappedHousing += 1;\n\t\t\t\t\t\t\tbuilding.meta.almostLimited = self.researched && game.resPool.isStorageLimited(game.bld.getPrices(building.meta.name, 1));\n\t\t\t\t\t\t} else {\n\t\t\t\t\t\t\tbuilding.meta.almostLimited = false;\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t}\n\t\t\tself.effects[\"rankLeaderBonusConversion\"] = 0.004 * uncappedHousing;\n\t\t}"
+  },
+  {
+    "path": "policies.socialism.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tvar effects = {};\n\t\t\tif (game.science.getPolicy(\"scientificCommunism\").researched) {\n\t\t\t\tvar SCIENTIFIC_COMMUNISM_RATIO = 1.25;\n\t\t\t\tfor (var key in effects) {\n\t\t\t\t\teffects[key] *= SCIENTIFIC_COMMUNISM_RATIO;\n\t\t\t\t}\n\t\t\t}\n\t\t\tself.effects = effects;\n\t\t}"
+  },
+  {
+    "path": "policies.scientificCommunism.evaluateLocks",
+    "source": "function(game) {\n\t\t\t//Secret policy that's only available if you never had more than 1 Workshop & never had any Factories.\n\t\t\treturn game.bld.get(\"workshop\").val < 2 && game.bld.get(\"factory\").val < 1 && game.science.getPolicy(\"socialism\").researched;\n\t\t}"
+  },
+  {
+    "path": "policies.liberalism.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn (game.science.getPolicy(\"monarchy\").researched || game.science.getPolicy(\"republic\").researched)\n\t\t\t&& game.bld.getBuildingExt(\"factory\").meta.val > 0;\n\t\t}"
+  },
+  {
+    "path": "policies.communism.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn (game.science.getPolicy(\"republic\").researched || game.science.getPolicy(\"authocracy\").researched)\n\t\t\t&& game.bld.getBuildingExt(\"factory\").meta.val > 0;\n\t\t}"
+  },
+  {
+    "path": "policies.fascism.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn (game.science.getPolicy(\"monarchy\").researched || game.science.getPolicy(\"authocracy\").researched)\n\t\t\t&& game.bld.getBuildingExt(\"factory\").meta.val > 0;\n\t\t}"
+  },
+  {
+    "path": "policies.radicalXenophobia.calculateEffects",
+    "source": "function (self, game){\n\t\t\tself.effects[\"pactsAvailable\"] = 5;\n\t\t\tif (game.religion.getPact(\"fractured\").on >= 1 || !game.getFeatureFlag(\"MAUSOLEUM_PACTS\")){\n\t\t\t\tself.effects[\"pactsAvailable\"] = 0;\n\t\t\t}\n\t\t\tgame.updateCaches();\n\t\t}"
+  },
+  {
+    "path": "policies.knowledgeSharing.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.getPolicy(\"diplomacy\").researched && game.science.get(\"astronomy\").researched;\n\t\t}"
+  },
+  {
+    "path": "policies.culturalExchange.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.getPolicy(\"diplomacy\").researched && game.science.get(\"astronomy\").researched;\n\t\t}"
+  },
+  {
+    "path": "policies.bigStickPolicy.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.getPolicy(\"isolationism\").researched && game.science.get(\"astronomy\").researched && !game.challenges.isActive(\"pacifism\");\n\t\t}"
+  },
+  {
+    "path": "policies.cityOnAHill.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.getPolicy(\"isolationism\").researched && game.science.get(\"astronomy\").researched;\n\t\t}"
+  },
+  {
+    "path": "policies.outerSpaceTreaty.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.space.getBuilding(\"sattelite\").val > 0;\n\t\t}"
+  },
+  {
+    "path": "policies.militarizeSpace.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.space.getBuilding(\"sattelite\").val > 0 && !game.challenges.isActive(\"pacifism\");\n\t\t}"
+  },
+  {
+    "path": "policies.lizardRelationsEcologists.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.checkRelation(\"lizards\", 20);\n\t\t}"
+  },
+  {
+    "path": "policies.lizardRelationsPriests.calculateEffects",
+    "source": "function(self,game) {\n\t\t\tgame.science.unlockRelations(); //Hack: Check relations by being upgraded by diplomacy and on load\n\t\t}"
+  },
+  {
+    "path": "policies.lizardRelationsPriests.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.checkRelation(\"lizards\", 20);\n\t\t}"
+  },
+  {
+    "path": "policies.lizardRelationsDiplomats.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.checkRelation(\"lizards\", 20);\n\t\t}"
+  },
+  {
+    "path": "policies.sharkRelationsScribes.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.checkRelation(\"sharks\", 20);\n\t\t}"
+  },
+  {
+    "path": "policies.sharkRelationsMerchants.calculateEffects",
+    "source": "function(self, game) {\n\t\t\t//The operation of recalculating the bonus isn't that heavy, so force-recalculate whenever we update the description.\n\t\t\tgame.diplomacy.calculateTradeBonusFromPolicies(\"sharks\" /*this argument doesn't actually matter*/, game);\n\t\t\tself.description = $I(\"policy.sharkRelationsMerchants.desc\") + \"<br>\" +\n\t\t\t\t$I(\"policy.sharkRelationsMerchants.currentBonus\", [\"+\" + game.toDisplayPercentage(self.lastCalculatedBonus, 0, false) + \"%\"]);\n\t\t}"
+  },
+  {
+    "path": "policies.sharkRelationsMerchants.evaluateLocks",
+    "source": "function(game) {\n\t\t\treturn game.science.checkRelation(\"sharks\", 20);\n\t\t}"
+  },
+  {
+    "path": "policies.sharkRelationsBotanists.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tif (game.ironWill) {\n\t\t\t\tself.effects[\"refinePolicyRatio\"] = 0;\n\t\t\t\tself.effects[\"woodRatio\"] = 0.25;\n\t\t\t} else {\n\t\t\t\tself.effects[\"refinePolicyRatio\"] = 0.25;\n\t\t\t\tself.effects[\"woodRatio\"] = 0;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "policies.sharkRelationsBotanists.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.checkRelation(\"sharks\", 20);\n\t\t}"
+  },
+  {
+    "path": "policies.griffinRelationsMetallurgists.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.checkRelation(\"griffins\", 20);\n\t\t}"
+  },
+  {
+    "path": "policies.griffinRelationsScouts.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.checkRelation(\"griffins\", 20);\n\t\t}"
+  },
+  {
+    "path": "policies.griffinRelationsMachinists.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.checkRelation(\"griffins\", 20);\n\t\t}"
+  },
+  {
+    "path": "policies.nagaRelationsMasons.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.checkRelation(\"nagas\", 20);\n\t\t}"
+  },
+  {
+    "path": "policies.nagaRelationsCultists.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.checkRelation(\"nagas\", 20);\n\t\t}"
+  },
+  {
+    "path": "policies.nagaRelationsArchitects.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tvar nagaEmbassies = game.diplomacy.get(\"nagas\").embassyLevel;\n\t\t\tself.effects[\"nagaBlueprintTradeChance\"] = Math.min(nagaEmbassies * 0.0025, 0.1);\n\t\t\tif (nagaEmbassies > 40) {\n\t\t\t\tself.effects[\"blueprintCraftRatio\"] = (nagaEmbassies - 40) * 0.02;\n\t\t\t} else {\n\t\t\t\tself.effects[\"blueprintCraftRatio\"] = 0;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "policies.nagaRelationsArchitects.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.checkRelation(\"nagas\", 20);\n\t\t}"
+  },
+  {
+    "path": "policies.spiderRelationsGeologists.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.checkRelation(\"spiders\", 10);\n\t\t}"
+  },
+  {
+    "path": "policies.spiderRelationsGeologists.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tvar spiderEmbassies = game.diplomacy.get(\"spiders\").embassyLevel;\n\t\t\tvar bonus = Math.min(0.002 * spiderEmbassies, 0.15);\n\t\t\tfor (var effect in self.effects) {\n\t\t\t\tself.effects[effect] = bonus;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "policies.spiderRelationsChemists.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.checkRelation(\"spiders\", 10);\n\t\t}"
+  },
+  {
+    "path": "policies.spiderRelationsChemists.calculateEffects",
+    "source": "function(self, game){\n\t\t\tvar spiders = game.diplomacy.get(\"spiders\");\n\t\t\tvar spiderRelations = self.researched;\n\t\t\tvar sells = [];\n\t\t\tfor (var i = 0; i < spiders.sells.length; i++) {\n\t\t\t\tvar sell = spiders.sells[i][\"name\"];\n\t\t\t\tsells.push(sell);\n\t\t\t\tif (sell == \"kerosene\"){\n\t\t\t\t\tspiders.sells.splice(i); //Remove kerosene on load\n\t\t\t\t}\n\t\t\t}\n\t\t\tif (spiderRelations) {\n\t\t\t\tspiders.sells.push({name: \"kerosene\", value: 5, chance: 0.1, width: 0.1, minLevel: 10});\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "policies.spiderRelationsPaleontologists.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.checkRelation(\"spiders\", 10);\n\t\t}"
+  },
+  {
+    "path": "policies.dragonRelationsPhysicists.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.checkRelation(\"dragons\", 10);\n\t\t}"
+  },
+  {
+    "path": "policies.dragonRelationsAstrologers.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tvar cycle = game.calendar.cycleYear + 1;\n\t\t\tself.effects[\"starEventChance\"] = cycle * 0.004;\n\t\t\tself.effects[\"starchartPolicyRatio\"] = cycle * 0.03;\n\t\t}"
+  },
+  {
+    "path": "policies.dragonRelationsAstrologers.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.checkRelation(\"dragons\", 10);\n\t\t}"
+  },
+  {
+    "path": "policies.dragonRelationsDynamicists.calculateEffects",
+    "source": "function(self, game) {\n\t\t\t\n\t\t}"
+  },
+  {
+    "path": "policies.dragonRelationsDynamicists.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.checkRelation(\"dragons\", 10);\n\t\t}"
+  },
+  {
+    "path": "policies.sustainability.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn (game.science.getPolicy(\"stripMining\").researched || game.science.getPolicy(\"clearCutting\").researched)\n\t\t\t&& game.science.get(\"industrialization\").researched;\n\t\t}"
+  },
+  {
+    "path": "policies.fullIndustrialization.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn (game.science.getPolicy(\"stripMining\").researched || game.science.getPolicy(\"clearCutting\").researched)\n\t\t\t&& game.science.get(\"industrialization\").researched;\n\t\t}"
+  },
+  {
+    "path": "policies.conservation.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.getPolicy(\"environmentalism\").researched && game.science.get(\"ecology\").researched;\n\t\t}"
+  },
+  {
+    "path": "policies.openWoodlands.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.science.getPolicy(\"environmentalism\").researched && game.science.get(\"ecology\").researched;\n\t\t}"
+  },
+  {
+    "path": "policies.cryochamberExtraction.onResearch",
+    "source": "function(game){\n\t\t\t//single use policy\n\t\t\tgame.time.getVSU(\"usedCryochambers\").val += 1;\n\t\t\tgame.time.getVSU(\"usedCryochambers\").on += 1;\n\t\t}"
+  },
+  {
+    "path": "policies.siphoning.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tif (!game.getFeatureFlag(\"MAUSOLEUM_PACTS\")) {\n\t\t\t\tself.unlocked = false;\n\t\t\t\treturn;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "policies.siphoning.evaluateLocks",
+    "source": "function(game) {\n\t\t\treturn game.getFeatureFlag(\"MAUSOLEUM_PACTS\") && game.religion.getTU(\"mausoleum\").val && game.religion.getZU(\"marker\").val;\n\t\t}"
+  },
+  {
+    "path": "policies.feedingFrenzy.calculateEffects",
+    "source": "function(self, game) { //The intent is to call this whenever we gain or lose a Pact.\n\t\t\tif (!game.getFeatureFlag(\"MAUSOLEUM_PACTS\")) {\n\t\t\t\tself.unlocked = false;\n\t\t\t\treturn;\n\t\t\t}\n\t\t\t//  0 unspent Pacts -->   0% bonus\n\t\t\t// 10 unspent Pacts -->  31% bonus\n\t\t\t// 25 unspent Pacts -->  62% bonus\n\t\t\t// 50 unspent Pacts --> 100% bonus\n\t\t\t//100 unspent Pacts --> 156% bonus\n\t\t\tself.effects[\"feedEldersEfficiencyRatio\"] = game.getUnlimitedDR(game.getEffect(\"pactsAvailable\"), 50 );\n\t\t}"
+  },
+  {
+    "path": "policies.feedingFrenzy.evaluateLocks",
+    "source": "function(game) {\n\t\t\treturn game.getFeatureFlag(\"MAUSOLEUM_PACTS\") && game.religion.getTU(\"mausoleum\").val && game.religion.getZU(\"marker\").val;\n\t\t}"
+  },
+  {
+    "path": "policies.upfrontPayment.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tif (!game.getFeatureFlag(\"MAUSOLEUM_PACTS\")) {\n\t\t\t\tself.unlocked = false;\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tthis.description = $I(\"policy.upfrontPayment.desc\");\n\t\t\t//Add a warning to the description\n\t\t\tif (!self.researched) {\n\t\t\t\tif (game.religion.getPact(\"fractured\").on) {\n\t\t\t\t\tthis.description += \"<br><span class=\\\"genericWarning\\\">\" + $I(\"policy.upfrontPayment.fractured\") + \"</span>\";\n\t\t\t\t}\n\t\t\t\telse if (game.religion.pactsManager.necrocornDeficit) {\n\t\t\t\t\tthis.description += \"<br><span class=\\\"genericWarning\\\">\" + $I(\"policy.upfrontPayment.warning\") + \"</span>\";\n\t\t\t\t}\n\t\t\t}\n\n\t\t\tif (!self.upgrades) { //This will happen only once.\n\t\t\t\t//Set upgrades table to include ALL Pacts in the game.\n\t\t\t\t//This way, it'll automatically include new Pacts added by any future updates!\n\t\t\t\tself.upgrades = { pacts: game.religion.pactsManager.pacts.map(\n\t\t\t\t\tfunction(pactMeta) {return pactMeta.name;}\n\t\t\t\t)};\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "policies.upfrontPayment.evaluateLocks",
+    "source": "function(game) {\n\t\t\treturn game.getFeatureFlag(\"MAUSOLEUM_PACTS\") && game.religion.getTU(\"mausoleum\").val && game.religion.getZU(\"marker\").val;\n\t\t}"
+  },
+  {
+    "path": "policies.upfrontPayment.onResearch",
+    "source": "function(game) {\n\t\t\t//Upon purchasing this policy, the player must immediately pay the upfront cost for all active Pacts.\n\t\t\tvar requiredPayment = this.effects[\"pactNecrocornUpfrontCost\"] * game.religion.pactsManager.countActivePacts();\n\t\t\tif (requiredPayment > 0) {\n\t\t\t\tgame.resPool.addResEvent(\"necrocorn\", -requiredPayment);\n\t\t\t\tgame.msg($I(\"policy.upfrontPayment.payment.complete\", [requiredPayment]));\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "perks.diplomacy.handler",
+    "source": "function(game) { //Called when this is purchased\n\t\t\tgame.science.unlockRelations();\n\t\t}"
+  },
+  {
+    "path": "perks.treaties.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tself.description = $I(\"prestige.treaties.desc\", [\n\t\t\t\tgame.getDisplayValueExt(self.effects[\"embassiesPerAmbassadorSlot\"])\n\t\t\t]);\n\t\t}"
+  },
+  {
+    "path": "religion.solarchant.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tself.noStackable = (game.religion.getRU(\"transcendence\").on == 0);\n\t\t}"
+  },
+  {
+    "path": "religion.scholasticism.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tself.noStackable = (game.religion.getRU(\"transcendence\").on == 0);\n\t\t}"
+  },
+  {
+    "path": "religion.goldenSpire.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tself.noStackable = (game.religion.getRU(\"transcendence\").on == 0);\n\t\t}"
+  },
+  {
+    "path": "religion.sunAltar.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tself.noStackable = (game.religion.getRU(\"transcendence\").on == 0);\n\t\t}"
+  },
+  {
+    "path": "religion.stainedGlass.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tself.noStackable = (game.religion.getRU(\"transcendence\").on == 0);\n\t\t}"
+  },
+  {
+    "path": "religion.solarRevolution.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tself.effects[\"solarRevolutionRatio\"] = game.religion.getSolarRevolutionRatio();\n\t\t}"
+  },
+  {
+    "path": "religion.basilica.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tself.noStackable = (game.religion.getRU(\"transcendence\").on == 0);\n\t\t}"
+  },
+  {
+    "path": "religion.templars.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tself.noStackable = (game.religion.getRU(\"transcendence\").on == 0);\n\t\t}"
+  },
+  {
+    "path": "religion.frescoes.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tself.noStackable = (game.religion.getRU(\"transcendence\").on == 0);\n\t\t\tself.description = $I(\"religion.ru.frescoes.desc\") + (self.noStackable ? \"\" : \"<br>\" + $I(\"religion.ru.frescoes.desc.stackable\"));\n\t\t\tvar karma = game.resPool.get(\"karma\").value;\n\t\t\tif (karma < 10) {\n\t\t\t\t//Add a hint telling the player how to gain some karma:\n\t\t\t\tself.description += \"<br><br><span class=\\\"genericWarning\\\">\" +\n\t\t\t\t\t(karma == 0 ? $I(\"religion.ru.frescoes.desc.noKarma\") : $I(\"religion.ru.frescoes.desc.lowKarma\")) +\n\t\t\t\t\t\"</span><br>\" + $I(\"religion.ru.frescoes.desc.karmaHint\");\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "ziggurat.unicornTomb.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tif (game.challenges.isActive(\"unicornTears\")) {\n\t\t\t\tself.effects[\"tearsMax\"] = 1;\n\t\t\t\tself.effects[\"faithMax\"] = 0;\n\t\t\t} else {\n\t\t\t\tself.effects[\"tearsMax\"] = 0;\n\n\t\t\t\tvar faithMax = 0;\n\t\t\t\tif (game.challenges.getChallenge(\"unicornTears\").researched) {\n\t\t\t\t\t//Challenge reward: max faith based on TT\n\t\t\t\t\tvar tt = game.religion.transcendenceTier;\n\t\t\t\t\tif (tt < 1) { //Have some effect even if never transcended\n\t\t\t\t\t\tfaithMax = 5;\n\t\t\t\t\t} else if (tt < 100) { //Superlinear growth\n\t\t\t\t\t\tfaithMax = 5 + (3 * Math.pow(tt, 1.5));\n\t\t\t\t\t} else { //Set a reasonable limit\n\t\t\t\t\t\tfaithMax = 3000;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tself.effects[\"faithMax\"] = faithMax * 2 /*subject to balance changes*/;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "ziggurat.ivoryTower.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tif (game.challenges.isActive(\"unicornTears\")) {\n\t\t\t\tself.effects[\"tearsMax\"] = 20;\n\t\t\t} else {\n\t\t\t\tself.effects[\"tearsMax\"] = 0;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "ziggurat.ivoryCitadel.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tif (game.challenges.isActive(\"unicornTears\")) {\n\t\t\t\tself.effects[\"unicornsMax\"] = 2000;\n\t\t\t\tself.effects[\"tearsMax\"] = 5;\n\t\t\t} else {\n\t\t\t\tself.effects[\"unicornsMax\"] = 0;\n\t\t\t\tself.effects[\"tearsMax\"] = 0;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "ziggurat.skyPalace.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tvar effects = {\n\t\t\t\t\"goldMaxRatio\": 0.01,\n\t\t\t\t\"unicornsRatioReligion\" : 0.5,\n\t\t\t\t\"alicornChance\" : 0.0001,\n\t\t\t\t\"alicornPerTick\" : 0,\n\t\t\t\t\"ivoryMeteorRatio\" : 0.05,\n\t\t\t\t\"unicornsMax\": 0,\n\t\t\t\t\"tearsMax\": 0,\n\t\t\t\t\"alicornMax\": 0\n\t\t\t};\n\t\t\t//Alicornmancy effect: Production starts instantly; no need to wait for first descent.\n\t\t\tvar hasAlicornmancy = game.prestige.getPerk(\"alicornmancy\").researched;\n\t\t\tif (hasAlicornmancy || game.resPool.get(\"alicorn\").value > 0) {\n\t\t\t\teffects[\"alicornPerTick\"] = 0.00002;\n\t\t\t}\n\t\t\tif (game.challenges.isActive(\"unicornTears\")) {\n\t\t\t\teffects[\"unicornsMax\"] = 50;\n\t\t\t\teffects[\"tearsMax\"] = 275;\n\t\t\t\teffects[\"alicornMax\"] = 0.2;\n\t\t\t}\n\t\t\tself.effects = effects;\n\t\t}"
+  },
+  {
+    "path": "ziggurat.unicornUtopia.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tvar effects = {\n\t\t\t\t\"unicornsRatioReligion\" : 2.5,\n\t\t\t\t\"alicornChance\" : 0.00015,\n\t\t\t\t\"alicornPerTick\" : 0,\n\t\t\t\t\"tcRefineRatio\" : 0.05,\n\t\t\t\t\"ivoryMeteorRatio\" : 0.15,\n\t\t\t\t\"unicornsMax\": 0,\n\t\t\t\t\"tearsMax\": 0,\n\t\t\t\t\"alicornMax\": 0\n\t\t\t};\n\t\t\t//Alicornmancy effect: Production starts instantly; no need to wait for first descent.\n\t\t\tvar hasAlicornmancy = game.prestige.getPerk(\"alicornmancy\").researched;\n\t\t\tif (hasAlicornmancy || game.resPool.get(\"alicorn\").value > 0) {\n\t\t\t\teffects[\"alicornPerTick\"] = 0.000025;\n\t\t\t}\n\t\t\tif (game.challenges.isActive(\"unicornTears\")) {\n\t\t\t\teffects[\"unicornsMax\"] = 5500;\n\t\t\t\teffects[\"tearsMax\"] = 1800;\n\t\t\t\teffects[\"alicornMax\"] = 0.6;\n\t\t\t}\n\t\t\tself.effects = effects;\n\t\t}"
+  },
+  {
+    "path": "ziggurat.sunspire.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tvar effects = {\n\t\t\t\t\"unicornsRatioReligion\" : 5,\n\t\t\t\t\"alicornChance\" : 0.0003,\n\t\t\t\t\"alicornPerTick\" : 0,\n\t\t\t\t\"tcRefineRatio\" : 0.1,\n\t\t\t\t\"ivoryMeteorRatio\" : 0.5,\n\t\t\t\t\"unicornsMaxRatio\": 0,\n\t\t\t\t\"tearsMax\": 0,\n\t\t\t\t\"alicornMax\": 0\n\t\t\t};\n\t\t\t//Alicornmancy effect: Production starts instantly; no need to wait for first descent.\n\t\t\tvar hasAlicornmancy = game.prestige.getPerk(\"alicornmancy\").researched;\n\t\t\tif (hasAlicornmancy || game.resPool.get(\"alicorn\").value > 0) {\n\t\t\t\teffects[\"alicornPerTick\"] = 0.00005;\n\t\t\t}\n\t\t\tif (game.challenges.isActive(\"unicornTears\")) {\n\t\t\t\teffects[\"unicornsMaxRatio\"] = 0.1;\n\t\t\t\teffects[\"tearsMax\"] = 10000;\n\t\t\t\teffects[\"alicornMax\"] = 1;\n\t\t\t}\n\t\t\tself.effects = effects;\n\t\t}"
+  },
+  {
+    "path": "ziggurat.marker.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tself.effects[\"corruptionRatio\"] = 0.000001 * (1 + game.getEffect(\"corruptionBoostRatioChallenge\")); //LDR specified in challenges.js\n\n\t\t\t// markers immediately unlock necrocorns, but only in UT challenge\n\t\t\t// (so that the necrocorn tooltip has a countdown to the end of the challenge).\n\t\t\tif (self.val > 0 && game.challenges.isActive(\"unicornTears\")) {\n\t\t\t\tgame.resPool.get(\"necrocorn\").unlocked = true;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "ziggurat.marker.getEffectiveValue",
+    "source": "function(game) {\n\t\t\treturn this.val * (1 + game.getEffect(\"corruptionBoostRatioChallenge\")); //LDR specified in challenges.js\n\t\t}"
+  },
+  {
+    "path": "ziggurat.blackPyramid.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tself.togglable = false;\n\t\t\tif (!game.getFeatureFlag(\"MAUSOLEUM_PACTS\")){\n\t\t\t\tfor (var eff in self.effects){\n\t\t\t\t\tself.effects[eff] = 0;\n\t\t\t\t}\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tvar pacts = game.religion.pactsManager.pacts;\n\t\t\tfor (var i = 0; i < pacts.length; i++){\n\t\t\t\tif (pacts[i].updatePreDeficitEffects){\n\t\t\t\t\tpacts[i].updatePreDeficitEffects(game);\n\t\t\t\t}\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "ziggurat.blackPyramid.cashPreDeficitEffects",
+    "source": "function (game) {\n\t\t\tvar transcendenceTierModifier = Math.max(game.religion.transcendenceTier - 24, 1);\n\t\t\tvar self = game.religion.getZU(\"blackPyramid\");\n\t\t\tfor (var counter in self.simpleEffectNames){\n\t\t\t\tself.effectsPreDeficit[\"pyramid\" + self.simpleEffectNames[counter]] = game.getEffect(\"pact\" + self.simpleEffectNames[counter]) * transcendenceTierModifier;\n\t\t\t}\n\t\t\tfor (var counter in self.prefixEffectNames){\n\t\t\t\tself.effectsPreDeficit[self.prefixEffectNames[counter]] = game.getEffect(\"pact\" + self.prefixEffectNames[counter]) * transcendenceTierModifier;\n\t\t\t}\n\t\t\tself.effectsPreDeficit[\"deficitRecoveryRatio\"] = game.getEffect(\"pactDeficitRecoveryRatio\");\n\n\t\t\tvar pactBlackLibraryBoost = game.getEffect(\"pactBlackLibraryBoost\") * transcendenceTierModifier;\n\t\t\tvar unicornGraveyard = game.religion.getZU(\"unicornGraveyard\");\n\t\t\tself.effectsPreDeficit[\"blackLibraryBonus\"] = pactBlackLibraryBoost * unicornGraveyard.effects[\"blackLibraryBonus\"] * (1 + unicornGraveyard.on);\n\t\t}"
+  },
+  {
+    "path": "ziggurat.blackPyramid.updateEffects",
+    "source": "function(self, game){\n\t\t\tif (!self.jammed){\n\t\t\t\tself.cashPreDeficitEffects(game);\n\t\t\t\tself.jammed = true;\n\t\t\t}\n\t\t\tself.effects[\"deficitRecoveryRatio\"] = self.effectsPreDeficit[\"deficitRecoveryRatio\"];\n\t\t\t//applying deficit\n\t\t\tvar deficiteModifier = game.religion.pactsManager.getDebtPenaltyRatio();\n\t\t\tvar existsDifference = false;\n\t\t\t//console.warn(deficiteModifier);\n\t\t\tfor (var name in self.effectsPreDeficit){\n\t\t\t\tif (name != \"deficitRecoveryRatio\"){\n\t\t\t\t\tvar old = self.effects[name];\n\t\t\t\t\tself.effects[name] = self.effectsPreDeficit[name] * deficiteModifier;\n\t\t\t\t\tif (self.effects[name] != old){\n\t\t\t\t\t\texistsDifference = true;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tif (existsDifference) {\n\t\t\t\tgame.upgrade(self.upgrades);\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "ziggurat.blackPyramid.getEffectiveValue",
+    "source": "function(game) {\n\t\t\treturn this.val + (game.challenges.getChallenge(\"blackSky\").researched && !game.challenges.isActive(\"blackSky\") ? 1 : 0);\n\t\t}"
+  },
+  {
+    "path": "transcendence.blackObelisk.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tself.effects[\"solarRevolutionLimit\"] = 0.05 * game.religion.transcendenceTier;\n\t\t}"
+  },
+  {
+    "path": "transcendence.mausoleum.calculateEffects",
+    "source": "function (self, game){\n\t\t\tif (!game.getFeatureFlag(\"MAUSOLEUM_PACTS\")){\n\t\t\t\tself.effects[\"pactsAvailable\"] = 0;\n\t\t\t\tself.unlocked = false;\n\t\t\t\tgame.updateCaches();\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tself.effects = {\n\t\t\t\t\"pactsAvailable\": 1 + game.getEffect(\"mausoleumBonus\")\n\t\t\t};\n\t\t\tif (game.religion.getPact(\"fractured\").on >= 1){\n\t\t\t\tself.effects[\"pactsAvailable\"] = 0;\n\t\t\t}\n\t\t\tgame.updateCaches();\n\t\t}"
+  },
+  {
+    "path": "transcendence.mausoleum.evaluateLocks",
+    "source": "function(game){\n\t\t\treturn game.getFeatureFlag(\"MAUSOLEUM_PACTS\");\n\t\t}"
+  },
+  {
+    "path": "transcendence.holyGenocide.calculateEffects",
+    "source": "function(self, game){\n\t\t\tself.effects[\"activeHG\"] = game.religion.activeHolyGenocide;\n\t\t}"
+  },
+  {
+    "path": "transcendence.darkParacosm.calculateEffects",
+    "source": "function(self, game){\n\t\t\tif (!game.getFeatureFlag(\"DARK_PARACOSM\")){\n\t\t\t\tself.unlocked = false;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "pacts.pactOfCleansing.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\tif (!game.getFeatureFlag(\"MAUSOLEUM_PACTS\")){\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\tself.effects[\"necrocornPerDay\"] = game.getEffect(\"pactNecrocornConsumption\");\n\t\t\t}"
+  },
+  {
+    "path": "pacts.pactOfDestruction.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\tif (!game.getFeatureFlag(\"MAUSOLEUM_PACTS\")){\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\tself.effects[\"necrocornPerDay\"] = game.getEffect(\"pactNecrocornConsumption\");\n\t\t\t}"
+  },
+  {
+    "path": "pacts.pactOfExtermination.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\tif (!game.getFeatureFlag(\"MAUSOLEUM_PACTS\")){\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\tself.effects[\"necrocornPerDay\"] = game.getEffect(\"pactNecrocornConsumption\");\n\t\t\t}"
+  },
+  {
+    "path": "pacts.pactOfPurity.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\tif (!game.getFeatureFlag(\"MAUSOLEUM_PACTS\")){\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\tself.effects[\"necrocornPerDay\"] = game.getEffect(\"pactNecrocornConsumption\");\n\t\t\t\tgame.religion.getZU(\"blackPyramid\").jammed = false;\n\t\t\t}"
+  },
+  {
+    "path": "pacts.pactOfArcane.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\tif (!game.getFeatureFlag(\"MAUSOLEUM_PACTS\")){\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\tself.effects[\"necrocornPerDay\"] = game.getEffect(\"pactNecrocornConsumption\");\n\t\t\t\tgame.religion.getZU(\"blackPyramid\").jammed = false;\n\t\t\t}"
+  },
+  {
+    "path": "pacts.pactOfChronicler.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\tif (!game.getFeatureFlag(\"MAUSOLEUM_PACTS\")){\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\tself.effects[\"necrocornPerDay\"] = game.getEffect(\"pactNecrocornConsumption\");\n\t\t\t\tgame.religion.getZU(\"blackPyramid\").jammed = false;\n\t\t\t}"
+  },
+  {
+    "path": "pacts.payDebt.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\tself.onNewDay(game);\n\t\t\t\tif (self.val > 0){\n\t\t\t\t\tself.on = 0;\n\t\t\t\t\tself.val = 0;\n\t\t\t\t\tgame.religion.pactsManager.necrocornDeficit = 0;\n\t\t\t\t\tself.unlocked = false;\n\t\t\t\t}\n\t\t\t}"
+  },
+  {
+    "path": "pacts.payDebt.onNewDay",
+    "source": "function(game){\n\t\t\t\tvar self = game.religion.getPact(\"payDebt\");\n\t\t\t\tself.prices[0].val = Math.ceil(game.religion.pactsManager.necrocornDeficit);\n\t\t\t\tself.unlocked = this.evaluateLocks(game);\n\t\t\t}"
+  },
+  {
+    "path": "pacts.payDebt.evaluateLocks",
+    "source": "function(game){\n\t\t\t\treturn game.religion.pactsManager.necrocornDeficit > 0 && game.getFeatureFlag(\"MAUSOLEUM_PACTS\");\n\t\t\t}"
+  },
+  {
+    "path": "pacts.fractured.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\tif (!game.getFeatureFlag(\"MAUSOLEUM_PACTS\")){\n\t\t\t\t\tself.effects = {\n\t\t\t\t\t\t\"pyramidGlobalResourceRatio\" : 0,\n\t\t\t\t\t\t\"pyramidGlobalProductionRatio\" : 0,\n\t\t\t\t\t\t\"pyramidFaithRatio\" : 0,\n\t\t\t\t\t\t\"pactsAvailable\": 0,\n\t\t\t\t\t};\n\t\t\t\t\treturn;\n\t\t\t\t}\n\t\t\t\tif (self.on>=1){\n\t\t\t\t\tfor (var i = 0; i<game.religion.pactsManager.pacts.length; i++){\n\t\t\t\t\t\tgame.religion.pactsManager.pacts[i].on = 0;\n\t\t\t\t\t\tgame.religion.pactsManager.pacts[i].val = 0;\n\t\t\t\t\t\tgame.religion.pactsManager.pacts[i].unlocked = game.religion.pactsManager.pacts[i].name ==\"fractured\";\n\t\t\t\t\t}\n\t\t\t\t\tself.val = 1;\n\t\t\t\t\tself.on = 1;\n\t\t\t\t}\n\t\t\t}"
+  },
+  {
+    "path": "planets.cath.calculateEffects",
+    "source": "function(self, game){\n\t\t\tif (game.science.get(\"rocketry\").researched){\n\t\t\t\tgame.time.queue.unlockQueueSource(\"spaceMission\");\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "space.spaceElevator.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\tself.effects = {\n\t\t\t\t\t\"oilReductionRatio\": 0.05,\n\t\t\t\t\t\"spaceRatio\": 0.01,\n\t\t\t\t\t\"prodTransferBonus\" : 0.001\n\t\t\t\t};\n\t\t\t}"
+  },
+  {
+    "path": "space.sattelite.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\tif (self.val > 0){\n\t\t\t\t\tgame.time.queue.unlockQueueSource(\"spaceBuilding\");\n\t\t\t\t}\n                var observatoryRatioTemp = 0.05 * (1 + game.getEffect(\"satelliteSynergyBonus\"));\n\t\t\t\tself.effects = {\n\t\t\t\t\t\"observatoryRatio\": observatoryRatioTemp,\n\t\t\t\t\t\"starchartPerTickBaseSpace\": 0.001,\n\t\t\t\t\t\"energyConsumption\": 0,\n\t\t\t\t\t\"energyProduction\": 0\n\t\t\t\t};\n\t\t\t\tif (game.workshop.get(\"solarSatellites\").researched) {\n\t\t\t\t\tself.effects[\"energyProduction\"] = 1;\n\t\t\t\t\tself.on = self.val;\n\t\t\t\t\tself.togglable = false;\n\t\t\t\t}\n\t\t\t\telse {\n\t\t\t\t\tself.effects[\"energyConsumption\"] = 1;\n\t\t\t\t}\n\n\t\t\t\tgame.upgrade(self.upgrades); //this way observatories won't have to use action\n\n\t\t\t\tif (game.challenges.isActive(\"blackSky\")) {\n\t\t\t\t\tself.effects['starchartPerTickBaseSpace'] *= 1 / (1 + game.getEffect('bskSattelitePenalty'));\n\t\t\t\t}\n\t\t\t}"
+  },
+  {
+    "path": "space.spaceStation.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\tvar effects = {\n\t\t\t\t\t\"scienceRatio\": 0.5,\n\t\t\t\t\t\"maxKittens\": 2\n\t\t\t\t};\n\t\t\t\teffects[\"energyConsumption\"] = 10;\n\t\t\t\tself.effects = effects;\n\t\t\t}"
+  },
+  {
+    "path": "space.moonOutpost.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\tvar effects = {\n\t\t\t\t\t\"uraniumPerTickCon\": -0.35,\n\t\t\t\t\t\"unobtainiumPerTickSpace\": 0.007 * (1 + game.getEffect(\"lunarOutpostRatio\"))\n\t\t\t\t};\n\t\t\t\teffects[\"energyConsumption\"] = 5;\n\n\t\t\t\tself.effects = effects;\n\t\t\t}"
+  },
+  {
+    "path": "space.moonOutpost.action",
+    "source": "function(self, game){\n\t\t\t\tself.effects[\"uraniumPerTickCon\"] = -0.35;\n\t\t\t\tself.effects[\"unobtainiumPerTickSpace\"] = 0.007 * (1 + game.getEffect(\"lunarOutpostRatio\"));\n\t\t\t\tvar amt = game.resPool.getAmtDependsOnStock(\n\t\t\t\t\t[{res: \"uranium\", amt: -self.effects[\"uraniumPerTickCon\"]}],\n\t\t\t\t\tself.on\n\t\t\t\t);\n\t\t\t\tself.effects[\"uraniumPerTickCon\"] *= amt;\n\t\t\t\tself.effects[\"unobtainiumPerTickSpace\"] *= amt;\n\n\t\t\t\treturn amt;\n\t\t\t}"
+  },
+  {
+    "path": "space.moonBase.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\tvar spaceportRatio = 1 + game.getEffect( \"moonBaseStorageBonus\" );\n\t\t\t\tvar effects = {\n\t\t\t\t\t\"catnipMax\"         : 45000 * spaceportRatio,\n\t\t\t\t\t\"woodMax\"           : 25000 * spaceportRatio,\n\t\t\t\t\t\"mineralsMax\"       : 30000 * spaceportRatio,\n\t\t\t\t\t\"coalMax\"           : 3500 * spaceportRatio,\n\t\t\t\t\t\"ironMax\"           : 9000 * spaceportRatio,\n\t\t\t\t\t\"titaniumMax\"       : 1250 * spaceportRatio,\n\t\t\t\t\t\"oilMax\"            : 3500 * spaceportRatio,\n\t\t\t\t\t\"unobtainiumMax\"    : 150 * spaceportRatio,\n\t\t\t\t\t\"energyConsumption\" : 0\n\t\t\t\t};\n\t\t\t\teffects[\"energyConsumption\"] = game.workshop.get(\"amBases\").researched ? 5 : 10;\n\n\t\t\t\tif (game.workshop.get(\"aiBases\").researched){\n                    var aiBasesModifier = 1 + game.getEffect(\"aiCoreUpgradeBonus\");\n\t\t\t\t\tfor (var key in effects){\n\t\t\t\t\t\tif (key != \"energyConsumption\" ){\n\t\t\t\t\t\t\teffects[key] *= (1 + game.bld.get(\"aiCore\").on * 0.1 * aiBasesModifier);\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tself.effects = effects;\n\t\t\t}"
+  },
+  {
+    "path": "space.planetCracker.calculateEffects",
+    "source": "function (self, game){\n\t\t\t\tself.effects = {\n\t\t\t\t\t\"uraniumPerTickSpace\" : 0.3 * (1 + game.getEffect(\"crackerRatio\")),\n\t\t\t\t\t\"uraniumMax\" : 1750 * (1 + game.getEffect(\"planetCrackerStorageBonus\"))\n\t\t\t\t};\n\t\t\t}"
+  },
+  {
+    "path": "space.hydrofracturer.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\tself.effects = {\n\t\t\t\t\t\"oilPerTickAutoprodSpace\": 0.5\n\t\t\t\t};\n\t\t\t}"
+  },
+  {
+    "path": "space.spiceRefinery.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\tself.effects = {\n\t\t\t\t\t\"spicePerTickAutoprodSpace\": 0.025\n\t\t\t\t};\n\t\t\t}"
+  },
+  {
+    "path": "space.researchVessel.calculateEffects",
+    "source": "function(self, game) {\n\t\t\t\tself.effects = {\n\t\t\t\t\t\"scienceMax\": 10000 * (1 + game.getEffect(\"spaceScienceRatio\")),\n\t\t\t\t\t\"starchartPerTickBaseSpace\": game.challenges.isActive(\"blackSky\") ? 0 : 0.01\n\t\t\t\t};\n            }"
+  },
+  {
+    "path": "space.orbitalArray.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\tvar effects = {\n\t\t\t\t\t\"spaceRatio\": 0.02\n\t\t\t\t};\n\t\t\t\teffects[\"energyConsumption\"] = 20;\n\t\t\t\tself.effects = effects;\n            }"
+  },
+  {
+    "path": "space.sunlifter.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\tself.effects = {\n\t\t\t\t\t\"antimatterProduction\": 1,\n\t\t\t\t\t\"energyProduction\" : 30\n\t\t\t\t};\n            }"
+  },
+  {
+    "path": "space.containmentChamber.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\tvar effects = {\n\t\t\t\t\t\"antimatterMax\": 100 * (1 + game.space.getBuilding(\"heatsink\").val * 0.02),\n\t\t\t\t\t\"energyConsumption\" : 50 * (1 + game.space.getBuilding(\"heatsink\").val * 0.01)\n\t\t\t\t};\n\n\t\t\t\tself.effects = effects;\n\t\t\t}"
+  },
+  {
+    "path": "space.heatsink.calculateEffects",
+    "source": "function(self, game){\n\t\t\t}"
+  },
+  {
+    "path": "space.sunforge.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\t//todo use secondary booster structure\n\t\t\t}"
+  },
+  {
+    "path": "space.cryostation.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\tvar ratio = 1 + game.getEffect(\"cryostationStorageBonus\");\n\t\t\t\tself.effects = {\n\t\t\t\t\t\"woodMax\"       : 200000 * ratio,\n\t\t\t\t\t\"mineralsMax\"   : 200000 * ratio,\n\t\t\t\t\t\"coalMax\"       : 25000 * ratio,\n\t\t\t\t\t\"ironMax\"       : 50000 * ratio,\n\t\t\t\t\t\"titaniumMax\"   : 7500 * ratio,\n\t\t\t\t\t//\"oilMax\"        : 25000 * ratio,\n\t\t\t\t\t\"oilMax\"        : 7500 * ratio,\n\t\t\t\t\t\"uraniumMax\"    : 5000 * ratio,\n\t\t\t\t\t\"unobtainiumMax\": 750 * ratio\n\t\t\t\t};\n            }"
+  },
+  {
+    "path": "space.spaceBeacon.action",
+    "source": "function(self, game){\n\n\t\t\t\t\tvar rPerDay = game.getEffect(\"beaconRelicsPerDay\");\n\t\t\t\t\tvar rrBoost = 1 + game.getEffect(\"relicRefineRatio\") * game.religion.getZU(\"blackPyramid\").getEffectiveValue(game) * 0.1;\t//10% per BP * BN combo\n\n\t\t\t\t\t//lol\n\t\t\t\t\tvar amMax = game.resPool.get(\"antimatter\").maxValue;\n\t\t\t\t\tif (amMax < 5000) {\n\t\t\t\t\t\trrBoost = rrBoost * (amMax / 5000);\n\t\t\t\t\t\t//todo: consider boosting relic stations is over 5000\n\t\t\t\t\t}\n\n\t\t\t\t\tvar entBoost = (1 + game.space.getBuilding(\"entangler\").effects[\"hashRateLevel\"] * 0.25);\t//25% per entangler hashrate\n\n\t\t\t\t\tself.effects = {\n\t\t\t\t\t\t\"scienceMax\": 25000 * (1 + game.getEffect(\"spaceScienceRatio\")),\n\t\t\t\t\t\t\"starchartPerTickBaseSpace\": 0.025,\n\t\t\t\t\t\t\"relicPerDay\": rPerDay * rrBoost * entBoost\n\t\t\t\t\t};\n\t\t\t\t}"
+  },
+  {
+    "path": "space.terraformingStation.updateEffects",
+    "source": "function(self, game) {\n\t\t\t\t\tself.effects[\"maxKittens\"] = 1 + game.getEffect(\"terraformingMaxKittensRatio\");\n\t\t\t\t}"
+  },
+  {
+    "path": "space.terraformingStation.action",
+    "source": "function(self, game) {\n\t\t\t\t\tself.updateEffects(self, game);\n\t\t\t\t}"
+  },
+  {
+    "path": "space.hydroponics.updateEffects",
+    "source": "function(self, game) {\n\t\t\t\t\t// 0 HP = +0%\n\t\t\t\t\t// 100 HP = +100%\n\t\t\t\t\t// 300 HP = +200%\n\t\t\t\t\tself.effects[\"terraformingMaxKittensRatio\"] = game.getUnlimitedDR(self.on, 100) / self.on;\n\t\t\t\t\t// Reset each tick because of cycle effect (from Yarn and Piscine) being applied continuously, due to presence of method \"action\"\n\t\t\t\t\tself.effects[\"catnipRatio\"] = 0.025;\n\t\t\t\t}"
+  },
+  {
+    "path": "space.hydroponics.action",
+    "source": "function(self, game) {\n\t\t\t\t\tself.updateEffects(self, game);\n\t\t\t\t}"
+  },
+  {
+    "path": "space.hrHarvester.calculateEffects",
+    "source": "function(self, game) {\n\t\t\t\t\tvar yearBonus = game.calendar.darkFutureYears();\n\t\t\t\t\tif (yearBonus < 0){\n\t\t\t\t\t\tyearBonus = 0;\n\t\t\t\t\t}\n\n\t\t\t\t\tself.effects[\"energyProduction\"] =\n\t\t\t\t\t\t(1 + game.getUnlimitedDR(yearBonus, 0.075) * 0.01) *\n\t\t\t\t\t\t(1 + game.getEffect(\"umbraBoostRatio\"));\n\t\t\t\t}"
+  },
+  {
+    "path": "space.entangler.action",
+    "source": "function(self, game){\n\t\t\t\t\tvar gflopsPerTick = self.effects[\"gflopsConsumption\"] * self.on;\n\t\t\t\t\tif (game.resPool.get(\"gflops\").value < gflopsPerTick && game.resPool.get(\"gflops\").value > 0){\n\t\t\t\t\t\tgflopsPerTick = game.resPool.get(\"gflops\").value;\n\t\t\t\t\t}\n\n\t\t\t\t\tif (game.resPool.get(\"gflops\").value != 0) {\n\t\t\t\t\t\tgame.resPool.addResEvent(\"gflops\", -gflopsPerTick);\n\t\t\t\t\t\tgame.resPool.addResEvent(\"hashrates\", gflopsPerTick);\n\t\t\t\t\t}\n\n\t\t\t\t\tvar hr = game.resPool.get(\"hashrates\").value,\n\t\t\t\t\t\tdifficulty = 1000,\n\t\t\t\t\t\trate = 1.6;\n\n\t\t\t\t\tself.effects[\"hashrate\"] = hr;\n\t\t\t\t\tself.effects[\"nextHashLevelAt\"] = difficulty * Math.pow(rate, self.effects[\"hashRateLevel\"] + 1);\n\t\t\t\t\tself.effects[\"hrProgress\"] = hr / (difficulty * Math.pow(rate, self.effects[\"hashRateLevel\"] + 1));\n\t\t\t\t\tif (hr > difficulty){\n\t\t\t\t\t\tself.effects[\"hashRateLevel\"] = Math.floor(Math.log(hr / difficulty) / Math.log(rate));\n\t\t\t\t\t} else {\n\t\t\t\t\t\tself.effects[\"hashRateLevel\"] = 0;\n\t\t\t\t\t}\n\t\t\t\t\tself.effects[\"gflopsConsumption\"] = 0.1;\n\n\t\t\t\t\t//Hide all hash-related things from the tooltip if we don't have any hashes:\n\t\t\t\t\tif (hr == 0) {\n\t\t\t\t\t\tself.effects[\"hashrate\"] = 0;\n\t\t\t\t\t\tself.effects[\"nextHashLevelAt\"] = 0;\n\t\t\t\t\t\tself.effects[\"hrProgress\"] = 0;\n\t\t\t\t\t\tself.effects[\"hashRateLevel\"] = 0;\n\t\t\t\t\t}\n\t\t\t\t}"
+  },
+  {
+    "path": "space.tectonic.calculateEffects",
+    "source": "function(self, game){\n\t\t\t\t\tself.effects = {\n\t\t\t\t\t\t\"energyProduction\": 25 * (1 + game.getEffect(\"tectonicBonus\"))\n\t\t\t\t\t};\n\t\t\t\t}"
+  },
+  {
+    "path": "chronoforge.blastFurnace.calculateEffects",
+    "source": "function(self, game) {\n            self.effects[\"heatMax\"] = 100 + game.getEffect(\"heatMaxExpansion\");\n        }"
+  },
+  {
+    "path": "chronoforge.blastFurnace.action",
+    "source": "function(self, game) {\n            self.calculateEffects(self, game);\n\n            if (self.isAutomationEnabled == null) {\n                self.isAutomationEnabled = false;\n            }\n\n            if (self.on < self.val){\n                self.on = self.val;\n            }\n            var delay = game.time.getCFU(\"controlledDelay\");\n            if (delay.delayTicks > 0) {\n                //Timer should count down even if automation is paused.\n                //Not affected by Tempus Fugit.\n                delay.delayTicks -= 1;\n                return;\n            }\n\n            if (!self.on || !self.isAutomationEnabled){\n                return;\n            }\n\n            if (self.heat >= 100){\n                var limit = 5;\n                //limit calculations needed per tick; \n                //with fast shatter use shatterYearBoost from temporalPress instead\n                var test_shatter = game.time.testShatter;\n                if (game.time.getCFU(\"temporalPress\").isAutomationEnabled && test_shatter == 1){\n                    limit = Math.max(limit, game.getEffect(\"shatterYearBoost\"));\n                }\n                var amt = Math.floor(self.heat / 100);\n                if (amt > limit){\n                    amt = limit;\n                }\n                self.heat -= 100 * amt;\n                delay.delayTicks = delay.on; //Pause for a duration of 1 game-tick per active Controlled Delay\n                //game.time.shatter(amt);\n                if (test_shatter == 1) {game.time.shatterInGroupCycles(amt);}\n                //else if(game.time.testShatter == 2) {game.time.shatterInCycles(amt);}\n                //shatterInCycles is deprecated\n                else  {game.time.shatter(amt);}\n            }\n        }"
+  },
+  {
+    "path": "chronoforge.timeBoiler.updateEffects",
+    "source": "function(self, game) {\n            // TB #1: 10; Total:  10; Average: 10\n            // TB #2: 30; Total:  40; Average: 20\n            // TB #3: 50; Total:  90; Average: 30\n            // TB #4: 90; Total: 160; Average: 40\n            // etc.\n            self.effects[\"heatMaxExpansion\"] = 10 * self.on;\n            self.effects[\"energyConsumption\"] = self.on;\n        }"
+  },
+  {
+    "path": "chronoforge.timeBoiler.action",
+    "source": "function(self, game) {\n            self.updateEffects(self, game);\n        }"
+  },
+  {
+    "path": "chronoforge.controlledDelay.calculateEffects",
+    "source": "function(self, game) {\n            if (self.isAutomationEnabled == null) { //force non-null value\n                self.isAutomationEnabled = false;\n            }\n        }"
+  },
+  {
+    "path": "chronoforge.temporalAccelerator.calculateEffects",
+    "source": "function(self, game) {\n            if (self.isAutomationEnabled === null){\n                self.isAutomationEnabled = (game.time.testShatter == 1);\n            }\n            game.time.testShatter = (self.isAutomationEnabled)? 1 : 0;\n        }"
+  },
+  {
+    "path": "chronoforge.temporalImpedance.calculateEffects",
+    "source": "function(self, game) {\n            self.effects[\"timeImpedance\"] = Math.round(1000 * (1 + game.getEffect(\"timeRatio\")));\n        }"
+  },
+  {
+    "path": "chronoforge.temporalPress.calculateEffects",
+    "source": "function(self, game){\n            if (game.challenges.getChallenge(\"1000Years\").on > 1 || game.religion.getTU(\"blazar\").val > 2) {\n                //Completing the challenge 2 or more times unlocks the automation feature\n                self.description = $I(\"time.cfu.temporalPress.desc\") + \"<br>\" + $I(\"time.cfu.temporalPress.desc.automation\");\n                if (self.isAutomationEnabled == null) { //force non-null value\n                    self.isAutomationEnabled = false;\n                }\n            } else {\n                self.description = $I(\"time.cfu.temporalPress.desc\");\n                self.isAutomationEnabled = null;\n            }\n\n            self.effects[\"shatterYearBoost\"] = (self.isAutomationEnabled)? 5 * game.calendar.yearsPerCycle : game.calendar.yearsPerCycle; //25 or 5 currently\n            //self.limitBuild = game.getEffect(\"temporalPressCap\");\n            self.priceRatio = Math.max(1.01, 1.1 - game.challenges.getChallenge(\"1000Years\").on * 0.001); //first 90 completions of 1000Years make priceRatio cheaper\n        }"
+  },
+  {
+    "path": "void_space.cryochambers.calculateEffects",
+    "source": "function(self, game){\n\t\t\tself.limitBuild = game.bld.get(\"chronosphere\").on + game.getEffect(\"cryochamberSupport\");\n\t\t\tself.on = Math.min(self.val, self.limitBuild);\n        }"
+  },
+  {
+    "path": "void_space.usedCryochambers.calculateEffects",
+    "source": "function(self, game){\n            if (self.val > 0){\n                game.time.queue.unlockQueueSource(\"voidSpace\");\n            }\n        }"
+  },
+  {
+    "path": "void_space.chronocontrol.calculateEffects",
+    "source": "function(self, game){\n\t\t\tself.effects[\"temporalParadoxDay\"] = 1 + game.getEffect(\"temporalParadoxDayBonus\");\n\t\t}"
+  },
+  {
+    "path": "challenges.winterIsComing.calculateEffects",
+    "source": "function(self, game){\n\t\t\tif (self.active) {\n\t\t\t\tself.effects[\"springCatnipRatio\"] = 0;\n\t\t\t\tself.effects[\"summerSolarFarmRatio\"] = 0;\n\t\t\t\tself.effects[\"coldChance\"] = 0.05;\n\t\t\t\tself.effects[\"coldHarshness\"] = -0.02;\n\t\t\t} else {\n\t\t\t\tself.effects[\"springCatnipRatio\"] = 0.05;\n                self.effects[\"summerSolarFarmRatio\"] = 0.05;\n\t\t\t\tself.effects[\"coldChance\"] = 0;\n\t\t\t\tself.effects[\"coldHarshness\"] = 0;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "challenges.winterIsComing.checkCompletionCondition",
+    "source": "function(game){\n\t\t\treturn game.space.getPlanet(\"helios\").reached;\n\t\t}"
+  },
+  {
+    "path": "challenges.anarchy.calculateEffects",
+    "source": "function(self, game){\n\t\t\tif (self.active) {\n\t\t\t\tself.effects[\"masterSkillMultiplier\"] = 0;\n\t\t\t\tself.effects[\"kittenLaziness\"] = 0.5 + game.getLimitedDR(0.05 * self.on, self.stackOptions[\"kittenLaziness\"].LDRLimit);\n\t\t\t} else {\n\t\t\t\tself.effects[\"masterSkillMultiplier\"] = 0.2;\n\t\t\t\tself.effects[\"kittenLaziness\"] = 0;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "challenges.anarchy.checkCompletionCondition",
+    "source": "function(game){\n\t\t\treturn game.bld.get(\"aiCore\").val > 0;\n\t\t}"
+  },
+  {
+    "path": "challenges.anarchy.actionOnCompletion",
+    "source": "function(game) {\n\t\t\tgame.villageTab.requestCensusRefresh(); //Just in case the player is looking at the village tab when it happens.\n\t\t}"
+  },
+  {
+    "path": "challenges.energy.calculateEffects",
+    "source": "function(self, game){\n\t\t\tif (self.active) {\n\t\t\t\tself.effects[\"energyConsumptionRatio\"] = 0;\n\t\t\t\tself.effects[\"energyConsumptionIncrease\"] = 0.1;\n\t\t\t} else {\n\t\t\t\tself.effects[\"energyConsumptionRatio\"] = -0.02;\n\t\t\t\tself.effects[\"energyConsumptionIncrease\"] = 0;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "challenges.energy.checkCompletionCondition",
+    "source": "function(game){\n\t\t\treturn (\n\t\t\t\t(game.bld.get(\"pasture\").val > 0 && game.bld.get(\"pasture\").stage == 1) &&\n\t\t\t\t(game.bld.get(\"aqueduct\").val > 0 && game.bld.get(\"aqueduct\").stage == 1) &&\n\t\t\t\tgame.bld.get(\"steamworks\").val > 0 &&\n\t\t\t\tgame.bld.get(\"magneto\").val > 0 &&\n\t\t\t\tgame.bld.get(\"reactor\").val > 0 &&\n\t\t\t\t(game.space.getBuilding(\"sattelite\").val > 0 && game.workshop.get(\"solarSatellites\").researched) &&\n\t\t\t\tgame.space.getBuilding(\"sunlifter\").val > 0 &&\n\t\t\t\tgame.space.getBuilding(\"tectonic\").val > 0 &&\n\t\t\t\tgame.space.getBuilding(\"hrHarvester\").val > 0\n\t\t\t\t);\n\t\t}"
+  },
+  {
+    "path": "challenges.atheism.calculateEffects",
+    "source": "function(self, game) {\n            if (self.active) {\n\t\t\t\tself.effects[\"faithSolarRevolutionBoost\"] = 0;\n\t\t\t\tself.effects[\"cultureMaxChallenge\"] = -250;\n\t\t\t\tself.effects[\"scienceMaxChallenge\"] = -500;\n\t\t\t\tself.effects[\"challengeHappiness\"] = -0.5;\n\t\t\t\tself.effects[\"manpowerMaxChallenge\"] = -125;\n\t\t\t} else {\n\t\t\t\tself.effects[\"faithSolarRevolutionBoost\"] = 0.1;\n\t\t\t\tself.effects[\"cultureMaxChallenge\"] = 0;\n\t\t\t\tself.effects[\"scienceMaxChallenge\"] = 0;\n\t\t\t\tself.effects[\"challengeHappiness\"] = 0;\n\t\t\t\tself.effects[\"manpowerMaxChallenge\"] = 0;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "challenges.atheism.checkCompletionConditionOnReset",
+    "source": "function(game){\n\t\t\treturn game.time.getVSU(\"cryochambers\").on > 0 || game.bld.get(\"stasisPod\").on > 0;\n\t\t}"
+  },
+  {
+    "path": "challenges.atheism.actionOnCompletion",
+    "source": "function(game){\n\t\t\tif (game.ironWill) {\n\t\t\t\tgame.achievements.unlockBadge(\"ivoryTower\");\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "challenges.1000Years.calculateEffects",
+    "source": "function(self, game){\n            if (self.active) {\n        \t    self.effects[\"shatterCostReduction\"] = 0;\n                self.effects[\"shatterCostIncreaseChallenge\"] = 0.5;\n                self.effects[\"shatterVoidCost\"] = 0.4;\n                self.effects[\"temporalPressCap\"] = 0;\n                self.effects[\"heatEfficiency\"] = 0;\n                self.effects[\"heatCompression\"] = 0;\n             } else {\n\t\t\t\tself.effects[\"shatterCostReduction\"] = -0.02;\n\t\t\t\tself.effects[\"shatterCostIncreaseChallenge\"] = 0;\n\t\t\t\tself.effects[\"shatterVoidCost\"] = 0;\n\t\t\t\tself.effects[\"temporalPressCap\"] = 10;\n\t\t\t\tself.effects[\"heatEfficiency\"] = 0.1;\n                self.effects[\"heatCompression\"] = 0.05;\n\t\t\t}\n\t\t\tgame.upgrade(self.upgrades); //this is a hack, might need to think of a better sollution later\n\t\t}"
+  },
+  {
+    "path": "challenges.blackSky.calculateEffects",
+    "source": "function(self, game){\n            if (self.active) {\n                self.effects[\"corruptionBoostRatioChallenge\"] = 0;\n                self.effects[\"bskSattelitePenalty\"] = 0.1 * (game.ironWill ? 0 : (self.on || 0));\n            } else {\n\t\t\t\tself.effects[\"corruptionBoostRatioChallenge\"] = 0.1;\n\t\t\t\tself.effects[\"bskSattelitePenalty\"] = 0;\n\t\t\t}\n\t\t\tgame.upgrade(self.upgrades);\n        }"
+  },
+  {
+    "path": "challenges.blackSky.checkCompletionCondition",
+    "source": "function(game){\n\t\t\treturn game.space.getBuilding(\"spaceBeacon\").val > (game.challenges.getChallenge(\"blackSky\").on || 0) ;\n\t\t}"
+  },
+  {
+    "path": "challenges.pacifism.calculateEffects",
+    "source": "function(self, game){\n            if (self.active) {\n                self.effects[\"alicornPerTickRatio\"] = 0;\n                self.effects[\"tradeKnowledge\"] = 0;\n\t\t\t\tself.effects[\"weaponEfficency\"] = -0.1; //after 10 completions weapons WILL be useles; no LDR >:3\n                self.effects[\"policyFakeBought\"] = 1;\n\t\t\t\tself.effects[\"embassyFakeBought\"] = 1;\n\t\t\t\tself.effects[\"steamworksFakeBought\"] = Math.floor(1.5 * self.on || 1)/ (self.on || 1);\n                self.effects[\"tradeKnowledgeRatio\"] = 0;\n            } else {\n\t\t\t\tself.effects[\"alicornPerTickRatio\"] = 0.1;\n\t\t\t\tself.effects[\"tradeKnowledge\"] = 1;\n                self.effects[\"weaponEfficency\"] = 0;\n                self.effects[\"policyFakeBought\"] = 0;\n\t\t\t\tself.effects[\"embassyFakeBought\"] = 0;\n\t\t\t\tself.effects[\"steamworksFakeBought\"] = 0;\n                self.effects[\"tradeKnowledgeRatio\"] = self.getTradeBonusEffect(game);\n\t\t\t}\n\t\t\tgame.upgrade(self.upgrades); //this is a hack, might need to think of a better sollution later\n\t\t}"
+  },
+  {
+    "path": "challenges.pacifism.updateTradeKnowledgeRatio",
+    "source": "function(self, game){\n\t\t\tself.effects[\"tradeKnowledgeRatio\"] = self.getTradeBonusEffect(game);\n\t\t}"
+  },
+  {
+    "path": "challenges.pacifism.checkCompletionConditionOnReset",
+    "source": "function(game){\n\t\t\t// hack: this code is here as a sort of general \"code that runs on\n\t\t\t// reset when pacifism is active\" hook. it intentionally does not\n\t\t\t// require the completion condition to actually be met. (otherwise\n\t\t\t// it might be too difficult to get this basge if one already has\n\t\t\t// a lot of pacifism completions.)\n\t\t\tif (game.diplomacy.baseManpowerCost > 0) { // BSK+IW precaution\n\t\t\t\tif (!game.village.sim.hadKittenHunters && game.stats.getStatCurrent(\"totalTrades\").val > 0){\n\t\t\t\t\tgame.achievements.unlockBadge(\"cleanPaws\");\n\t\t\t\t}\n\t\t\t}\n\n\t\t\treturn game.science.getPolicy(\"outerSpaceTreaty\").researched;\n\t\t}"
+  },
+  {
+    "path": "challenges.pacifism.getTradeBonusEffect",
+    "source": "function(game){\n\t\t\tvar self = game.challenges.getChallenge(\"pacifism\");\n\t\t\tif (!self.on || game.challenges.isActive(\"pacifism\")){\n\t\t\t\treturn 0;\n\t\t\t}\n\t\t\tvar tradepost = game.bld.getBuildingExt(\"tradepost\").meta;\n\t\t\tvar tradeKnowledge = game.getEffect(\"tradeKnowledge\");\n\t\t\tvar tradepostLimit = (7 + tradeKnowledge * 3) * (0.99 + tradeKnowledge * 0.01);\n\t\t\tvar tradepostRatioLimit = game.getLimitedDR(0.099 + tradeKnowledge * 0.0075, 0.25);\n\t\t\treturn (tradepost.effects[\"tradeRatio\"] * Math.min(tradepostLimit, tradepost.val * tradepostRatioLimit));\n\t\t}"
+  },
+  {
+    "path": "challenges.unicornTears.calculateEffects",
+    "source": "function(self, game) {\n\t\t\tif (!game.getFeatureFlag(\"UNICORN_TEARS_CHALLENGE\")) {\n\t\t\t\tfor (var key in self.effects) {\n\t\t\t\t\tself.effects[key] = 0;\n\t\t\t\t}\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tif (self.active) {\n\t\t\t\t//Base challenge: Price ratio of ×1.2 determining added costs in the Bonfire tab.\n\t\t\t\t//Increasing challenge: +0.03 to the price ratio for each additional completion.\n\t\t\t\t//Diminishing returns starts after 23 completions\n\t\t\t\t//Price ratio exceeds ×2 after 28 completions\n\t\t\t\t//LDR limit is at a price ratio of ×2.5\n\t\t\t\tself.effects[\"bonfireTearsPriceRatioChallenge\"] =\n\t\t\t\t\tgame.getLimitedDR(1.2 + 0.03 * self.on, self.stackOptions[\"bonfireTearsPriceRatioChallenge\"].LDRLimit);\n\t\t\t\t//Increasing challenge: Multiplier to prices in the Science tab.\n\t\t\t\tself.effects[\"scienceTearsPricesChallenge\"] = 0.25;\n\t\t\t\t//Increasing challenge: Multiplier to prices in the Workshop tab.\n\t\t\t\tself.effects[\"workshopTearsPricesChallenge\"] = 0.01;\n\t\t\t\tself.effects[\"cathPollutionPerTearOvercapped\"] = 3;\n\t\t\t\t//Base resource storage:\n\t\t\t\tself.effects[\"unicornsMax\"] = 10;\n\t\t\t\tself.effects[\"tearsMax\"] = 1;\n\t\t\t\tself.effects[\"alicornMax\"] = 0.2;\n\t\t\t\t//Disable the reward:\n\t\t\t\tself.effects[\"zigguratIvoryPriceRatio\"] = 0;\n\t\t\t} else {\n\t\t\t\tself.effects[\"bonfireTearsPriceRatioChallenge\"] = 0;\n\t\t\t\tself.effects[\"scienceTearsPricesChallenge\"] = 0;\n\t\t\t\tself.effects[\"workshopTearsPricesChallenge\"] = 0;\n\t\t\t\tself.effects[\"cathPollutionPerTearOvercapped\"] = 0;\n\t\t\t\tself.effects[\"unicornsMax\"] = 0;\n\t\t\t\tself.effects[\"tearsMax\"] = 0;\n\t\t\t\tself.effects[\"alicornMax\"] = 0;\n\t\t\t\t//Enable the reward:\n\t\t\t\tself.effects[\"zigguratIvoryPriceRatio\"] = -0.003;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "challenges.unicornTears.sumPricesWeighted",
+    "source": "function(prices) {\n\t\t\tvar total = 0;\n\t\t\tvar lineValue = 0;\n\t\t\tfor (var i = 0; i < prices.length; i += 1) {\n\t\t\t\tlineValue = this._getResWeight(prices[i].name) * prices[i].val;\n\t\t\t\t//Indeterminate forms such as 0*Infinity could give us NaN here.\n\t\t\t\t//NaNs are contagious, so get rid of them ASAP.\n\t\t\t\ttotal += isNaN(lineValue) ? 0 : lineValue;\n\t\t\t}\n\t\t\t//Indeterminate forms such as Infinity-Infinity could give us NaN here.\n\t\t\treturn isNaN(total) ? 0 : total;\n\t\t}"
+  },
+  {
+    "path": "challenges.unicornTears._getResWeight",
+    "source": "function(resName) {\n\t\t\tif (typeof(this.resWeights[resName]) == \"number\") {\n\t\t\t\treturn this.resWeights[resName];\n\t\t\t}\n\t\t\treturn this.resWeights[\"default\"];\n\t\t}"
+  },
+  {
+    "path": "challenges.unicornTears.checkCompletionCondition",
+    "source": "function(game) {\n\t\t\treturn game.resPool.get(\"necrocorn\").value >= 1;\n\t\t}"
+  },
+  {
+    "path": "challenges.postApocalypse.calculateEffects",
+    "source": "function(self, game){\n\t\t\tif (self.active){\n\t\t\t\tself.effects[\"arrivalSlowdown\"] = 10;\n\t\t\t\tself.effects[\"cryochamberSupport\"] = 1; //this is a quick fix for cryochamber cap when resetting into PA; does not make PA easier so it's ok\n\t\t\t} else {\n\t\t\t\tself.effects[\"arrivalSlowdown\"] = 0;\n\t\t\t\tself.effects[\"cryochamberSupport\"] = 1;\n\t\t\t}\n\t\t}"
+  },
+  {
+    "path": "challenges.postApocalypse.findRuins",
+    "source": "function (self, game) {\n\t\t\t\n\t\t}"
+  },
+  {
+    "path": "challenges.postApocalypse.checkCompletionCondition",
+    "source": "function(game){\n\t\t\treturn game.bld.cathPollution == 0;\n\t\t}"
+  },
+  {
+    "path": "challenges.postApocalypse.actionOnCompletion",
+    "source": "function(game){\n\t\t\tgame.bld.effectsBase[\"hutFakeBought\"] = 0;\n\t\t\tgame.bld.effectsBase[\"logHouseFakeBought\"] = 0;\n\t\t\tgame.bld.effectsBase[\"mansionFakeBought\"] = 0; //in case of some laggy redshift \n\t\t\tgame.bld.pollutionEffects[\"pollutionDissipationRatio\"] = 1e-7; //putting it back to default at the end of the challenge is enough\n\t\t\t//policies unlocked ONLY after winning this challenge!\n\t\t\t//After the challenge is won player gets two options: make terraforming stations stronger; or get usedCryochamber ONCE.\n\t\t\t//In case of taking the cryochaimber, both policies become not unlocked and extraction policy becomes NOT researched\n\t\t\tgame.science.getPolicy(\"terraformingInsight\").unlocked = true; //policy which helpes to get more paragon this run\n\t\t\tgame.science.getPolicy(\"cryochamberExtraction\").unlocked = true; //single use policy; gets not researched after player gets the bonus\n\t\t}"
+  },
+  {
+    "path": "achievements.theElderLegacy.condition",
+    "source": "function () {\n                var date = new Date();\n                return (date.getMonth() == 0 && date.getFullYear() == 2017);\n            }"
+  },
+  {
+    "path": "achievements.unicornConspiracy.condition",
+    "source": "function () {\n                return ( this.game.resPool.get(\"unicorns\").value > 0 );\n            }"
+  },
+  {
+    "path": "achievements.uniception.condition",
+    "source": "function () {\n                return ( this.game.resPool.get(\"tears\").value > 0 );\n            }"
+  },
+  {
+    "path": "achievements.sinsOfEmpire.condition",
+    "source": "function () {\n                return ( this.game.resPool.get(\"alicorn\").value > 0 );\n            }"
+  },
+  {
+    "path": "achievements.anachronox.condition",
+    "source": "function () {\n                return ( this.game.resPool.get(\"timeCrystal\").value > 0 );\n            }"
+  },
+  {
+    "path": "achievements.deadSpace.condition",
+    "source": "function () {\n                return ( this.game.resPool.get(\"necrocorn\").value > 0 );\n            }"
+  },
+  {
+    "path": "achievements.sadnessAbyss.condition",
+    "source": "function() {\n                return this.game.resPool.get(\"sorrow\").value >= 100;\n            }"
+  },
+  {
+    "path": "achievements.ironWill.condition",
+    "source": "function () {\n                return ( this.game.ironWill && !this.game.resPool.get(\"kittens\").value && this.game.bld.get(\"mine\").val > 0 );\n            }"
+  },
+  {
+    "path": "achievements.uberkatzhen.condition",
+    "source": "function () {\n                return ( this.game.ironWill && !this.game.resPool.get(\"kittens\").value && this.game.bld.get(\"warehouse\").val > 0 );\n            }"
+  },
+  {
+    "path": "achievements.hundredYearsSolitude.condition",
+    "source": "function () {\n                return ( this.game.ironWill && !this.game.resPool.get(\"kittens\").value && this.game.bld.get(\"steamworks\").val > 0 );\n            }"
+  },
+  {
+    "path": "achievements.soilUptuned.condition",
+    "source": "function () {\n                return ( this.game.ironWill && !this.game.resPool.get(\"kittens\").value && this.game.bld.get(\"pasture\").val >= 45 );\n            }"
+  },
+  {
+    "path": "achievements.atlasUnmeowed.condition",
+    "source": "function () {\n                return ( this.game.ironWill && !this.game.resPool.get(\"kittens\").value && this.game.bld.get(\"magneto\").val > 0 );\n            }"
+  },
+  {
+    "path": "achievements.meowMeowRevolution.condition",
+    "source": "function () {\n                return ( this.game.ironWill && !this.game.resPool.get(\"kittens\").value && this.game.bld.get(\"factory\").val > 0 );\n            }"
+  },
+  {
+    "path": "achievements.spaceOddity.condition",
+    "source": "function () {\n                return ( this.game.ironWill && this.game.space.getProgram(\"moonMission\").on );\n            }"
+  },
+  {
+    "path": "achievements.spaceOddity.starCondition",
+    "source": "function () {\n                return ( this.game.ironWill && this.game.space.getProgram(\"moonMission\").on && this.game.resPool.get(\"paragon\").value < 10);\n            }"
+  },
+  {
+    "path": "achievements.jupiterAscending.condition",
+    "source": "function () {\n                return ( this.game.space.getProgram(\"orbitalLaunch\").on && this.game.calendar.year <= 1);\n            }"
+  },
+  {
+    "path": "achievements.jupiterAscending.starCondition",
+    "source": "function() {\n                return (this.game.startedWithoutChronospheres && this.game.space.getProgram(\"orbitalLaunch\").on && this.game.calendar.year <= 1);\n            }"
+  },
+  {
+    "path": "achievements.veryLargeArray.condition",
+    "source": "function() {\n                return this.game.bld.get(\"observatory\").on >= 100 && !this.game.workshop.get(\"seti\").researched;\n            }"
+  },
+  {
+    "path": "achievements.shadowOfTheColossus.condition",
+    "source": "function () {\n                return ( this.game.bld.get(\"ziggurat\").val > 0 && this.game.village.maxKittens == 1);\n            }"
+  },
+  {
+    "path": "achievements.sunGod.condition",
+    "source": "function () {\n                return ( this.game.religion.faith >= 696342 );\n            }"
+  },
+  {
+    "path": "achievements.heartOfDarkness.condition",
+    "source": "function () {\n                return (this.game.resPool.get(\"zebras\").value > 1);\n            }"
+  },
+  {
+    "path": "achievements.winterIsComing.condition",
+    "source": "function () {\n                return (this.game.deadKittens >= 10);\n            }"
+  },
+  {
+    "path": "achievements.youMonster.condition",
+    "source": "function () {\n                return (this.game.deadKittens >= 100);\n            }"
+  },
+  {
+    "path": "achievements.youMonster.starCondition",
+    "source": "function () {\n                return (this.game.deadKittens >= 666666);\n            }"
+  },
+  {
+    "path": "achievements.superUnethicalClimax.condition",
+    "source": "function () {\n                return (this.game.cheatMode);\n            }"
+  },
+  {
+    "path": "achievements.systemShock.condition",
+    "source": "function () {\n                return (this.game.systemShockMode);\n            }"
+  },
+  {
+    "path": "achievements.lotusMachine.condition",
+    "source": "function () {\n                return (this.game.resPool.get(\"karma\").value >= 1);\n            }"
+  },
+  {
+    "path": "achievements.serenity.condition",
+    "source": "function () {\n                return (this.game.village.getKittens() >= 50 && this.game.deadKittens == 0);\n            }"
+  },
+  {
+    "path": "achievements.serenity.starCondition",
+    "source": "function() {\n                return (this.game.village.getKittens() >= 1000 && this.game.deadKittens == 0);\n            }"
+  },
+  {
+    "path": "achievements.utopiaProject.condition",
+    "source": "function () {\n                return (this.game.village.happiness >= 1.5 && this.game.resPool.get(\"kittens\").value > 35);\n            }"
+  },
+  {
+    "path": "achievements.utopiaProject.starCondition",
+    "source": "function () {\n                return (this.game.village.happiness >= 5 && this.game.resPool.get(\"kittens\").value > 35);\n            }"
+  },
+  {
+    "path": "achievements.deathStranding.condition",
+    "source": "function () {\n                return this.game.space.getPlanet(\"furthestRing\").reached;\n            }"
+  },
+  {
+    "path": "achievements.cathammer.condition",
+    "source": "function () {\n                return this.game.stats.getStat(\"totalYears\").val >= this.game.calendar.darkFutureBeginning;\n            }"
+  },
+  {
+    "path": "achievements.cathammer.starCondition",
+    "source": "function () {\n                return (this.game.calendar.trueYear() >= this.game.calendar.darkFutureBeginning);\n            }"
+  },
+  {
+    "path": "achievements.eternalBacchanalia.condition",
+    "source": "function() {\n                return this.game.calendar.festivalDays >= 100 * this.game.calendar.daysPerSeason * this.game.calendar.seasonsPerYear;\n            }"
+  },
+  {
+    "path": "achievements.challenger.condition",
+    "source": "function() {\n                return this.game.challenges.getCountUniqueCompletions() >= 5;\n            }"
+  },
+  {
+    "path": "achievements.challenger.starCondition",
+    "source": "function() {\n                return this.game.challenges.getCountCompletions() >= 100;\n            }"
+  },
+  {
+    "path": "achievements.betterSafeThanSorry.condition",
+    "source": "function() {\n\t\t\t\t// grant the achievement to saves that had the old basge\n\t\t\t\treturn this.game.achievements.getBadge(\"betterSafeThanSorry\").unlocked;\n\t\t\t}"
+  },
+  {
+    "path": "achievements.betterSafeThanSorry.starCondition",
+    "source": "function() {\n\t\t\t\t// this is awarded manually, but we need starCondition to be\n\t\t\t\t// defined for the star to show up in UI\n\t\t\t\treturn false;\n\t\t\t}"
+  },
+  {
+    "path": "badges.lotus.condition",
+    "source": "function(){\n                return this.game.stats.getStat(\"totalResets\").val >= 50;\n            }"
+  },
+  {
+    "path": "badges.useless.condition",
+    "source": "function(){\n                var leader = this.game.village.leader;\n                return leader != null && leader.trait.name == \"none\";\n            }"
+  },
+  {
+    "path": "badges.beta.condition",
+    "source": "function(){\n                if (window && window.location && window.location.href){\n                    return window.location.href.indexOf(\"beta\") >= 0;\n                }\n                return false;\n            }"
+  },
+  {
+    "path": "badges.silentHill.condition",
+    "source": "function(){\n                return (this.game.server.motdContent == \"\");\n            }"
+  },
+  {
+    "path": "badges.deadSpace.condition",
+    "source": "function(){\n                var kittens = this.game.resPool.get(\"kittens\");\n                return (kittens.value >= 1000 && kittens.maxValue == 0);\n            }"
+  },
+  {
+    "path": "badges.reginaNoctis.condition",
+    "source": "function(){\n                return (this.game.resPool.get(\"kittens\").value >= 500 && this.game.resPool.get(\"alicorn\").value == 0);\n            }"
+  },
+  {
+    "path": "badges.sequenceBreak.condition",
+    "source": "function(){\n                return (!this.game.space.getPlanet(\"moon\").reached && this.game.space.getPlanet(\"dune\").reached);\n            }"
+  },
+  {
+    "path": "badges.fantasticFurColor.condition",
+    "source": "function() {\n                var leader = this.game.village.leader;\n                return leader != null && leader.color != 0;\n            }"
+  },
+  {
+    "path": "badges.lostDates.condition",
+    "source": "function() {\n                //\"flux\" measures the amount of time the player has skipped this run\n                //Negative timeskip = timeslip\n                return this.game.time.flux <= -5;\n                //Before you ask, no, you can't use the 1000 Years Challenge to generate timeslip\n            }"
+  },
+  {
+    "path": "badges.buffet.condition",
+    "source": "function() {\n                return this.game.diplomacy.get(\"leviathans\").energy >= 1000;\n            }"
+  },
+  {
+    "path": "badges.newHome.condition",
+    "source": "function() {\n                var yarnHousing = this.game.space.getBuilding(\"terraformingStation\").totalEffectsCached[\"maxKittens\"];\n                var cathHousing = this.game.getEffect(\"maxKittens\") - yarnHousing;\n                //cathHousing includes Space Stations & Cryochambers\n                return yarnHousing > cathHousing && this.game.village.getOverpopulation() <= 0;\n            }"
+  },
+  {
+    "path": "badges.soLongAndThanksForAllTheHay.condition",
+    "source": "function() {\n                var epsilon = 1e-12;\n                return Math.abs(this.game.resPool.get(\"alicorn\").value - 42) < epsilon;\n            }"
+  }
+]

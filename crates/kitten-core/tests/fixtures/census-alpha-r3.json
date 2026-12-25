@@ -1,0 +1,4794 @@
+{
+  "identities": [
+    {
+      "age": 9,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": "rare",
+      "seed": 0,
+      "name": "Angel",
+      "surname": "Clay",
+      "aptitude": "chemist"
+    },
+    {
+      "age": 27,
+      "fur_color": "black",
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 1,
+      "name": "Angel",
+      "surname": "Scratch",
+      "aptitude": "wise"
+    },
+    {
+      "age": 8,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 2,
+      "name": "Angel",
+      "surname": "Bark",
+      "aptitude": "engineer"
+    },
+    {
+      "age": 12,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": "uncommon",
+      "seed": 42,
+      "name": "Angel",
+      "surname": "Plaid",
+      "aptitude": "merchant"
+    },
+    {
+      "age": 11,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 999998,
+      "name": "Reilly",
+      "surname": "Puff",
+      "aptitude": "wise"
+    },
+    {
+      "age": 11,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 999999,
+      "name": "Reilly",
+      "surname": "Speck",
+      "aptitude": "engineer"
+    },
+    {
+      "age": 11,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 1000000,
+      "name": "Reilly",
+      "surname": "Speck",
+      "aptitude": "engineer"
+    },
+    {
+      "age": 11,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 4294967295,
+      "name": "Reilly",
+      "surname": "Speck",
+      "aptitude": "engineer"
+    },
+    {
+      "age": 9,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": "rare",
+      "seed": 0,
+      "name": "Angel",
+      "surname": "Clay",
+      "aptitude": "chemist"
+    },
+    {
+      "age": 10,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 9999,
+      "name": "Mittens",
+      "surname": "Bark",
+      "aptitude": "scientist"
+    },
+    {
+      "age": 10,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 19998,
+      "name": "Ellie",
+      "surname": "Moss",
+      "aptitude": "engineer"
+    },
+    {
+      "age": 10,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 29997,
+      "name": "Jasper",
+      "surname": "Tingle",
+      "aptitude": "metallurgist"
+    },
+    {
+      "age": 32,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 39996,
+      "name": "Theo",
+      "surname": "Fur",
+      "aptitude": "none"
+    },
+    {
+      "age": 13,
+      "fur_color": "auburn",
+      "fur_pattern": "spotted",
+      "rarity": null,
+      "seed": 49995,
+      "name": "Timber",
+      "surname": "Ash",
+      "aptitude": "manager"
+    },
+    {
+      "age": 12,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 59994,
+      "name": "Tami",
+      "surname": "Moss",
+      "aptitude": "wise"
+    },
+    {
+      "age": 12,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 69993,
+      "name": "Cedar",
+      "surname": "Tingle",
+      "aptitude": "chemist"
+    },
+    {
+      "age": 13,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 79992,
+      "name": "Dali",
+      "surname": "Fur",
+      "aptitude": "manager"
+    },
+    {
+      "age": 13,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 89991,
+      "name": "Iggi",
+      "surname": "Ash",
+      "aptitude": "merchant"
+    },
+    {
+      "age": 13,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": "uncommon",
+      "seed": 99990,
+      "name": "Luna",
+      "surname": "Moss",
+      "aptitude": "metallurgist"
+    },
+    {
+      "age": 23,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 109989,
+      "name": "Rikka",
+      "surname": "Stripes",
+      "aptitude": "scientist"
+    },
+    {
+      "age": 34,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 119988,
+      "name": "Tammy",
+      "surname": "Chalk",
+      "aptitude": "engineer"
+    },
+    {
+      "age": 5,
+      "fur_color": "golden",
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 129987,
+      "name": "Angel",
+      "surname": "Shadow",
+      "aptitude": "wise"
+    },
+    {
+      "age": 5,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 139986,
+      "name": "Oreo",
+      "surname": "Grass",
+      "aptitude": "none"
+    },
+    {
+      "age": 5,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": "uncommon",
+      "seed": 149985,
+      "name": "Amber",
+      "surname": "Stripes",
+      "aptitude": "manager"
+    },
+    {
+      "age": 6,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 159984,
+      "name": "Jasper",
+      "surname": "Chalk",
+      "aptitude": "wise"
+    },
+    {
+      "age": 6,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 169983,
+      "name": "Maddie",
+      "surname": "Shadow",
+      "aptitude": "chemist"
+    },
+    {
+      "age": 34,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 179982,
+      "name": "Meeko",
+      "surname": "Grass",
+      "aptitude": "scientist"
+    },
+    {
+      "age": 16,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 189981,
+      "name": "Plato",
+      "surname": "Speck",
+      "aptitude": "merchant"
+    },
+    {
+      "age": 8,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": "uncommon",
+      "seed": 199980,
+      "name": "Cedar",
+      "surname": "Dust",
+      "aptitude": "metallurgist"
+    },
+    {
+      "age": 8,
+      "fur_color": "black",
+      "fur_pattern": "calico",
+      "rarity": null,
+      "seed": 209979,
+      "name": "Fiona",
+      "surname": "Berry",
+      "aptitude": "scientist"
+    },
+    {
+      "age": 8,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 219978,
+      "name": "Jasmine",
+      "surname": "Gleam",
+      "aptitude": "engineer"
+    },
+    {
+      "age": 9,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 229977,
+      "name": "Luna",
+      "surname": "Speck",
+      "aptitude": "wise"
+    },
+    {
+      "age": 9,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 239976,
+      "name": "Rikka",
+      "surname": "Dust",
+      "aptitude": "none"
+    },
+    {
+      "age": 26,
+      "fur_color": "cream",
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 249975,
+      "name": "Amy",
+      "surname": "Berry",
+      "aptitude": "manager"
+    },
+    {
+      "age": 37,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 259974,
+      "name": "Charlie",
+      "surname": "Gleam",
+      "aptitude": "merchant"
+    },
+    {
+      "age": 11,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 269973,
+      "name": "Oreo",
+      "surname": "Speck",
+      "aptitude": "chemist"
+    },
+    {
+      "age": 11,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 279972,
+      "name": "Amber",
+      "surname": "Smoke",
+      "aptitude": "scientist"
+    },
+    {
+      "age": 11,
+      "fur_color": "auburn",
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 289971,
+      "name": "Oscar",
+      "surname": "Scratch",
+      "aptitude": "merchant"
+    },
+    {
+      "age": 12,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": "rare",
+      "seed": 299970,
+      "name": "Cassie",
+      "surname": "Gaze",
+      "aptitude": "metallurgist"
+    },
+    {
+      "age": 12,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 309969,
+      "name": "Meeko",
+      "surname": "Silver",
+      "aptitude": "none"
+    },
+    {
+      "age": 17,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 319968,
+      "name": "Plato",
+      "surname": "Smoke",
+      "aptitude": "engineer"
+    },
+    {
+      "age": 28,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 329967,
+      "name": "Cleo",
+      "surname": "Scratch",
+      "aptitude": "wise"
+    },
+    {
+      "age": 40,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 339966,
+      "name": "Hazel",
+      "surname": "Gaze",
+      "aptitude": "chemist"
+    },
+    {
+      "age": 14,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": "rare",
+      "seed": 349965,
+      "name": "Jasmine",
+      "surname": "Silver",
+      "aptitude": "manager"
+    },
+    {
+      "age": 14,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 359964,
+      "name": "Reilly",
+      "surname": "Rabbit",
+      "aptitude": "merchant"
+    },
+    {
+      "age": 5,
+      "fur_color": "white",
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 369963,
+      "name": "Ruby",
+      "surname": "Sand",
+      "aptitude": "chemist"
+    },
+    {
+      "age": 5,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 379962,
+      "name": "Henry",
+      "surname": "Dusk",
+      "aptitude": "scientist"
+    },
+    {
+      "age": 6,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 389961,
+      "name": "Charlie",
+      "surname": "Silk",
+      "aptitude": "engineer"
+    },
+    {
+      "age": 10,
+      "fur_color": "black",
+      "fur_pattern": "calico",
+      "rarity": null,
+      "seed": 399960,
+      "name": "Lily",
+      "surname": "Rabbit",
+      "aptitude": "metallurgist"
+    },
+    {
+      "age": 22,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 409959,
+      "name": "Molly",
+      "surname": "Sand",
+      "aptitude": "none"
+    },
+    {
+      "age": 7,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 419958,
+      "name": "Theo",
+      "surname": "Dusk",
+      "aptitude": "engineer"
+    },
+    {
+      "age": 7,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 429957,
+      "name": "Cassie",
+      "surname": "Silk",
+      "aptitude": "wise"
+    },
+    {
+      "age": 8,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 439956,
+      "name": "Micha",
+      "surname": "Rabbit",
+      "aptitude": "chemist"
+    },
+    {
+      "age": 8,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": "uncommon",
+      "seed": 449955,
+      "name": "Bea",
+      "surname": "Tails",
+      "aptitude": "manager"
+    },
+    {
+      "age": 9,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 459954,
+      "name": "Cleo",
+      "surname": "Brass",
+      "aptitude": "merchant"
+    },
+    {
+      "age": 31,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 469953,
+      "name": "Hazel",
+      "surname": "Rain",
+      "aptitude": "metallurgist"
+    },
+    {
+      "age": 13,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 479952,
+      "name": "Kali",
+      "surname": "Snail",
+      "aptitude": "scientist"
+    },
+    {
+      "age": 10,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 489951,
+      "name": "Reo",
+      "surname": "Tails",
+      "aptitude": "engineer"
+    },
+    {
+      "age": 10,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": "uncommon",
+      "seed": 499950,
+      "name": "Ruby",
+      "surname": "Brass",
+      "aptitude": "metallurgist"
+    },
+    {
+      "age": 11,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 509949,
+      "name": "Henry",
+      "surname": "Rain",
+      "aptitude": "none"
+    },
+    {
+      "age": 11,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 519948,
+      "name": "Mittens",
+      "surname": "Snail",
+      "aptitude": "manager"
+    },
+    {
+      "age": 12,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 529947,
+      "name": "Ellie",
+      "surname": "Tails",
+      "aptitude": "wise"
+    },
+    {
+      "age": 22,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 539946,
+      "name": "Molly",
+      "surname": "Bowl",
+      "aptitude": "chemist"
+    },
+    {
+      "age": 34,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 549945,
+      "name": "Theo",
+      "surname": "Puff",
+      "aptitude": "scientist"
+    },
+    {
+      "age": 13,
+      "fur_color": "black",
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 559944,
+      "name": "Timber",
+      "surname": "Yarn",
+      "aptitude": "merchant"
+    },
+    {
+      "age": 13,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 569943,
+      "name": "Tami",
+      "surname": "Paws",
+      "aptitude": "metallurgist"
+    },
+    {
+      "age": 14,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 579942,
+      "name": "Bea",
+      "surname": "Bowl",
+      "aptitude": "scientist"
+    },
+    {
+      "age": 14,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 589941,
+      "name": "Dali",
+      "surname": "Puff",
+      "aptitude": "engineer"
+    },
+    {
+      "age": 5,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 599940,
+      "name": "Iggi",
+      "surname": "Yarn",
+      "aptitude": "wise"
+    },
+    {
+      "age": 33,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 609939,
+      "name": "Luna",
+      "surname": "Paws",
+      "aptitude": "none"
+    },
+    {
+      "age": 16,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 619938,
+      "name": "Reo",
+      "surname": "Bark",
+      "aptitude": "manager"
+    },
+    {
+      "age": 6,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 629937,
+      "name": "Tammy",
+      "surname": "Plaid",
+      "aptitude": "wise"
+    },
+    {
+      "age": 6,
+      "fur_color": "auburn",
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 639936,
+      "name": "Angel",
+      "surname": "Wool",
+      "aptitude": "chemist"
+    },
+    {
+      "age": 7,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 649935,
+      "name": "Oreo",
+      "surname": "Clay",
+      "aptitude": "scientist"
+    },
+    {
+      "age": 7,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 659934,
+      "name": "Ellie",
+      "surname": "Bark",
+      "aptitude": "merchant"
+    },
+    {
+      "age": 8,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 669933,
+      "name": "Jasper",
+      "surname": "Plaid",
+      "aptitude": "metallurgist"
+    },
+    {
+      "age": 25,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 679932,
+      "name": "Maddie",
+      "surname": "Wool",
+      "aptitude": "none"
+    },
+    {
+      "age": 37,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 689931,
+      "name": "Timber",
+      "surname": "Clay",
+      "aptitude": "engineer"
+    },
+    {
+      "age": 9,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 699930,
+      "name": "Tami",
+      "surname": "Bark",
+      "aptitude": "wise"
+    },
+    {
+      "age": 9,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 709929,
+      "name": "Cedar",
+      "surname": "Moss",
+      "aptitude": "none"
+    },
+    {
+      "age": 10,
+      "fur_color": "white",
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 719928,
+      "name": "Fiona",
+      "surname": "Tingle",
+      "aptitude": "manager"
+    },
+    {
+      "age": 10,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 729927,
+      "name": "Iggi",
+      "surname": "Fur",
+      "aptitude": "merchant"
+    },
+    {
+      "age": 11,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 739926,
+      "name": "Luna",
+      "surname": "Ash",
+      "aptitude": "chemist"
+    },
+    {
+      "age": 16,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 749925,
+      "name": "Rikka",
+      "surname": "Moss",
+      "aptitude": "scientist"
+    },
+    {
+      "age": 28,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 759924,
+      "name": "Amy",
+      "surname": "Tingle",
+      "aptitude": "engineer"
+    },
+    {
+      "age": 39,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 769923,
+      "name": "Angel",
+      "surname": "Fur",
+      "aptitude": "metallurgist"
+    },
+    {
+      "age": 12,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 779922,
+      "name": "Oreo",
+      "surname": "Ash",
+      "aptitude": "none"
+    },
+    {
+      "age": 13,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 789921,
+      "name": "Amber",
+      "surname": "Grass",
+      "aptitude": "engineer"
+    },
+    {
+      "age": 13,
+      "fur_color": "cream",
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 799920,
+      "name": "Oscar",
+      "surname": "Stripes",
+      "aptitude": "wise"
+    },
+    {
+      "age": 14,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 809919,
+      "name": "Maddie",
+      "surname": "Chalk",
+      "aptitude": "chemist"
+    },
+    {
+      "age": 14,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 819918,
+      "name": "Meeko",
+      "surname": "Shadow",
+      "aptitude": "manager"
+    },
+    {
+      "age": 10,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": "uncommon",
+      "seed": 829917,
+      "name": "Plato",
+      "surname": "Grass",
+      "aptitude": "merchant"
+    },
+    {
+      "age": 21,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": "rare",
+      "seed": 839916,
+      "name": "Cleo",
+      "surname": "Stripes",
+      "aptitude": "chemist"
+    },
+    {
+      "age": 5,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 849915,
+      "name": "Fiona",
+      "surname": "Chalk",
+      "aptitude": "scientist"
+    },
+    {
+      "age": 6,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 859914,
+      "name": "Jasmine",
+      "surname": "Shadow",
+      "aptitude": "engineer"
+    },
+    {
+      "age": 6,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 869913,
+      "name": "Reilly",
+      "surname": "Grass",
+      "aptitude": "metallurgist"
+    },
+    {
+      "age": 7,
+      "fur_color": "golden",
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 879912,
+      "name": "Ruby",
+      "surname": "Speck",
+      "aptitude": "none"
+    },
+    {
+      "age": 7,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 889911,
+      "name": "Amy",
+      "surname": "Dust",
+      "aptitude": "manager"
+    },
+    {
+      "age": 30,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 899910,
+      "name": "Charlie",
+      "surname": "Berry",
+      "aptitude": "wise"
+    },
+    {
+      "age": 12,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 909909,
+      "name": "Lily",
+      "surname": "Gleam",
+      "aptitude": "chemist"
+    },
+    {
+      "age": 8,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 919908,
+      "name": "Amber",
+      "surname": "Speck",
+      "aptitude": "manager"
+    },
+    {
+      "age": 9,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 929907,
+      "name": "Oscar",
+      "surname": "Dust",
+      "aptitude": "merchant"
+    },
+    {
+      "age": 9,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 939906,
+      "name": "Cassie",
+      "surname": "Berry",
+      "aptitude": "metallurgist"
+    },
+    {
+      "age": 10,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 949905,
+      "name": "Micha",
+      "surname": "Gleam",
+      "aptitude": "scientist"
+    },
+    {
+      "age": 10,
+      "fur_color": "black",
+      "fur_pattern": null,
+      "rarity": "uncommon",
+      "seed": 959904,
+      "name": "Plato",
+      "surname": "Silver",
+      "aptitude": "engineer"
+    },
+    {
+      "age": 21,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 969903,
+      "name": "Cleo",
+      "surname": "Smoke",
+      "aptitude": "wise"
+    },
+    {
+      "age": 33,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 979902,
+      "name": "Hazel",
+      "surname": "Scratch",
+      "aptitude": "none"
+    },
+    {
+      "age": 11,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 989901,
+      "name": "Kali",
+      "surname": "Gaze",
+      "aptitude": "manager"
+    },
+    {
+      "age": 12,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 999900,
+      "name": "Reilly",
+      "surname": "Silver",
+      "aptitude": "wise"
+    },
+    {
+      "age": 5,
+      "fur_color": "dark_brown",
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 45,
+      "name": "Angel",
+      "surname": "Dust",
+      "aptitude": "chemist"
+    },
+    {
+      "age": 14,
+      "fur_color": "dark_brown",
+      "fur_pattern": "tabby",
+      "rarity": null,
+      "seed": 86,
+      "name": "Angel",
+      "surname": "Brass",
+      "aptitude": "metallurgist"
+    },
+    {
+      "age": 20,
+      "fur_color": "cream",
+      "fur_pattern": "torbie",
+      "rarity": null,
+      "seed": 298,
+      "name": "Angel",
+      "surname": "Shadow",
+      "aptitude": "none"
+    },
+    {
+      "age": 34,
+      "fur_color": "golden",
+      "fur_pattern": null,
+      "rarity": "exceptional",
+      "seed": 596,
+      "name": "Angel",
+      "surname": "Gaze",
+      "aptitude": "scientist"
+    },
+    {
+      "age": 43,
+      "fur_color": null,
+      "fur_pattern": null,
+      "rarity": null,
+      "seed": 2214,
+      "name": "Angel",
+      "surname": "Ash",
+      "aptitude": "metallurgist"
+    }
+  ],
+  "bonuses": [
+    {
+      "aptitude": "scientist",
+      "monarchy": false,
+      "burned": 0,
+      "numeric_bonus": 0,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 95
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "scientist",
+      "monarchy": false,
+      "burned": 1000,
+      "numeric_bonus": 0,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 87.19223593595585
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "scientist",
+      "monarchy": false,
+      "burned": 100000000,
+      "numeric_bonus": 0,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 0.20065631319421584
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "scientist",
+      "monarchy": true,
+      "burned": 0,
+      "numeric_bonus": 0,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 90.25
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "scientist",
+      "monarchy": true,
+      "burned": 1000,
+      "numeric_bonus": 0,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 75.0248600751139
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "scientist",
+      "monarchy": true,
+      "burned": 100000000,
+      "numeric_bonus": 0,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 0.10210218825422146
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "manager",
+      "monarchy": false,
+      "burned": 0,
+      "numeric_bonus": 0.5,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "manager",
+      "monarchy": false,
+      "burned": 1000,
+      "numeric_bonus": 1.2807764064044151,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "manager",
+      "monarchy": false,
+      "burned": 100000000,
+      "numeric_bonus": 316.4778648379994,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "manager",
+      "monarchy": true,
+      "burned": 0,
+      "numeric_bonus": 0.975,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "manager",
+      "monarchy": true,
+      "burned": 1000,
+      "numeric_bonus": 2.4975139924886096,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "manager",
+      "monarchy": true,
+      "burned": 100000000,
+      "numeric_bonus": 617.1318364340988,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "engineer",
+      "monarchy": false,
+      "burned": 0,
+      "numeric_bonus": 0.05,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0.05
+        },
+        {
+          "craft": "slab",
+          "ratio": 0.05
+        },
+        {
+          "craft": "steel",
+          "ratio": 0.05
+        },
+        {
+          "craft": "plate",
+          "ratio": 0.05
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0.05
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0.05
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0.05
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0.05
+        }
+      ]
+    },
+    {
+      "aptitude": "engineer",
+      "monarchy": false,
+      "burned": 1000,
+      "numeric_bonus": 0.12807764064044153,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0.12807764064044153
+        },
+        {
+          "craft": "slab",
+          "ratio": 0.12807764064044153
+        },
+        {
+          "craft": "steel",
+          "ratio": 0.12807764064044153
+        },
+        {
+          "craft": "plate",
+          "ratio": 0.12807764064044153
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0.12807764064044153
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0.12807764064044153
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0.12807764064044153
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0.12807764064044153
+        }
+      ]
+    },
+    {
+      "aptitude": "engineer",
+      "monarchy": false,
+      "burned": 100000000,
+      "numeric_bonus": 31.64778648379994,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 31.64778648379994
+        },
+        {
+          "craft": "slab",
+          "ratio": 31.64778648379994
+        },
+        {
+          "craft": "steel",
+          "ratio": 31.64778648379994
+        },
+        {
+          "craft": "plate",
+          "ratio": 31.64778648379994
+        },
+        {
+          "craft": "alloy",
+          "ratio": 31.64778648379994
+        },
+        {
+          "craft": "concrate",
+          "ratio": 31.64778648379994
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 31.64778648379994
+        },
+        {
+          "craft": "thorium",
+          "ratio": 31.64778648379994
+        }
+      ]
+    },
+    {
+      "aptitude": "engineer",
+      "monarchy": true,
+      "burned": 0,
+      "numeric_bonus": 0.0975,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0.0975
+        },
+        {
+          "craft": "slab",
+          "ratio": 0.0975
+        },
+        {
+          "craft": "steel",
+          "ratio": 0.0975
+        },
+        {
+          "craft": "plate",
+          "ratio": 0.0975
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0.0975
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0.0975
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0.0975
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0.0975
+        }
+      ]
+    },
+    {
+      "aptitude": "engineer",
+      "monarchy": true,
+      "burned": 1000,
+      "numeric_bonus": 0.24975139924886097,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0.24975139924886097
+        },
+        {
+          "craft": "slab",
+          "ratio": 0.24975139924886097
+        },
+        {
+          "craft": "steel",
+          "ratio": 0.24975139924886097
+        },
+        {
+          "craft": "plate",
+          "ratio": 0.24975139924886097
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0.24975139924886097
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0.24975139924886097
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0.24975139924886097
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0.24975139924886097
+        }
+      ]
+    },
+    {
+      "aptitude": "engineer",
+      "monarchy": true,
+      "burned": 100000000,
+      "numeric_bonus": 61.713183643409884,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 61.713183643409884
+        },
+        {
+          "craft": "slab",
+          "ratio": 61.713183643409884
+        },
+        {
+          "craft": "steel",
+          "ratio": 61.713183643409884
+        },
+        {
+          "craft": "plate",
+          "ratio": 61.713183643409884
+        },
+        {
+          "craft": "alloy",
+          "ratio": 61.713183643409884
+        },
+        {
+          "craft": "concrate",
+          "ratio": 61.713183643409884
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 61.713183643409884
+        },
+        {
+          "craft": "thorium",
+          "ratio": 61.713183643409884
+        }
+      ]
+    },
+    {
+      "aptitude": "merchant",
+      "monarchy": false,
+      "burned": 0,
+      "numeric_bonus": 0.03,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "merchant",
+      "monarchy": false,
+      "burned": 1000,
+      "numeric_bonus": 0.07684658438426491,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "merchant",
+      "monarchy": false,
+      "burned": 100000000,
+      "numeric_bonus": 18.988671890279964,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "merchant",
+      "monarchy": true,
+      "burned": 0,
+      "numeric_bonus": 0.058499999999999996,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "merchant",
+      "monarchy": true,
+      "burned": 1000,
+      "numeric_bonus": 0.14985083954931658,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "merchant",
+      "monarchy": true,
+      "burned": 100000000,
+      "numeric_bonus": 37.02791018604593,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "wise",
+      "monarchy": false,
+      "burned": 0,
+      "numeric_bonus": 0,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 90
+        },
+        {
+          "name": "gold",
+          "val": 90
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "wise",
+      "monarchy": false,
+      "burned": 1000,
+      "numeric_bonus": 0,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 88.43844718719117
+        },
+        {
+          "name": "gold",
+          "val": 88.43844718719117
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "wise",
+      "monarchy": false,
+      "burned": 100000000,
+      "numeric_bonus": 0,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 1.0558221986331375
+        },
+        {
+          "name": "gold",
+          "val": 1.0558221986331375
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "wise",
+      "monarchy": true,
+      "burned": 0,
+      "numeric_bonus": 0,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 80.5
+        },
+        {
+          "name": "gold",
+          "val": 80.5
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "wise",
+      "monarchy": true,
+      "burned": 1000,
+      "numeric_bonus": 0,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 77.45497201502278
+        },
+        {
+          "name": "gold",
+          "val": 77.45497201502278
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "wise",
+      "monarchy": true,
+      "burned": 100000000,
+      "numeric_bonus": 0,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 0.5200473368791023
+        },
+        {
+          "name": "gold",
+          "val": 0.5200473368791023
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "metallurgist",
+      "monarchy": false,
+      "burned": 0,
+      "numeric_bonus": 0.1,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0.1
+        },
+        {
+          "craft": "plate",
+          "ratio": 0.1
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0.1
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "metallurgist",
+      "monarchy": false,
+      "burned": 1000,
+      "numeric_bonus": 0.25615528128088305,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0.25615528128088305
+        },
+        {
+          "craft": "plate",
+          "ratio": 0.25615528128088305
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0.25615528128088305
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "metallurgist",
+      "monarchy": false,
+      "burned": 100000000,
+      "numeric_bonus": 63.29557296759988,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 63.29557296759988
+        },
+        {
+          "craft": "plate",
+          "ratio": 63.29557296759988
+        },
+        {
+          "craft": "alloy",
+          "ratio": 63.29557296759988
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "metallurgist",
+      "monarchy": true,
+      "burned": 0,
+      "numeric_bonus": 0.195,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0.195
+        },
+        {
+          "craft": "plate",
+          "ratio": 0.195
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0.195
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "metallurgist",
+      "monarchy": true,
+      "burned": 1000,
+      "numeric_bonus": 0.49950279849772194,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0.49950279849772194
+        },
+        {
+          "craft": "plate",
+          "ratio": 0.49950279849772194
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0.49950279849772194
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "metallurgist",
+      "monarchy": true,
+      "burned": 100000000,
+      "numeric_bonus": 123.42636728681977,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 123.42636728681977
+        },
+        {
+          "craft": "plate",
+          "ratio": 123.42636728681977
+        },
+        {
+          "craft": "alloy",
+          "ratio": 123.42636728681977
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "chemist",
+      "monarchy": false,
+      "burned": 0,
+      "numeric_bonus": 0.075,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0.075
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0.075
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0.075
+        }
+      ]
+    },
+    {
+      "aptitude": "chemist",
+      "monarchy": false,
+      "burned": 1000,
+      "numeric_bonus": 0.19211646096066226,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0.19211646096066226
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0.19211646096066226
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0.19211646096066226
+        }
+      ]
+    },
+    {
+      "aptitude": "chemist",
+      "monarchy": false,
+      "burned": 100000000,
+      "numeric_bonus": 47.47167972569991,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 47.47167972569991
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 47.47167972569991
+        },
+        {
+          "craft": "thorium",
+          "ratio": 47.47167972569991
+        }
+      ]
+    },
+    {
+      "aptitude": "chemist",
+      "monarchy": true,
+      "burned": 0,
+      "numeric_bonus": 0.14625,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0.14625
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0.14625
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0.14625
+        }
+      ]
+    },
+    {
+      "aptitude": "chemist",
+      "monarchy": true,
+      "burned": 1000,
+      "numeric_bonus": 0.3746270988732914,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0.3746270988732914
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0.3746270988732914
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0.3746270988732914
+        }
+      ]
+    },
+    {
+      "aptitude": "chemist",
+      "monarchy": true,
+      "burned": 100000000,
+      "numeric_bonus": 92.56977546511482,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 92.56977546511482
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 92.56977546511482
+        },
+        {
+          "craft": "thorium",
+          "ratio": 92.56977546511482
+        }
+      ]
+    },
+    {
+      "aptitude": "none",
+      "monarchy": false,
+      "burned": 0,
+      "numeric_bonus": 0,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "none",
+      "monarchy": false,
+      "burned": 1000,
+      "numeric_bonus": 0,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "none",
+      "monarchy": false,
+      "burned": 100000000,
+      "numeric_bonus": 0,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "none",
+      "monarchy": true,
+      "burned": 0,
+      "numeric_bonus": 0,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "none",
+      "monarchy": true,
+      "burned": 1000,
+      "numeric_bonus": 0,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    },
+    {
+      "aptitude": "none",
+      "monarchy": true,
+      "burned": 100000000,
+      "numeric_bonus": 0,
+      "science_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "wise_prices": [
+        {
+          "name": "science",
+          "val": 100
+        },
+        {
+          "name": "faith",
+          "val": 100
+        },
+        {
+          "name": "gold",
+          "val": 100
+        },
+        {
+          "name": "wood",
+          "val": 100
+        }
+      ],
+      "crafts": [
+        {
+          "craft": "beam",
+          "ratio": 0
+        },
+        {
+          "craft": "slab",
+          "ratio": 0
+        },
+        {
+          "craft": "steel",
+          "ratio": 0
+        },
+        {
+          "craft": "plate",
+          "ratio": 0
+        },
+        {
+          "craft": "alloy",
+          "ratio": 0
+        },
+        {
+          "craft": "concrate",
+          "ratio": 0
+        },
+        {
+          "craft": "kerosene",
+          "ratio": 0
+        },
+        {
+          "craft": "thorium",
+          "ratio": 0
+        }
+      ]
+    }
+  ]
+}
