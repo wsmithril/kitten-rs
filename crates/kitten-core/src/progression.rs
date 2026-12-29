@@ -62,6 +62,27 @@ impl Game {
     pub fn effect(&self, key: Effect) -> f64 {
         self.effects.get(&key).copied().unwrap_or(0.0)
     }
+    /// Current Bonfire source contribution before manager-wide diminishing returns.
+    pub fn building_effect_contribution(&self, building: Building, effect: Effect) -> f64 {
+        let value = building.effects(self).get(&effect).copied().unwrap_or(0.0);
+        if effect == Effect::CoalRatioGlobal {
+            return if building == Building::Steamworks {
+                value
+            } else {
+                0.0
+            };
+        }
+        if self.count(building) == 0 {
+            return 0.0;
+        }
+        let mut contribution = value * f64::from(building.effect_count(self, effect));
+        if matches!(effect, Effect::ProductionRatio | Effect::MagnetoRatio)
+            && self.energy.consumption > self.energy.production
+        {
+            contribution *= self.energy_shortage_multiplier();
+        }
+        contribution
+    }
     pub(crate) fn building_effect(&self, key: Effect) -> f64 {
         Building::ALL
             .into_iter()
@@ -1006,5 +1027,46 @@ fn diminish_manager_effects(effects: &mut BTreeMap<Effect, f64>) {
         if let Some(value) = effects.get_mut(&effect) {
             *value = limited_dr(*value, 1.0);
         }
+    }
+}
+
+#[cfg(test)]
+mod effect_projection_tests {
+    use super::*;
+
+    #[test]
+    fn bonfire_contribution_keeps_capacity_and_manager_exceptions() {
+        let mut game = Game::default();
+        for (building, count, active, effect, value) in [
+            (Building::Barn, 3, 0, Effect::CatnipMax, 5000.0),
+            (Building::Library, 5, 2, Effect::ScienceMax, 250.0),
+            (Building::Steamworks, 5, 4, Effect::CoalRatioGlobal, -0.2),
+            (Building::Magneto, 4, 2, Effect::MagnetoRatio, 0.2),
+        ] {
+            let state = &mut game.buildings[building];
+            state.count = count;
+            state.active = active;
+            state.effects = Some([(effect, value)].into());
+        }
+        game.energy.production = 10.0;
+        game.energy.consumption = 20.0;
+        let before = game.clone();
+        assert_eq!(
+            game.building_effect_contribution(Building::Barn, Effect::CatnipMax),
+            15000.0
+        );
+        assert_eq!(
+            game.building_effect_contribution(Building::Library, Effect::ScienceMax),
+            500.0
+        );
+        assert_eq!(
+            game.building_effect_contribution(Building::Steamworks, Effect::CoalRatioGlobal),
+            -0.2
+        );
+        assert_eq!(
+            game.building_effect_contribution(Building::Magneto, Effect::MagnetoRatio),
+            0.4 * game.energy_shortage_multiplier()
+        );
+        assert_eq!(game, before);
     }
 }

@@ -34,18 +34,27 @@ impl ColumnMode {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Preferences {
+    #[serde(default)]
+    pub theme: crate::theme::Theme,
     pub main: Option<Page>,
     pub pinned: [Option<Page>; 3],
     pub columns: ColumnMode,
     pub filters: [String; 4],
+    #[serde(default)]
+    pub resources: crate::resource_panel::ResourcePreferences,
+    #[serde(default)]
+    pub reduce_motion: bool,
 }
 impl Default for Preferences {
     fn default() -> Self {
         Self {
+            theme: crate::theme::Theme::default(),
             main: Some(Page::Bonfire),
             pinned: [None; 3],
             columns: ColumnMode::Auto,
             filters: std::array::from_fn(|_| String::new()),
+            resources: crate::resource_panel::ResourcePreferences::default(),
+            reduce_motion: false,
         }
     }
 }
@@ -78,6 +87,7 @@ impl Preferences {
                 "Invalid GUI column configuration.",
             ));
         }
+        value.resources.validate()?;
         Ok(value)
     }
     pub fn save(&self, path: &Path) -> io::Result<()> {
@@ -128,6 +138,82 @@ impl Preferences {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn reduced_motion_is_saved_and_defaults_when_absent() {
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.path().join("layout.json");
+        let preferences = Preferences {
+            reduce_motion: true,
+            ..Default::default()
+        };
+        preferences.save(&path).unwrap();
+        assert!(Preferences::load(&path).unwrap().reduce_motion);
+        let mut value = serde_json::to_value(&preferences).unwrap();
+        value.as_object_mut().unwrap().remove("reduce_motion");
+        fs::write(&path, serde_json::to_vec(&value).unwrap()).unwrap();
+        assert!(!Preferences::load(&path).unwrap().reduce_motion);
+        value["reduce_motion"] = serde_json::json!("yes");
+        let bytes = serde_json::to_vec(&value).unwrap();
+        fs::write(&path, &bytes).unwrap();
+        assert!(Preferences::load(&path).is_err());
+        assert_eq!(fs::read(&path).unwrap(), bytes);
+    }
+
+    #[test]
+    fn resource_preferences_persist_and_invalid_input_is_preserved() {
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.path().join("layout.json");
+        let mut preferences = Preferences::default();
+        preferences.resources.query = "wood".to_owned();
+        preferences.resources.filter = crate::resource_panel::ResourceFilter::NearCapacity;
+        preferences
+            .resources
+            .favorites
+            .toggle(kitten_core::Resource::Wood);
+        preferences.save(&path).unwrap();
+        let loaded = Preferences::load(&path).unwrap();
+        assert_eq!(loaded.resources.query, "wood");
+        assert_eq!(loaded.resources.filter, preferences.resources.filter);
+        assert!(
+            loaded
+                .resources
+                .favorites
+                .contains(kitten_core::Resource::Wood)
+        );
+        let mut invalid = serde_json::to_value(&preferences).unwrap();
+        invalid["resources"]["query"] = serde_json::json!("x".repeat(257));
+        let bytes = serde_json::to_vec(&invalid).unwrap();
+        fs::write(&path, &bytes).unwrap();
+        assert!(Preferences::load(&path).is_err());
+        assert_eq!(fs::read(&path).unwrap(), bytes);
+        invalid.as_object_mut().unwrap().remove("resources");
+        fs::write(&path, serde_json::to_vec(&invalid).unwrap()).unwrap();
+        assert!(Preferences::load(&path).unwrap().resources.query.is_empty());
+    }
+
+    #[test]
+    fn themes_round_trip_default_when_absent_and_reject_unknown_values() {
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.path().join("layout.json");
+        let mut preferences = Preferences::default();
+        for theme in crate::theme::Theme::ALL {
+            preferences.theme = theme;
+            preferences.save(&path).unwrap();
+            assert_eq!(Preferences::load(&path).unwrap().theme, theme);
+        }
+        let mut legacy = serde_json::to_value(&preferences).unwrap();
+        legacy.as_object_mut().unwrap().remove("theme");
+        fs::write(&path, serde_json::to_vec(&legacy).unwrap()).unwrap();
+        assert_eq!(
+            Preferences::load(&path).unwrap().theme,
+            crate::theme::Theme::RetroFuturism
+        );
+        legacy["theme"] = serde_json::json!("unknown_theme");
+        let invalid = serde_json::to_vec(&legacy).unwrap();
+        fs::write(&path, &invalid).unwrap();
+        assert!(Preferences::load(&path).is_err());
+        assert_eq!(fs::read(&path).unwrap(), invalid);
+    }
     #[test]
     fn pins_are_unique_and_cannot_be_selected_as_the_main_tab() {
         let game = Game::default();

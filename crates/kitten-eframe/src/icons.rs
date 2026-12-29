@@ -10,6 +10,18 @@ pub fn configure_fonts(ctx: &eframe::egui::Context) {
         ))),
     );
     fonts.font_data.insert(
+        "HackBold".to_owned(),
+        std::sync::Arc::new(eframe::egui::FontData::from_static(include_bytes!(
+            "../assets/fonts/hack/Hack-Bold.ttf"
+        ))),
+    );
+    fonts.font_data.insert(
+        "PressStart2P".to_owned(),
+        std::sync::Arc::new(eframe::egui::FontData::from_static(include_bytes!(
+            "../assets/fonts/press-start-2p/PressStart2P-Regular.ttf"
+        ))),
+    );
+    fonts.font_data.insert(
         "NotoSansSymbols".to_owned(),
         std::sync::Arc::new(eframe::egui::FontData::from_static(include_bytes!(
             "../assets/fonts/noto-sans-symbols/NotoSansSymbols-Regular.ttf"
@@ -27,6 +39,27 @@ pub fn configure_fonts(ctx: &eframe::egui::Context) {
         .or_default();
     monospace.extend(["NotoSansSymbols", "NotoSansSymbols2"].map(str::to_owned));
     let monospace = monospace.clone();
+    let mut strong = vec!["HackBold".to_owned()];
+    strong.extend(monospace.iter().cloned());
+    fonts
+        .families
+        .insert(eframe::egui::FontFamily::Name("Strong".into()), strong);
+    let mut pixel = [
+        "PressStart2P",
+        "Hack",
+        "NotoSansSymbols",
+        "NotoSansSymbols2",
+    ]
+    .map(str::to_owned)
+    .to_vec();
+    for fallback in &monospace {
+        if !pixel.contains(fallback) {
+            pixel.push(fallback.clone());
+        }
+    }
+    fonts
+        .families
+        .insert(eframe::egui::FontFamily::Name("Pixel".into()), pixel);
     fonts
         .families
         .insert(eframe::egui::FontFamily::Proportional, monospace);
@@ -38,18 +71,22 @@ pub fn configure_fonts(ctx: &eframe::egui::Context) {
     });
 }
 
+pub fn strong(text: impl Into<String>) -> RichText {
+    RichText::new(text).family(eframe::egui::FontFamily::Name("Strong".into()))
+}
+
 #[derive(Clone, Copy)]
 pub struct Emblem {
     pub glyph: &'static str,
     pub color: Color32,
 }
-const GREEN: Color32 = Color32::from_rgb(138, 209, 135);
-const GOLD: Color32 = Color32::from_rgb(239, 202, 106);
-const BLUE: Color32 = Color32::from_rgb(126, 188, 239);
-const PURPLE: Color32 = Color32::from_rgb(197, 163, 237);
-const RED: Color32 = Color32::from_rgb(239, 148, 144);
-const SILVER: Color32 = Color32::from_rgb(191, 205, 218);
-const BROWN: Color32 = Color32::from_rgb(206, 174, 133);
+const GREEN: Color32 = Color32::from_rgb(135, 245, 176);
+const GOLD: Color32 = Color32::from_rgb(255, 215, 0);
+const BLUE: Color32 = Color32::from_rgb(111, 221, 255);
+const PURPLE: Color32 = Color32::from_rgb(209, 163, 255);
+const RED: Color32 = Color32::from_rgb(255, 61, 139);
+const SILVER: Color32 = Color32::from_rgb(199, 222, 237);
+const BROWN: Color32 = Color32::from_rgb(237, 193, 150);
 
 pub fn resource(id: Resource) -> Emblem {
     use Resource::*;
@@ -288,13 +325,48 @@ mod tests {
         let ctx = eframe::egui::Context::default();
         configure_fonts(&ctx);
         let _ = ctx.run(Default::default(), |ctx| {
-            for glyph in "[▽][📌]ⓘ⚙☆★".chars() {
+            for glyph in "[▽][📌]ⓘ⚙☆★☘☀❧❄♨".chars() {
                 assert!(
                     ctx.fonts_mut(|fonts| fonts.has_glyph(&FontId::proportional(16.0), glyph)),
                     "Missing {glyph}"
                 );
             }
         });
+    }
+    #[test]
+    fn pixel_headings_use_fixed_width_letters_and_symbol_fallbacks() {
+        let ctx = eframe::egui::Context::default();
+        configure_fonts(&ctx);
+        let _ = ctx.run(Default::default(), |ctx| {
+            let font = FontId::new(12.0, eframe::egui::FontFamily::Name("Pixel".into()));
+            ctx.fonts_mut(|fonts| {
+                let width = fonts.glyph_width(&font, 'i');
+                for character in "Wi0123456789[]".chars() {
+                    assert_eq!(fonts.glyph_width(&font, character), width, "{character}");
+                }
+                assert!(fonts.has_glyphs(&font, "KITTENS GAME ⓘ ⚙ 📌"));
+            });
+        });
+    }
+    #[test]
+    fn strong_text_preserves_monospace_metrics_and_symbol_fallbacks() {
+        let ctx = eframe::egui::Context::default();
+        configure_fonts(&ctx);
+        for pixels_per_point in [1.0, 2.0] {
+            ctx.set_pixels_per_point(pixels_per_point);
+            let _ = ctx.run(Default::default(), |ctx| {
+                ctx.fonts_mut(|fonts| {
+                    let regular = FontId::monospace(16.0);
+                    let bold = FontId::new(16.0, eframe::egui::FontFamily::Name("Strong".into()));
+                    let width = fonts.glyph_width(&regular, 'i');
+                    for character in "Catnip Field Wi0123456789[]".chars() {
+                        assert_eq!(fonts.glyph_width(&bold, character), width, "{character}");
+                    }
+                    assert_eq!(fonts.row_height(&bold), fonts.row_height(&regular));
+                    assert!(fonts.has_glyphs(&bold, "[▽][📌]ⓘ⚙☆★"));
+                });
+            });
+        }
     }
     #[test]
     fn all_ui_text_uses_the_bundled_monospace_font() {

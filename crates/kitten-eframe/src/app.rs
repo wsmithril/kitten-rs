@@ -2,10 +2,11 @@ use crate::{
     icons,
     layout::{ColumnMode, Preferences},
     model::{Page, ViewModel, number},
+    theme,
 };
-use eframe::egui::{self, Atom, Button, Color32, Id, RichText, ScrollArea};
+use eframe::egui::{self, Atom, Button, Id, RichText, ScrollArea};
 use kitten_core::{
-    Action, BuildAmount, Game, HousingTarget, Outcome, ResetMode, Resource, SaleAmount, Tech,
+    Action, BuildAmount, Game, HousingTarget, Outcome, ResetMode, Resource, SaleAmount,
     content::{Achievement, Challenge, Purchase},
     save::{SaveStore, sidecar},
 };
@@ -22,8 +23,12 @@ mod cards;
 #[path = "web_save.rs"]
 mod web_save;
 
+const TAB_WIDTH: f32 = 190.0;
+const RESOURCE_WIDTH: f32 = 230.0;
+
 #[derive(Clone, Copy)]
 enum Command {
+    SetTheme(theme::Theme),
     RenameLoadout(usize),
     ImportWeb,
     ExportWeb,
@@ -64,8 +69,15 @@ pub struct App {
     error: Option<String>,
     confirmation: Option<Confirmation>,
     batch: u32,
+    focused_column: usize,
+    search_focus_request: Option<usize>,
+    last_pages: [Option<Page>; 4],
+    column_rects: [egui::Rect; 4],
     census_pages: [usize; 4],
     known_statistics: [Cell<kitten_core::flags::StatisticSet>; 2],
+    resource_history: crate::resource_panel::ResourceHistory,
+    action_feedback: crate::feedback::ActionFeedback,
+    unlock_notices: crate::feedback::UnlockNotices,
     closing: bool,
 }
 struct RenameLoadout {
@@ -109,10 +121,12 @@ impl App {
                 Err(e) => error = Some(format!("Clock error: {e}. Progress remains open.")),
             }
         }
-        ctx.set_theme(egui::Theme::Dark);
+        theme::configure(ctx, preferences.theme);
         icons::configure_fonts(ctx);
         preferences.normalize(&game);
         let preferences_path = sidecar(store.path(), ".eframe.json");
+        let last_pages = std::array::from_fn(|index| preferences.page(index));
+        let unlock_notices = crate::feedback::UnlockNotices::new(&game);
         let mut app = Self {
             local_date,
             loadout_rename: None,
@@ -128,6 +142,10 @@ impl App {
             error,
             confirmation: None,
             batch: 1,
+            focused_column: 0,
+            search_focus_request: None,
+            last_pages,
+            column_rects: [egui::Rect::NOTHING; 4],
             census_pages: [0; 4],
             known_statistics: [
                 Cell::new(
@@ -138,6 +156,9 @@ impl App {
                 ),
                 Cell::default(),
             ],
+            resource_history: crate::resource_panel::ResourceHistory::default(),
+            action_feedback: crate::feedback::ActionFeedback::default(),
+            unlock_notices,
             closing: false,
         };
         app.message(format!("Save: {}", app.store.path().display()));
@@ -165,6 +186,7 @@ impl App {
         Ok(())
     }
     fn execute_core_action(&mut self, action: Action) {
+        let before = std::array::from_fn(|index| self.game.amount(Resource::ALL[index]));
         let outcome = match self.clock.map(|clock| clock()).transpose() {
             Ok(Some(now)) => self.game.execute_at(action, now, &mut rand::random),
             Ok(None) => self.game.execute(action, &mut rand::random),
@@ -174,7 +196,13 @@ impl App {
             }
         };
         match outcome {
-            Ok(outcome) => self.apply_outcome(outcome),
+            Ok(outcome) => {
+                let now = Instant::now();
+                self.action_feedback
+                    .record(action, &before, &self.game, now);
+                self.unlock_notices.sample(&self.game, now);
+                self.apply_outcome(outcome);
+            }
             Err(error) => self.error = Some(error.to_string()),
         }
     }
@@ -240,6 +268,15 @@ impl App {
             return;
         }
         match command {
+            Command::SetTheme(selected) => {
+                self.preferences.theme = selected;
+                theme::configure(ctx, selected);
+                if let Err(error) = self.preferences.save(&self.preferences_path) {
+                    self.error = Some(format!(
+                        "Could not save theme preference: {error}. Use Save to retry."
+                    ));
+                }
+            }
             Command::RenameLoadout(index) => {
                 if let Some(loadout) = self.game.village.loadouts.entries.get(index) {
                     self.loadout_rename = Some(RenameLoadout {
@@ -305,7 +342,11 @@ impl App {
                     self.error = Some(e.to_string());
                     return;
                 }
-                if let Some((title, text)) = confirmation_text(&self.game, action) {
+                if let Some((title, mut text)) = confirmation_text(&self.game, action) {
+                    if let Some(preview) = crate::preview::bulk_details(&self.game, action) {
+                        text.push_str("\n\n");
+                        text.push_str(&preview);
+                    }
                     self.confirmation = Some(Confirmation::Action {
                         action,
                         title,
@@ -368,6 +409,7 @@ impl App {
         }
     }
     fn advance(&mut self) {
+        let previous_tick = self.game.ticks;
         for _ in 0..50 {
             if Instant::now() < self.next_tick {
                 break;
@@ -391,6 +433,7 @@ impl App {
                 }
             };
             self.apply_outcome(result);
+            self.resource_history.sample(&self.game);
             self.next_tick += Self::step();
         }
         if self.last_save.elapsed() >= Duration::from_secs(60)
@@ -400,98 +443,109 @@ impl App {
             self.last_save = Instant::now();
         }
         self.preferences.normalize(&self.game);
+        if self.game.ticks != previous_tick {
+            self.unlock_notices.sample(&self.game, Instant::now());
+        }
     }
     fn top(&mut self, ctx: &egui::Context, commands: &mut Vec<Command>) {
-        egui::TopBottomPanel::top("calendar").show(ctx, |ui| {
-            ui.horizontal_wrapped(|ui| {
-                ui.strong(if self.game.research.researched.contains(Tech::Calendar) {
-                    format!(
-                        "Year {} · {} · Day {}",
-                        self.game.calendar.year,
-                        self.game.current_season().name(),
-                        self.game.calendar.day.floor()
-                    )
-                } else {
-                    format!("{} · Research Calendar", self.game.current_season().name())
-                });
-                ui.label(format!(
-                    "Kittens {}/{} · Happiness {:.0}%",
-                    self.game.village.kittens.len(),
-                    self.game.housing(),
-                    self.game.village.happiness * 100.0
-                ));
-                let pause = if self.game.paused { "Resume" } else { "Pawse" };
-                if ui.button(pause).clicked() {
-                    commands.push(Command::Action(Action::TogglePause));
-                }
-                if ui.button("Save").clicked() {
-                    commands.push(Command::Save);
-                }
-                if ui.button("Reset").clicked() {
-                    commands.push(Command::Reset(ResetMode::Normal));
-                }
-                if ui.button("Save & quit").clicked() {
-                    commands.push(Command::Quit);
-                }
-                if self.game.undo.is_available() {
-                    let response = ui
-                        .button(format!("Undo ({}s)", self.game.undo.remaining_seconds()))
-                        .on_hover_text(self.game.undo.description(&self.game).unwrap_or_default());
-                    if response.clicked() {
-                        commands.push(Command::Action(Action::Undo));
+        let palette = self.preferences.theme.palette();
+        egui::TopBottomPanel::top("calendar")
+            .frame(theme::panel(ctx))
+            .show(ctx, |ui| {
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(
+                        icons::strong(crate::status::calendar(&self.game)).color(palette.accent),
+                    );
+                    ui.label(format!(
+                        "Kittens {}/{} · Happiness {:.0}%",
+                        self.game.village.kittens.len(),
+                        self.game.housing(),
+                        self.game.village.happiness * 100.0
+                    ));
+                    let pause = if self.game.paused { "Resume" } else { "Pawse" };
+                    if ui.button(pause).clicked() {
+                        commands.push(Command::Action(Action::TogglePause));
                     }
-                }
-                if self
-                    .game
-                    .village
-                    .loadouts
-                    .entries
-                    .iter()
-                    .any(|entry| entry.pinned)
-                {
-                    ui.menu_button("📌 Loadouts", |ui| {
-                        for (index, loadout) in self
-                            .game
-                            .village
-                            .loadouts
-                            .entries
-                            .iter()
-                            .enumerate()
-                            .filter(|(_, entry)| entry.pinned)
-                        {
-                            if ui.button(loadout.title.display_lossy()).clicked() {
-                                commands.push(Command::Action(Action::ApplyLoadout(index)));
-                                ui.close();
+                    if ui.button("Save").clicked() {
+                        commands.push(Command::Save);
+                    }
+                    if ui.button("Reset").clicked() {
+                        commands.push(Command::Reset(ResetMode::Normal));
+                    }
+                    if ui.button("Save & quit").clicked() {
+                        commands.push(Command::Quit);
+                    }
+                    if self.game.undo.is_available() {
+                        let response = ui
+                            .button(format!("Undo ({}s)", self.game.undo.remaining_seconds()))
+                            .on_hover_text(
+                                self.game.undo.description(&self.game).unwrap_or_default(),
+                            );
+                        if response.clicked() {
+                            commands.push(Command::Action(Action::Undo));
+                        }
+                    }
+                    if self
+                        .game
+                        .village
+                        .loadouts
+                        .entries
+                        .iter()
+                        .any(|entry| entry.pinned)
+                    {
+                        ui.menu_button("📌 Loadouts", |ui| {
+                            for (index, loadout) in self
+                                .game
+                                .village
+                                .loadouts
+                                .entries
+                                .iter()
+                                .enumerate()
+                                .filter(|(_, entry)| entry.pinned)
+                            {
+                                if ui.button(loadout.title.display_lossy()).clicked() {
+                                    commands.push(Command::Action(Action::ApplyLoadout(index)));
+                                    ui.close();
+                                }
                             }
-                        }
-                    });
-                }
-                ui.separator();
-                ui.label("Columns");
-                egui::ComboBox::from_id_salt("column-count")
-                    .selected_text(self.preferences.columns.label())
-                    .show_ui(ui, |ui| {
-                        for mode in ColumnMode::ALL {
-                            ui.selectable_value(&mut self.preferences.columns, mode, mode.label());
-                        }
-                    });
-                ui.label("Batch");
-                ui.selectable_value(&mut self.batch, 1, "1");
-                ui.selectable_value(&mut self.batch, 10, "10");
-                if self.game.observe_remaining > 0 && ui.button("Observe").clicked() {
-                    commands.push(Command::Action(Action::Observe));
-                }
+                        });
+                    }
+                    if ui.available_size_before_wrap().x < 180.0 {
+                        ui.end_row();
+                    }
+                    ui.label("Columns");
+                    egui::ComboBox::from_id_salt("column-count")
+                        .selected_text(self.preferences.columns.label())
+                        .show_ui(ui, |ui| {
+                            for mode in ColumnMode::ALL {
+                                ui.selectable_value(
+                                    &mut self.preferences.columns,
+                                    mode,
+                                    mode.label(),
+                                );
+                            }
+                        });
+                    if self.game.observe_remaining > 0 && ui.button("Observe").clicked() {
+                        commands.push(Command::Action(Action::Observe));
+                    }
+                });
             });
-        });
     }
     fn tabs(&mut self, ctx: &egui::Context) {
+        let palette = self.preferences.theme.palette();
+        let visible = self.visible_columns(ctx);
         egui::SidePanel::left("tabs")
-            .exact_width(190.0)
+            .frame(theme::panel(ctx))
+            .exact_width(TAB_WIDTH)
             .resizable(false)
             .show(ctx, |ui| {
-                ui.heading("Kittens Game");
-                ui.small("alpha 1.6.1.2 · r3");
-                ui.separator();
+                theme::heading(ui, "KITTENS GAME", 18.0, palette.heading);
+                ui.label(
+                    RichText::new("ALPHA 1.6.1.2 / R3")
+                        .small()
+                        .color(palette.muted),
+                );
+                theme::section(ui, 0, "Navigation", palette.accent);
                 ScrollArea::vertical().id_salt("tab-list").show(ui, |ui| {
                     for page in Page::ALL {
                         ui.push_id(page.name(), |ui| {
@@ -509,16 +563,33 @@ impl App {
                                     )),
                                 );
                                 egui::Popup::menu(&prefix).show(|ui| {
+                                    if let Some(column) = pinned {
+                                        ui.label(format!(
+                                            "Pinned to column {}{}",
+                                            column + 2,
+                                            if column + 1 >= visible {
+                                                " · hidden at this width"
+                                            } else {
+                                                ""
+                                            }
+                                        ));
+                                        ui.separator();
+                                    }
                                     for column in 0..3 {
                                         if ui
                                             .button(format!(
-                                                "{} column {}",
+                                                "{} column {}{}",
                                                 if pinned.is_some() {
                                                     "Move to"
                                                 } else {
                                                     "Pin to"
                                                 },
-                                                column + 2
+                                                column + 2,
+                                                if column + 1 >= visible {
+                                                    " (hidden)"
+                                                } else {
+                                                    ""
+                                                }
                                             ))
                                             .clicked()
                                         {
@@ -545,18 +616,40 @@ impl App {
                                     } else {
                                         egui::Sense::click()
                                     });
+                                let notice = self.unlock_notices.page_strength(
+                                    page,
+                                    Instant::now(),
+                                    self.preferences.reduce_motion,
+                                );
+                                let notice_width = if notice > 0.0 { 28.0 } else { 0.0 };
                                 let response = ui
                                     .add_enabled_ui(enabled, |ui| {
-                                        ui.add_sized([ui.available_width(), 26.0], title)
+                                        ui.add_sized(
+                                            [(ui.available_width() - notice_width).max(1.0), 26.0],
+                                            title,
+                                        )
                                     })
                                     .inner;
+                                if notice > 0.0 {
+                                    ui.label(
+                                        RichText::new("NEW")
+                                            .monospace()
+                                            .size(9.0)
+                                            .color(palette.muted.gamma_multiply(notice)),
+                                    );
+                                }
                                 if response.clicked() {
                                     self.preferences.select(page, &self.game);
                                 }
                                 response.on_hover_text(if let Some(column) = pinned {
                                     format!(
-                                        "Pinned to column {}. Use the pin menu to move or unpin.",
-                                        column + 2
+                                        "Pinned to column {}{}. Use the pin menu to move or unpin.",
+                                        column + 2,
+                                        if column + 1 >= visible {
+                                            " · hidden at this width"
+                                        } else {
+                                            ""
+                                        }
                                     )
                                 } else {
                                     prerequisite(page).to_owned()
@@ -567,78 +660,158 @@ impl App {
                 });
             });
     }
-    fn resources(&self, ctx: &egui::Context) {
+    fn resources(&mut self, ctx: &egui::Context) {
+        let palette = self.preferences.theme.palette();
         egui::SidePanel::right("resources")
-            .exact_width(230.0)
+            .frame(theme::panel(ctx))
+            .exact_width(RESOURCE_WIDTH)
             .resizable(false)
             .show(ctx, |ui| {
-                ui.heading("Resources");
-                ui.separator();
-                ScrollArea::vertical()
-                    .id_salt("resource-list")
-                    .show(ui, |ui| {
-                        for resource in Resource::ALL {
-                            let state = &self.game.resources[resource];
-                            if resource != Resource::Catnip
-                                && !state.unlocked
-                                && state.amount == 0.0
-                                && self.game.net_rate(resource) == 0.0
-                            {
-                                continue;
-                            }
-                            let emblem = icons::resource(resource);
-                            ui.horizontal(|ui| {
-                                icons::show(ui, emblem);
-                                ui.label(
-                                    RichText::new(resource.label()).color(emblem.color).strong(),
-                                );
-                            });
-                            ui.label(format!(
-                                "{} / {}",
-                                number(state.amount),
-                                state.capacity.map_or_else(|| "∞".to_owned(), number)
-                            ));
-                            let rate = self.game.net_rate(resource)
-                                * f64::from(kitten_core::TICKS_PER_SECOND);
-                            ui.colored_label(
-                                if rate < 0.0 {
-                                    Color32::LIGHT_RED
-                                } else {
-                                    Color32::LIGHT_GREEN
-                                },
-                                format!("{rate:+.3} / s"),
-                            );
-                            ui.add_space(6.0);
-                        }
-                    });
+                if self.modal_open() {
+                    ui.disable();
+                }
+                theme::section(ui, 5, "Resources", palette.secondary);
+                crate::resource_panel::show(
+                    ui,
+                    &self.game,
+                    &mut self.preferences.resources,
+                    &self.resource_history,
+                    &self.action_feedback,
+                    self.preferences.reduce_motion,
+                );
             });
     }
     fn bottom(&self, ctx: &egui::Context) {
+        let palette = self.preferences.theme.palette();
         egui::TopBottomPanel::bottom("event-log")
+            .frame(theme::panel(ctx))
             .default_height(92.0)
             .resizable(true)
             .show(ctx, |ui| {
+                ui.label(RichText::new("// EVENT LOG").small().color(palette.accent));
+                if let Some(summary) = crate::status::queue(
+                    &self.game,
+                    matches!(self.confirmation, Some(Confirmation::QueuedHousing(_))),
+                ) {
+                    ui.label(RichText::new(summary).small().color(palette.muted));
+                }
                 if let Some(error) = &self.error {
-                    ui.colored_label(Color32::LIGHT_RED, error);
+                    ui.colored_label(ui.visuals().error_fg_color, error);
                 }
                 ScrollArea::vertical()
                     .id_salt("events")
                     .stick_to_bottom(true)
                     .show(ui, |ui| {
                         for line in &self.log {
-                            ui.label(line);
+                            ui.label(RichText::new(format!("> {line}")).color(palette.muted));
                         }
                     });
             });
     }
+    fn visible_columns(&self, ctx: &egui::Context) -> usize {
+        self.preferences
+            .columns
+            .visible((ctx.content_rect().width() - TAB_WIDTH - RESOURCE_WIDTH - 16.0).max(0.0))
+    }
+
+    fn modal_open(&self) -> bool {
+        self.confirmation.is_some() || self.web_transfer.is_some() || self.loadout_rename.is_some()
+    }
+
+    fn keyboard_navigation(&mut self, ctx: &egui::Context) {
+        let visible = self.visible_columns(ctx);
+        self.focused_column = self.focused_column.min(visible - 1);
+        self.search_focus_request = self.search_focus_request.filter(|index| *index < visible);
+        if self.modal_open() || egui::Popup::is_any_open(ctx) {
+            return;
+        }
+        if let Some(response) = ctx
+            .memory(|memory| memory.focused())
+            .and_then(|id| ctx.read_response(id))
+            && let Some(index) = self.column_rects[..visible]
+                .iter()
+                .position(|rect| rect.contains(response.rect.center()))
+        {
+            self.focused_column = index;
+        }
+        if ctx.input_mut(|input| input.consume_key(egui::Modifiers::COMMAND, egui::Key::F)) {
+            self.search_focus_request = Some(self.focused_column);
+        }
+        for (index, key) in [
+            egui::Key::Num1,
+            egui::Key::Num2,
+            egui::Key::Num3,
+            egui::Key::Num4,
+        ]
+        .into_iter()
+        .enumerate()
+        .take(visible)
+        {
+            if ctx.input_mut(|input| input.consume_key(egui::Modifiers::ALT, key)) {
+                self.focused_column = index;
+                self.search_focus_request = Some(index);
+            }
+        }
+    }
+
+    fn interface_settings(&mut self, ui: &mut egui::Ui, commands: &mut Vec<Command>) {
+        ui.strong("Interface");
+        ui.label("Theme");
+        let mut selected = self.preferences.theme;
+        egui::ComboBox::from_id_salt("theme")
+            .width(190.0_f32.min(ui.available_width()))
+            .selected_text(selected.label())
+            .show_ui(ui, |ui| {
+                for theme in theme::Theme::ALL {
+                    ui.selectable_value(&mut selected, theme, theme.label());
+                }
+            });
+        if selected != self.preferences.theme {
+            commands.push(Command::SetTheme(selected));
+        }
+        ui.horizontal(|ui| {
+            ui.label("Columns");
+            egui::ComboBox::from_id_salt("settings-columns")
+                .selected_text(self.preferences.columns.label())
+                .show_ui(ui, |ui| {
+                    for mode in ColumnMode::ALL {
+                        ui.selectable_value(&mut self.preferences.columns, mode, mode.label());
+                    }
+                });
+        });
+        ui.checkbox(&mut self.preferences.reduce_motion, "Reduce motion");
+        ui.weak("Click a column to activate it. Ctrl/Cmd+F searches that column. Alt+1–4 focuses a visible column. Esc clears its search. Theme, layout and resource favorites are saved with GUI preferences.");
+    }
+
     fn center(&mut self, ctx: &egui::Context, commands: &mut Vec<Command>) {
+        let palette = self.preferences.theme.palette();
         egui::CentralPanel::default().show(ctx, |ui| {
+            theme::backdrop(ui);
             let count = self.preferences.columns.visible(ui.available_width());
             ui.columns(count, |columns| {
                 for (index, ui) in columns.iter_mut().enumerate() {
                     ui.push_id(index, |ui| {
-                        let Some(page) = self.preferences.page(index) else {
-                            ui.heading(format!("Column {}", index + 1));
+                        if self.modal_open() { ui.disable(); }
+                        self.column_rects[index] = ui.max_rect();
+                        let page = self.preferences.page(index);
+                        if self.last_pages[index] != page {
+                            self.preferences.filters[index].clear();
+                            self.last_pages[index] = page;
+                        }
+                        if ui.rect_contains_pointer(ui.max_rect()) && ui.input(|input| input.pointer.any_pressed()) {
+                            self.focused_column = index;
+                        }
+                        let accent = if index % 2 == 0 {
+                            palette.accent
+                        } else {
+                            palette.secondary
+                        };
+                        if self.focused_column == index {
+                            ui.painter().hline(ui.max_rect().x_range(), ui.max_rect().top(), egui::Stroke::new(2.0_f32, palette.warning));
+                        }
+                        let Some(page) = page else {
+                            if self.search_focus_request == Some(index) { self.search_focus_request = None; }
+                            theme::section(ui, index + 1, "Column", accent);
                             ui.weak(if index == 0 {
                                 "Select an unpinned tab."
                             } else {
@@ -646,8 +819,9 @@ impl App {
                             });
                             return;
                         };
-                        ui.heading(page.name());
+                        theme::section(ui, index + 1, page.name(), accent);
                         if !page.available(&self.game) {
+                            if self.search_focus_request == Some(index) { self.search_focus_request = None; }
                             ui.weak(prerequisite(page));
                             return;
                         }
@@ -658,6 +832,8 @@ impl App {
                             ui.label(crate::time::header(&self.game));
                         }
                         if page == Page::Settings {
+                            let settings = theme::card(ui, accent).show(ui, |ui| self.interface_settings(ui, commands));
+                            theme::card_edges(ui, &settings.response, accent);
                             ui.horizontal(|ui| {
                                 if ui.button("Import web save").clicked() {
                                     commands.push(Command::ImportWeb);
@@ -666,6 +842,16 @@ impl App {
                                     commands.push(Command::ExportWeb);
                                 }
                             });
+                        }
+                        if matches!(page, Page::Religion | Page::Time) {
+                            ui.horizontal(|ui| {
+                                ui.set_row_height(24.0);
+                                ui.label("Action batch");
+                                ui.selectable_value(&mut self.batch, 1, "1");
+                                ui.selectable_value(&mut self.batch, 10, "10");
+                                information(ui, "Shared action batch for pact purchases and cryochamber repairs. Fixed +1, +All, Sell 1, and Queue 1 buttons keep their displayed quantities.");
+                            });
+                            ui.weak(if page == Page::Religion { "Applies to pacts" } else { "Applies to cryochamber repairs" });
                         }
                         if page == Page::Census {
                             let last = self.game.village.kittens.len().saturating_sub(1) / 10;
@@ -713,12 +899,31 @@ impl App {
                                 commands.push(Command::Reset(ResetMode::Challenges));
                             }
                         }
-                        ui.add(
-                            egui::TextEdit::singleline(&mut self.preferences.filters[index])
-                                .hint_text("Filter this column")
-                                .desired_width(f32::INFINITY)
-                                .char_limit(256),
-                        );
+                        let filter_id = Id::new(("column-filter", index));
+                        if ui.is_enabled() && ctx.memory(|memory| memory.has_focus(filter_id) || memory.had_focus_last_frame(filter_id)) && !egui::Popup::is_any_open(ctx)
+                            && ctx.input_mut(|input| input.consume_key(egui::Modifiers::NONE, egui::Key::Escape)) {
+                            self.preferences.filters[index].clear();
+                            ctx.memory_mut(|memory| memory.request_focus(filter_id));
+                        }
+                        if self.search_focus_request == Some(index) {
+                            ctx.memory_mut(|memory| memory.request_focus(filter_id));
+                            self.search_focus_request = None;
+                        }
+                        ui.horizontal(|ui| {
+                            ui.set_height(24.0);
+                            let width = (ui.available_width() - 56.0 - ui.spacing().item_spacing.x).max(1.0);
+                            let response = ui.add_sized([width, 24.0], theme::text_input(&mut self.preferences.filters[index])
+                                .id(filter_id).hint_text("Filter this column").desired_width(f32::INFINITY).char_limit(256));
+                            if response.has_focus() {
+                                self.focused_column = index;
+                                if ui.input_mut(|input| input.consume_key(egui::Modifiers::NONE, egui::Key::Escape)) {
+                                    self.preferences.filters[index].clear();
+                                }
+                            }
+                            if ui.add_enabled(!self.preferences.filters[index].is_empty(), Button::new("Clear").min_size(egui::vec2(56.0, 24.0))).clicked() {
+                                self.preferences.filters[index].clear();
+                            }
+                        });
                         let rows = ViewModel {
                             local_date: self.local_date,
                             game: &self.game,
@@ -727,11 +932,16 @@ impl App {
                             known_statistics: &self.known_statistics,
                         }
                         .entries(page);
-                        let filter = self.preferences.filters[index].to_lowercase();
+                        let filter = self.preferences.filters[index].trim().to_lowercase();
+                        let matching = rows.iter().filter(|entry| entry.title.to_lowercase().contains(&filter)).count();
+                        ui.weak(format!("{matching} / {} items", rows.len()));
                         ScrollArea::vertical()
                             .id_salt(("content", index, page.name()))
                             .auto_shrink([false, false])
                             .show(ui, |ui| {
+                                if matching == 0 {
+                                    ui.weak(if filter.is_empty() { "No items available on this tab yet." } else { "No matching items. Clear the filter to show all items." });
+                                }
                                 for (row_index, entry) in rows.into_iter().enumerate() {
                                     if !filter.is_empty()
                                         && !entry.title.to_lowercase().contains(&filter)
@@ -739,12 +949,29 @@ impl App {
                                         continue;
                                     }
                                     ui.push_id(cards::id(&entry, row_index), |ui| {
-                                        egui::Frame::group(ui.style()).show(ui, |ui| {
+                                        let card = theme::card(ui, accent).show(ui, |ui| {
                                             ui.set_min_width(ui.available_width());
                                             cards::show(
                                                 ui, &self.game, self.batch, &entry, commands,
                                             );
                                         });
+                                        theme::card_edges(ui, &card.response, accent);
+                                        let now = Instant::now();
+                                        if !self.preferences.reduce_motion {
+                                            let strength = self.action_feedback.card_strength(&entry.kind, now);
+                                            if strength > 0.0 {
+                                                ui.painter().rect_stroke(card.response.rect.shrink(0.75), 2, egui::Stroke::new(1.5_f32, palette.accent.gamma_multiply(strength * 0.65)), egui::StrokeKind::Inside);
+                                            }
+                                        }
+                                        let notice = self.unlock_notices.card_strength(&entry.kind, now, self.preferences.reduce_motion);
+                                        if notice > 0.0 {
+                                            let pos = card.response.rect.left_top() + egui::vec2(10.0, 1.0);
+                                            let label = ui.painter().layout_no_wrap("NEW".to_owned(), egui::FontId::monospace(9.0), palette.muted.gamma_multiply(notice));
+                                            let rect = egui::Rect::from_min_size(pos - egui::vec2(3.0, 0.0), label.size() + egui::vec2(6.0, 0.0));
+                                            ui.painter().rect_filled(rect, 1, palette.surface);
+                                            ui.painter().galley(pos, label, palette.muted);
+                                            ui.interact(rect, ui.id().with("unlock-notice"), egui::Sense::hover()).widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Label, ui.is_enabled(), format!("Newly unlocked: {}", entry.title)));
+                                        }
                                     });
                                 }
                             });
@@ -762,12 +989,12 @@ impl App {
         let modal = egui::Modal::new(Id::new("rename-loadout")).show(ctx, |ui| {
             ui.heading("Rename loadout");
             ui.add(
-                egui::TextEdit::singleline(&mut rename.title)
+                theme::text_input(&mut rename.title)
                     .desired_width(380.0)
                     .char_limit(4096),
             );
             if let Some(error) = &rename.error {
-                ui.colored_label(Color32::LIGHT_RED, error);
+                ui.colored_label(ui.visuals().error_fg_color, error);
             }
             ui.horizontal(|ui| {
                 accept = ui.button("Save name").clicked();
@@ -885,6 +1112,7 @@ impl App {
             self.game.statistics.record_click();
         }
         let mut commands = Vec::new();
+        self.keyboard_navigation(ctx);
         if ctx.input_mut(|input| input.consume_key(egui::Modifiers::COMMAND, egui::Key::S)) {
             commands.push(Command::Save);
         }
@@ -905,13 +1133,35 @@ impl App {
         ctx.request_repaint_after(
             self.next_tick
                 .saturating_duration_since(Instant::now())
-                .min(Duration::from_millis(100)),
+                .min(Duration::from_millis(
+                    if !self.preferences.reduce_motion
+                        && self.action_feedback.active(Instant::now())
+                    {
+                        16
+                    } else {
+                        100
+                    },
+                )),
         );
     }
 }
 
 fn information(ui: &mut egui::Ui, details: &str) -> egui::Response {
-    let response = ui.add(Button::new("ⓘ").frame(false));
+    ui.set_row_height(24.0);
+    let response = ui.add(
+        Button::new("ⓘ")
+            .small()
+            .frame(false)
+            .min_size(egui::vec2(24.0, 24.0)),
+    );
+    if response.has_focus() {
+        ui.painter().rect_stroke(
+            response.rect.shrink(0.5),
+            2,
+            ui.visuals().selection.stroke,
+            egui::StrokeKind::Inside,
+        );
+    }
     response.widget_info(|| {
         egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), "Information")
     });
@@ -1184,7 +1434,7 @@ fn confirmation_text(game: &Game, action: Action) -> Option<(&'static str, Strin
 mod tests {
     use super::*;
     use kitten_core::{
-        Building,
+        Building, Tech,
         content::{Perk, Race, Tab},
         queue::{QueueAmount, QueueTarget},
     };
@@ -1197,6 +1447,105 @@ mod tests {
             Preferences::default(),
             None,
         )
+    }
+    #[test]
+    fn feedback_uses_successful_manual_actions_and_resets_with_game_replacement() {
+        let directory = tempfile::tempdir().unwrap();
+        let ctx = egui::Context::default();
+        let mut app = app(&ctx, &directory.path().join("game.json"));
+        app.execute_core_action(Action::Build(Building::Field));
+        assert!(!app.action_feedback.active(Instant::now()));
+        app.game.resources[Resource::Catnip].amount = 100.0;
+        app.game.buildings[Building::Field].unlocked = true;
+        app.execute_core_action(Action::Build(Building::Field));
+        assert_eq!(app.game.count(Building::Field), 1);
+        assert!(app.action_feedback.active(Instant::now()));
+        assert!(
+            app.action_feedback
+                .resource_strength(Resource::Catnip, Instant::now())
+                > 0.0
+        );
+        app.action_feedback = crate::feedback::ActionFeedback::default();
+        app.next_tick = Instant::now();
+        app.advance();
+        assert!(!app.action_feedback.active(Instant::now()));
+        app.game.buildings[Building::Library].count = 1;
+        app.next_tick = Instant::now();
+        app.advance();
+        assert_eq!(
+            app.unlock_notices
+                .page_strength(Page::Science, Instant::now(), false),
+            1.0
+        );
+        app.next_tick = Instant::now() + Duration::from_secs(60);
+        frame(&ctx, &mut app, 960.0, Vec::new());
+        app.replace_game(Game::default(), "Replacement loaded.");
+        assert!(!app.action_feedback.active(Instant::now()));
+        assert_eq!(
+            app.unlock_notices
+                .page_strength(Page::Science, Instant::now(), false),
+            0.0
+        );
+        assert!(!app.store.path().exists());
+    }
+
+    #[test]
+    fn first_card_unlock_marker_fits_inside_the_scroll_viewport_in_every_theme() {
+        let directory = tempfile::tempdir().unwrap();
+        let ctx = egui::Context::default();
+        let mut app = app(&ctx, &directory.path().join("game.json"));
+        app.next_tick = Instant::now() + Duration::from_secs(60);
+        app.game.buildings[Building::Library].count = 1;
+        app.game.research.unlocked = Default::default();
+        app.preferences.main = Some(Page::Science);
+        app.unlock_notices = crate::feedback::UnlockNotices::new(&app.game);
+        app.game.research.unlocked.insert(Tech::Calendar);
+        app.unlock_notices.sample(&app.game, Instant::now());
+        for selected in theme::Theme::ALL {
+            app.preferences.theme = selected;
+            theme::configure(&ctx, selected);
+            let output = frame(&ctx, &mut app, 960.0, Vec::new());
+            let mut markers = 0;
+            for shape in &output.shapes {
+                if let egui::epaint::Shape::Text(text) = &shape.shape
+                    && text.galley.job.text == "NEW"
+                {
+                    markers += 1;
+                    let bounds = egui::Rect::from_min_size(text.pos, text.galley.size());
+                    assert!(
+                        shape.clip_rect.contains_rect(bounds),
+                        "{selected:?}: {bounds:?} clipped by {:?}",
+                        shape.clip_rect
+                    );
+                }
+            }
+            assert_eq!(markers, 1, "{selected:?}");
+        }
+    }
+
+    #[test]
+    fn theme_changes_apply_and_persist_without_writing_game_progress() {
+        let directory = tempfile::tempdir().unwrap();
+        let ctx = egui::Context::default();
+        let mut app = app(&ctx, &directory.path().join("game.json"));
+        app.next_tick = Instant::now() + Duration::from_secs(60);
+        let before = app.game.clone();
+        for selected in theme::Theme::ALL {
+            app.request(Command::SetTheme(selected), &ctx);
+            assert_eq!(theme::current(&ctx), selected);
+            assert!(ctx.style().visuals.dark_mode, "{selected:?}");
+            assert_eq!(
+                ctx.style().visuals.strong_text_color(),
+                selected.palette().text
+            );
+            assert_eq!(
+                Preferences::load(&app.preferences_path).unwrap().theme,
+                selected
+            );
+            frame(&ctx, &mut app, 960.0, Vec::new());
+            assert_eq!(app.game, before);
+        }
+        assert!(!app.store.path().exists());
     }
     #[test]
     fn information_opens_on_click_and_closes_without_expanding_the_row() {
@@ -1666,12 +2015,15 @@ mod tests {
         app.game.achievements.visible = true;
         app.game.religion.visible = true;
         app.game.diplomacy.discovered.insert(Race::Lizards);
-        for page in Page::ALL {
-            assert!(page.available(&app.game), "{page:?}");
-            app.preferences.main = Some(page);
-            for width in [960.0, 1600.0] {
-                let output = frame(&ctx, &mut app, width, Vec::new());
-                assert!(!output.shapes.is_empty(), "{page:?}");
+        for selected in theme::Theme::ALL {
+            app.request(Command::SetTheme(selected), &ctx);
+            for page in Page::ALL {
+                assert!(page.available(&app.game), "{page:?}");
+                app.preferences.main = Some(page);
+                for width in [960.0, 1600.0] {
+                    let output = frame(&ctx, &mut app, width, Vec::new());
+                    assert!(!output.shapes.is_empty(), "{page:?}");
+                }
             }
         }
         assert!(ctx.style().visuals.dark_mode);
@@ -1681,6 +2033,155 @@ mod tests {
         frame(&ctx, &mut app, 1800.0, Vec::new());
         assert_eq!(app.preferences.pinned[2], Some(Page::Bonfire));
     }
+    #[test]
+    fn column_search_shortcuts_and_page_changes_preserve_independent_filters() {
+        let directory = tempfile::tempdir().unwrap();
+        let ctx = egui::Context::default();
+        let mut app = app(&ctx, &directory.path().join("game.json"));
+        app.next_tick = Instant::now() + Duration::from_secs(60);
+        app.preferences.pin(Page::Queue, 0, &app.game);
+        let before = app.game.clone();
+        frame(&ctx, &mut app, 960.0, Vec::new());
+        app.preferences.filters[0] = "no-such-building".to_owned();
+        app.preferences.filters[1] = "queue-only".to_owned();
+        let output = frame(&ctx, &mut app, 960.0, Vec::new());
+        assert!(output.shapes.iter().any(|shape| matches!(&shape.shape, egui::epaint::Shape::Text(text) if text.galley.job.text.contains("No matching items"))));
+        let key = |key, modifiers| {
+            vec![
+                egui::Event::Key {
+                    key,
+                    physical_key: None,
+                    pressed: true,
+                    repeat: false,
+                    modifiers,
+                },
+                egui::Event::Key {
+                    key,
+                    physical_key: None,
+                    pressed: false,
+                    repeat: false,
+                    modifiers,
+                },
+            ]
+        };
+        let first = Id::new(("column-filter", 0_usize));
+        let second = Id::new(("column-filter", 1_usize));
+        frame(
+            &ctx,
+            &mut app,
+            960.0,
+            key(egui::Key::F, egui::Modifiers::COMMAND),
+        );
+        assert!(ctx.memory(|memory| memory.has_focus(first)));
+        frame(
+            &ctx,
+            &mut app,
+            960.0,
+            key(egui::Key::Escape, egui::Modifiers::NONE),
+        );
+        assert!(app.preferences.filters[0].is_empty());
+        assert_eq!(app.preferences.filters[1], "queue-only");
+        app.preferences.filters[0] = "field".to_owned();
+        app.preferences.select(Page::Settings, &app.game);
+        frame(&ctx, &mut app, 960.0, Vec::new());
+        assert!(app.preferences.filters[0].is_empty());
+        assert_eq!(app.preferences.filters[1], "queue-only");
+        frame(
+            &ctx,
+            &mut app,
+            960.0,
+            key(egui::Key::Num2, egui::Modifiers::ALT),
+        );
+        assert_eq!(app.focused_column, 1);
+        assert!(ctx.memory(|memory| memory.has_focus(second)));
+        frame(
+            &ctx,
+            &mut app,
+            960.0,
+            key(egui::Key::Num4, egui::Modifiers::ALT),
+        );
+        assert_eq!(app.focused_column, 1);
+        app.request(Command::Reset(ResetMode::Normal), &ctx);
+        frame(
+            &ctx,
+            &mut app,
+            960.0,
+            key(egui::Key::F, egui::Modifiers::COMMAND),
+        );
+        assert!(app.search_focus_request.is_none());
+        frame(
+            &ctx,
+            &mut app,
+            960.0,
+            key(egui::Key::Escape, egui::Modifiers::NONE),
+        );
+        assert!(app.confirmation.is_none());
+        assert_eq!(app.preferences.filters[1], "queue-only");
+        assert_eq!(app.game, before);
+    }
+
+    #[test]
+    fn hidden_pins_report_their_destination_in_the_pin_menu() {
+        let directory = tempfile::tempdir().unwrap();
+        let ctx = egui::Context::default();
+        let mut app = app(&ctx, &directory.path().join("game.json"));
+        app.next_tick = Instant::now() + Duration::from_secs(60);
+        app.preferences.pin(Page::Settings, 2, &app.game);
+        let output = frame(&ctx, &mut app, 960.0, Vec::new());
+        let y = output
+            .shapes
+            .iter()
+            .find_map(|shape| {
+                if let egui::epaint::Shape::Text(text) = &shape.shape
+                    && text.galley.job.text == "Settings"
+                {
+                    Some(text.pos.y + text.galley.size().y * 0.5)
+                } else {
+                    None
+                }
+            })
+            .unwrap();
+        let pos = egui::pos2(30.0, y);
+        let mut events = vec![egui::Event::PointerMoved(pos)];
+        events.extend([true, false].map(|pressed| egui::Event::PointerButton {
+            pos,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: egui::Modifiers::NONE,
+        }));
+        frame(&ctx, &mut app, 960.0, events);
+        let output = frame(&ctx, &mut app, 960.0, Vec::new());
+        assert!(output.shapes.iter().any(|shape| matches!(&shape.shape, egui::epaint::Shape::Text(text) if text.galley.job.text.contains("Pinned to column 4") && text.galley.job.text.contains("hidden at this width"))));
+        assert_ne!(app.preferences.main, Some(Page::Settings));
+    }
+
+    #[test]
+    fn bulk_confirmation_shows_snapshot_before_spending() {
+        let directory = tempfile::tempdir().unwrap();
+        let ctx = egui::Context::default();
+        let mut app = app(&ctx, &directory.path().join("game.json"));
+        app.game.buildings[Building::Field].unlocked = true;
+        app.game.resources[Resource::Catnip].amount = 100.0;
+        let before = app.game.clone();
+        app.request(
+            Command::Action(Action::BuildBatch {
+                building: Building::Field,
+                amount: BuildAmount::All,
+            }),
+            &ctx,
+        );
+        let Some(Confirmation::Action { text, .. }) = &app.confirmation else {
+            panic!("Bulk action must show confirmation")
+        };
+        assert!(text.contains("Quantity:"));
+        assert!(text.contains("Total net inventory decreases:"));
+        assert!(text.contains("Snapshot"));
+        assert_eq!(app.game, before);
+        app.accept_confirmation();
+        assert!(app.game.count(Building::Field) > 0);
+        assert!(app.game.amount(Resource::Catnip) < before.amount(Resource::Catnip));
+    }
+
     #[test]
     fn burn_dialogs_preserve_points_on_escape_and_require_the_iron_will_confirmation() {
         let directory = tempfile::tempdir().unwrap();

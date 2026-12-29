@@ -2,6 +2,7 @@ use super::{Command, add, costs, header, split_row};
 use crate::{
     icons,
     model::{CardKind, Entry, number},
+    summary,
 };
 use eframe::egui;
 use kitten_core::{
@@ -27,7 +28,7 @@ fn job_card(ui: &mut egui::Ui, game: &Game, entry: &Entry, job: Job, commands: &
     header(
         ui,
         &entry.title,
-        &entry.details,
+        &super::condition_details(game, 1, entry),
         &format!("{workers} / {limit}"),
         None,
         |_| {},
@@ -70,7 +71,10 @@ fn craft_card(
     header(
         ui,
         &entry.title,
-        &entry.details,
+        &format!(
+            "{}\n\nCraft yield is per operation, before storage limits.",
+            super::condition_details(game, 1, entry)
+        ),
         &number(game.amount(craft.resource())),
         Some(icons::resource(craft.resource())),
         |_| {},
@@ -99,7 +103,7 @@ fn craft_card(
         }
     });
     split_row(ui, 152.0, |left, right| {
-        costs(left, &prices);
+        costs(left, game, &prices);
         add(
             right,
             commands,
@@ -117,6 +121,7 @@ fn craft_card(
         );
         right.small("Engineers");
     });
+    ui.weak(egui::RichText::new(summary::craft(game, craft)).small());
 }
 
 fn kitten_card(
@@ -132,7 +137,7 @@ fn kitten_card(
     header(
         ui,
         &entry.title,
-        &entry.details,
+        &super::condition_details(game, 1, entry),
         &format!("Rank {}", kitten.rank),
         Some(icons::resource(Resource::Kittens)),
         |_| {},
@@ -177,22 +182,19 @@ fn kitten_card(
             kitten.job.is_some(),
             Action::UnassignKitten(id),
         );
-        right
-            .menu_button("⚙", |ui| {
-                let before = commands.len();
-                add(
-                    ui,
-                    commands,
-                    "Remove leader",
-                    game.village.leader.kitten() == Some(id),
-                    Action::RemoveLeader,
-                );
-                if commands.len() > before {
-                    ui.close();
-                }
-            })
-            .response
-            .on_hover_text("Kitten controls");
+        super::controls(right, "Kitten controls", |ui| {
+            let before = commands.len();
+            add(
+                ui,
+                commands,
+                "Remove leader",
+                game.village.leader.kitten() == Some(id),
+                Action::RemoveLeader,
+            );
+            if commands.len() > before {
+                ui.close();
+            }
+        });
     });
 }
 
@@ -200,7 +202,7 @@ fn hunt_card(ui: &mut egui::Ui, game: &Game, entry: &Entry, commands: &mut Vec<C
     header(
         ui,
         &entry.title,
-        &entry.details,
+        &super::condition_details(game, 1, entry),
         &format!("{} squads", number(game.hunt_squads(HuntAmount::All))),
         None,
         |_| {},
@@ -233,7 +235,7 @@ fn festival_card(ui: &mut egui::Ui, game: &Game, entry: &Entry, commands: &mut V
     header(
         ui,
         &entry.title,
-        &entry.details,
+        &super::condition_details(game, 1, entry),
         &format!("{} days left", game.calendar.festival_days),
         None,
         |_| {},
@@ -251,7 +253,7 @@ fn festival_card(ui: &mut egui::Ui, game: &Game, entry: &Entry, commands: &mut V
             }
         }
     });
-    costs(ui, &game.festival_prices(1));
+    costs(ui, game, &game.festival_prices(1));
 }
 
 fn loadout_card(
@@ -273,27 +275,32 @@ fn loadout_card(
         (false, true) => "Pinned",
         (false, false) => "",
     };
-    header(ui, &entry.title, &entry.details, status, None, |ui| {
-        ui.menu_button("⚙", |ui| {
-            let before = commands.len();
-            if ui.button("Rename").clicked() {
-                commands.push(Command::RenameLoadout(index));
-            }
-            add(
-                ui,
-                commands,
-                if loadout.pinned { "Unpin" } else { "Pin" },
-                true,
-                Action::PinLoadout(index),
-            );
-            add(ui, commands, "Delete", true, Action::DeleteLoadout(index));
-            if commands.len() > before {
-                ui.close();
-            }
-        })
-        .response
-        .on_hover_text("Loadout controls");
-    });
+    header(
+        ui,
+        &entry.title,
+        &super::condition_details(game, 1, entry),
+        status,
+        None,
+        |ui| {
+            super::controls(ui, "Loadout controls", |ui| {
+                let before = commands.len();
+                if ui.button("Rename").clicked() {
+                    commands.push(Command::RenameLoadout(index));
+                }
+                add(
+                    ui,
+                    commands,
+                    if loadout.pinned { "Unpin" } else { "Pin" },
+                    true,
+                    Action::PinLoadout(index),
+                );
+                add(ui, commands, "Delete", true, Action::DeleteLoadout(index));
+                if commands.len() > before {
+                    ui.close();
+                }
+            });
+        },
+    );
     ui.horizontal_wrapped(|ui| {
         add(ui, commands, "Apply", true, Action::ApplyLoadout(index));
         add(ui, commands, "Update", true, Action::UpdateLoadout(index));

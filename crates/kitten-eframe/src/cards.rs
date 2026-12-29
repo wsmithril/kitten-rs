@@ -31,9 +31,10 @@ pub(super) fn show(
     entry: &Entry,
     commands: &mut Vec<Command>,
 ) {
+    let details = || condition_details(game, batch, entry);
     match &entry.kind {
         CardKind::Building(target) => {
-            buildings::show(ui, game, *target, &entry.title, &entry.details, commands)
+            buildings::show(ui, game, *target, &entry.title, &details(), commands)
         }
         CardKind::Craft(_)
         | CardKind::Job(_)
@@ -49,11 +50,11 @@ pub(super) fn show(
             header(
                 ui,
                 &entry.title,
-                &entry.details,
+                &details(),
                 &format!("{} days left", game.diplomacy.elders.remaining_days),
                 None,
                 |ui| {
-                    controls(ui, |ui| {
+                    controls(ui, "Controls", |ui| {
                         add(
                             ui,
                             commands,
@@ -82,6 +83,7 @@ pub(super) fn show(
             });
             costs(
                 ui,
+                game,
                 &[Price {
                     resource: Resource::Necrocorn,
                     amount: 1.0,
@@ -94,7 +96,7 @@ pub(super) fn show(
             header(
                 ui,
                 &entry.title,
-                &entry.details,
+                &details(),
                 "",
                 Some(icons::resource(from)),
                 |_| {},
@@ -131,7 +133,7 @@ pub(super) fn show(
             header(
                 ui,
                 &entry.title,
-                &entry.details,
+                &details(),
                 "",
                 Some(icons::resource(Resource::Tears)),
                 |_| {},
@@ -156,7 +158,7 @@ pub(super) fn show(
             header(
                 ui,
                 &entry.title,
-                &entry.details,
+                &details(),
                 &game.item_count(*pact).to_string(),
                 None,
                 |_| {},
@@ -183,11 +185,11 @@ pub(super) fn show(
             if *pact != Pact::PayDebt && batch > 1 {
                 ui.weak("Cost per pact");
             }
-            costs(ui, &prices);
+            costs(ui, game, &prices);
         }
         CardKind::Queue(index) => queued(ui, game, entry, *index, commands),
         CardKind::QueueOption(target) => {
-            header(ui, &entry.title, &entry.details, "", None, |_| {});
+            header(ui, &entry.title, &details(), "", None, |_| {});
             ui.horizontal_wrapped(|ui| {
                 queue_buttons(ui, game, *target, commands);
             });
@@ -197,7 +199,7 @@ pub(super) fn show(
             header(
                 ui,
                 &entry.title,
-                &entry.details,
+                &details(),
                 &format!("Completed {}", state.completions),
                 None,
                 |_| {},
@@ -229,7 +231,7 @@ pub(super) fn show(
             header(
                 ui,
                 &entry.title,
-                &entry.details,
+                &details(),
                 if enabled { "ON" } else { "OFF" },
                 None,
                 |_| {},
@@ -251,7 +253,7 @@ pub(super) fn show(
             header(
                 ui,
                 &entry.title,
-                &entry.details,
+                &details(),
                 if star {
                     "Achieved ★"
                 } else if earned {
@@ -266,7 +268,7 @@ pub(super) fn show(
         CardKind::Badge(badge) => header(
             ui,
             &entry.title,
-            &entry.details,
+            &details(),
             if game.achievements.badges.contains(*badge) {
                 "Achieved"
             } else {
@@ -282,14 +284,7 @@ pub(super) fn show(
                 } else {
                     0.0
                 };
-            header(
-                ui,
-                &entry.title,
-                &entry.details,
-                &number(value),
-                None,
-                |_| {},
-            );
+            header(ui, &entry.title, &details(), &number(value), None, |_| {});
         }
         CardKind::Mission(mission) => {
             use kitten_core::space::MissionStatus;
@@ -298,7 +293,7 @@ pub(super) fn show(
                 MissionStatus::Travelling => "Travelling",
                 MissionStatus::Complete => "Complete",
             };
-            header(ui, &entry.title, &entry.details, status, None, |_| {});
+            header(ui, &entry.title, &details(), status, None, |_| {});
             if game.mission_status(*mission) == MissionStatus::Unlaunched {
                 split_row(ui, 124.0, |left, right| {
                     add(
@@ -315,10 +310,10 @@ pub(super) fn show(
                         commands,
                     );
                 });
-                costs(ui, &game.mission_prices(*mission));
+                costs(ui, game, &game.mission_prices(*mission));
             }
         }
-        CardKind::Info { status } => header(ui, &entry.title, &entry.details, status, None, |_| {}),
+        CardKind::Info { status } => header(ui, &entry.title, &details(), status, None, |_| {}),
         CardKind::Action {
             action,
             ready,
@@ -349,7 +344,7 @@ pub(super) fn show(
                 Action::ShatterTimeCrystals(_) => Some(icons::resource(Resource::TimeCrystal)),
                 _ => None,
             };
-            header(ui, &entry.title, &entry.details, status, emblem, |_| {});
+            header(ui, &entry.title, &details(), status, emblem, |_| {});
             ui.horizontal_wrapped(|ui| {
                 add(ui, commands, &action_label(*action), *ready, *action);
                 if matches!(action, Action::FixCryochambers(_)) {
@@ -365,7 +360,7 @@ pub(super) fn show(
             if matches!(action, Action::FixCryochambers(_)) {
                 ui.weak("Cost per chamber");
             }
-            costs(ui, prices);
+            costs(ui, game, prices);
             if matches!(action, Action::Gather) {
                 ui.weak("+1 catnip");
             }
@@ -407,6 +402,247 @@ fn action_label(action: Action) -> String {
     }
 }
 
+fn condition_details<'a>(game: &Game, batch: u32, entry: &'a Entry) -> std::borrow::Cow<'a, str> {
+    use kitten_core::{
+        ActionError as E, Building, Tech,
+        content::{ChronoforgeUpgrade, Upgrade, VoidUpgrade},
+        religion::ReligionBehavior,
+    };
+    let mut notes = Vec::new();
+    let mut reason = None;
+    let prices = match entry.kind {
+        CardKind::Building(target) => {
+            reason = target.purchase_check(game).err();
+            target.prices(game)
+        }
+        CardKind::Research(tech) if !game.research.researched.contains(tech) => {
+            if !game.tech_unlocked(tech) {
+                reason = Some(E::TechnologyLocked);
+            }
+            game.research_prices(tech)
+        }
+        CardKind::Upgrade(id) if !game.upgrade(id) => {
+            if !game.item_unlocked(id) {
+                reason = Some(E::ItemLocked);
+            }
+            game.item_prices(Purchase::Upgrade(id))
+        }
+        CardKind::Perk(id) if !game.perk(id) => {
+            if !game.item_unlocked(id) || !game.research.researched.contains(Tech::Metaphysics) {
+                reason = Some(E::ItemLocked);
+            }
+            if !game.research.researched.contains(Tech::Metaphysics) {
+                notes.push("Research Metaphysics before purchasing perks.".to_owned());
+            }
+            game.item_prices(Purchase::Perk(id))
+        }
+        CardKind::Policy(id) if !game.policy(id) => {
+            reason = game.policy_purchase_check(id).err();
+            if game.items.policies.blocked.contains(id) {
+                notes.push(E::ConflictingPolicy.to_string());
+            }
+            game.policy_prices(id)
+        }
+        CardKind::Craft(id) => {
+            if game.count(Building::Workshop) == 0 || !game.item_unlocked(id) {
+                reason = Some(E::RecipeLocked);
+            }
+            if game.count(Building::Workshop) == 0 {
+                notes.push("Build a Workshop to craft this recipe.".to_owned());
+            }
+            notes.push("Prices are for +1 craft. Percentage buttons use the currently affordable quantity.".to_owned());
+            game.craft_prices(id)
+        }
+        CardKind::Mission(id)
+            if game.mission_status(id) == kitten_core::space::MissionStatus::Unlaunched =>
+        {
+            reason = game.mission_purchase_check(id).err();
+            game.mission_prices(id)
+        }
+        CardKind::ReligiousUpgrade(id) => {
+            if !game.religious_upgrade_available(id) {
+                reason = Some(E::ReligionLocked);
+            }
+            if !game.religious_upgrade_repeatable(id) && game.item_count(id.purchase()) > 0 {
+                reason = Some(E::ItemLimit);
+            }
+            game.religious_prices(id)
+        }
+        CardKind::Pact(pact) => {
+            if !game.pact_available(pact) {
+                reason = Some(E::ReligionLocked);
+            }
+            if pact != Pact::PayDebt {
+                let capacity = -pact
+                    .effects(game)
+                    .get(&Effect::PactsAvailable)
+                    .copied()
+                    .unwrap_or(0.0);
+                if game.effect(Effect::PactsAvailable) < capacity {
+                    reason = Some(E::NoPactCapacity);
+                }
+                notes.push(format!("Action batch requests up to {batch} Pacts. Prices are per Pact and can increase after each purchase."));
+            }
+            game.pact_prices(pact)
+        }
+        CardKind::Trade(race) => {
+            if !game.diplomacy.discovered.contains(race) {
+                reason = Some(E::TradeLocked);
+            }
+            notes.push("Prices are per trade. x25 / x100 request that exact quantity; percentage buttons use current affordability.".to_owned());
+            if let Some(nation) = race
+                .embassy_nation()
+                .filter(|nation| game.embassy_available(*nation))
+            {
+                let shortages = resource_requirements(game, &game.embassy_prices(nation));
+                if !shortages.is_empty() {
+                    notes.push(format!("Embassy +1:\n{}", shortages.join("\n")));
+                }
+            }
+            game.trade_prices(race)
+        }
+        CardKind::Transform(transform) => {
+            if !game.transform_available(transform) {
+                reason = Some(E::ReligionLocked);
+            }
+            let (resource, _, amount) = transform.resources();
+            vec![Price { resource, amount }]
+        }
+        CardKind::Tears => {
+            if game.amount(Resource::Sorrow) >= game.capacity(Resource::Sorrow).unwrap_or(0.0) {
+                notes.push("Sorrow storage is full. Increase its capacity or spend Sorrow before refining Tears.".to_owned());
+            }
+            vec![Price {
+                resource: Resource::Tears,
+                amount: 10000.0,
+            }]
+        }
+        CardKind::Hunt => {
+            if !game.hunting_unlocked() {
+                reason = Some(E::HuntingLocked);
+            }
+            notes.push("Prices are per hunting squad. Requested squads are capped by current affordability.".to_owned());
+            vec![Price {
+                resource: Resource::Manpower,
+                amount: game.hunt_cost(),
+            }]
+        }
+        CardKind::Festival => {
+            if !game.research.researched.contains(Tech::Drama) {
+                reason = Some(E::FestivalLocked);
+            }
+            notes.push("Prices are for x1 festival. x10 and x100 spend that multiple; Action batch does not affect festivals.".to_owned());
+            game.festival_prices(1).to_vec()
+        }
+        CardKind::Job(job) => {
+            if !game.job_unlocked(job) {
+                notes.push(E::JobLocked.to_string());
+            }
+            if game.free_kittens() == 0 {
+                notes.push(format!("Assign +1: {}", E::NoFreeKittens));
+            }
+            if game.workers(job) >= game.job_limit(job) {
+                notes.push(format!("Assign +1: {}", E::JobLimit));
+            }
+            if game.workers(job) == 0 {
+                notes.push(format!("Remove -1: {}", E::NoWorkers));
+            }
+            Vec::new()
+        }
+        CardKind::Elders => vec![Price {
+            resource: Resource::Necrocorn,
+            amount: 1.0,
+        }],
+        CardKind::Action {
+            action, ref prices, ..
+        } => {
+            match action {
+                Action::FixCryochambers(BuildAmount::Count(count)) => {
+                    notes.push(format!("Action batch requests up to {count} repairs. Prices are per chamber; repairs stop when resources or used chambers run out."));
+                    if !game.upgrade(Upgrade::Chronoforge)
+                        || game.item_count(VoidUpgrade::UsedCryochambers) <= 0
+                    {
+                        reason = Some(E::ItemLocked);
+                    } else if game.items.void_space[VoidUpgrade::UsedCryochambers as usize].active
+                        == 0
+                    {
+                        reason = Some(E::ItemLimit);
+                    }
+                }
+                Action::ShatterUsingHeat(count) => {
+                    let heat =
+                        game.items.chronoforge[ChronoforgeUpgrade::BlastFurnace as usize].heat;
+                    let missing = (count as f64 * 100.0 - heat).max(0.0);
+                    if missing > 0.0 {
+                        notes.push(format!("Missing {} Chrono Furnace heat.", number(missing)));
+                    }
+                }
+                Action::CrashBlackcoin if game.blackcoin_price() <= 550.0 => {
+                    notes.push("Blackcoin price must exceed 550 before another crash.".to_owned())
+                }
+                Action::Transcend if !game.transcendence_price().is_finite() => {
+                    reason = Some(E::InsufficientEpiphany)
+                }
+                _ => {}
+            }
+            prices.clone()
+        }
+        _ => Vec::new(),
+    };
+    if let Some(reason) = reason.filter(|reason| *reason != E::InsufficientResources) {
+        let message = reason.to_string();
+        if !notes.contains(&message) {
+            notes.push(message);
+        }
+    }
+    notes.extend(resource_requirements(game, &prices));
+    if notes.is_empty() {
+        std::borrow::Cow::Borrowed(&entry.details)
+    } else {
+        std::borrow::Cow::Owned(format!(
+            "{}\n\nCurrent requirements:\n{}",
+            entry.details,
+            notes.join("\n")
+        ))
+    }
+}
+
+fn resource_requirements(game: &Game, prices: &[Price]) -> Vec<String> {
+    prices
+        .iter()
+        .filter_map(|price| {
+            if !price.amount.is_finite() || price.amount < 0.0 {
+                return Some(format!(
+                    "No finite non-negative {} price is available for this operation.",
+                    price.resource.label()
+                ));
+            }
+            let available = game.amount(price.resource);
+            if available >= price.amount {
+                return None;
+            }
+            let mut text = format!(
+                "Missing {} {} (have {}; need {}).",
+                number(price.amount - available),
+                price.resource.label(),
+                number(available),
+                number(price.amount)
+            );
+            if let Some(capacity) = game
+                .capacity(price.resource)
+                .filter(|capacity| *capacity < price.amount)
+            {
+                text.push_str(&format!(
+                    " Storage capacity {} is below the required {}.",
+                    number(capacity),
+                    number(price.amount)
+                ));
+            }
+            Some(text)
+        })
+        .collect()
+}
+
 fn research(ui: &mut egui::Ui, game: &Game, entry: &Entry, commands: &mut Vec<Command>) {
     let (purchased, blocked, action, prices, target) = match entry.kind {
         CardKind::Research(tech) => (
@@ -446,7 +682,14 @@ fn research(ui: &mut egui::Ui, game: &Game, entry: &Entry, commands: &mut Vec<Co
     } else {
         "Available"
     };
-    header(ui, &entry.title, &entry.details, status, None, |_| {});
+    header(
+        ui,
+        &entry.title,
+        &condition_details(game, 1, entry),
+        status,
+        None,
+        |_| {},
+    );
     if !purchased {
         split_row(ui, 124.0, |left, right| {
             let ready = if let CardKind::Policy(policy) = entry.kind {
@@ -469,7 +712,7 @@ fn research(ui: &mut egui::Ui, game: &Game, entry: &Entry, commands: &mut Vec<Co
                 queue_buttons(right, game, target, commands);
             }
         });
-        costs(ui, &prices);
+        costs(ui, game, &prices);
     }
 }
 
@@ -486,7 +729,7 @@ fn religion(
     header(
         ui,
         &entry.title,
-        &entry.details,
+        &condition_details(game, 1, entry),
         &count.to_string(),
         None,
         |_| {},
@@ -538,7 +781,7 @@ fn religion(
         }
     });
     split_row(ui, 124.0, |left, right| {
-        costs(left, &prices);
+        costs(left, game, &prices);
         queue_buttons(
             right,
             game,
@@ -555,21 +798,28 @@ fn trade(ui: &mut egui::Ui, game: &Game, entry: &Entry, race: Race, commands: &m
         .map_or_else(String::new, |nation| {
             format!("Embassy {}", game.diplomacy.embassy_level(nation))
         });
-    header(ui, &entry.title, &entry.details, &status, None, |ui| {
-        controls(ui, |ui| {
-            add(
-                ui,
-                commands,
-                if game.diplomacy.pinned.contains(race) {
-                    "Unpin partner"
-                } else {
-                    "Pin partner"
-                },
-                true,
-                Action::PinTradePartner(race),
-            );
-        });
-    });
+    header(
+        ui,
+        &entry.title,
+        &condition_details(game, 1, entry),
+        &status,
+        None,
+        |ui| {
+            controls(ui, "Controls", |ui| {
+                add(
+                    ui,
+                    commands,
+                    if game.diplomacy.pinned.contains(race) {
+                        "Unpin partner"
+                    } else {
+                        "Pin partner"
+                    },
+                    true,
+                    Action::PinTradePartner(race),
+                );
+            });
+        },
+    );
     let prices = game.trade_prices(race);
     ui.horizontal_wrapped(|ui| {
         for (label, amount) in [
@@ -588,7 +838,7 @@ fn trade(ui: &mut egui::Ui, game: &Game, entry: &Entry, race: Race, commands: &m
             add(ui, commands, label, ready, Action::Trade { race, amount });
         }
     });
-    costs(ui, &prices);
+    costs(ui, game, &prices);
     if let Some(nation) = race
         .embassy_nation()
         .filter(|nation| game.embassy_available(*nation))
@@ -617,7 +867,7 @@ fn trade(ui: &mut egui::Ui, game: &Game, entry: &Entry, race: Race, commands: &m
             );
             queue_buttons(right, game, QueueTarget::Embassy(nation), commands);
         });
-        costs(ui, &prices);
+        costs(ui, game, &prices);
     }
 }
 
@@ -634,7 +884,7 @@ fn queued(
     header(
         ui,
         &entry.title,
-        &entry.details,
+        &condition_details(game, 1, entry),
         &format!("x{}", queued.count),
         None,
         |_| {},
@@ -696,7 +946,8 @@ fn header(
     emblem: Option<icons::Emblem>,
     extras: impl FnOnce(&mut egui::Ui),
 ) {
-    let font = egui::TextStyle::Body.resolve(ui.style());
+    let mut font = egui::TextStyle::Body.resolve(ui.style());
+    font.family = egui::FontFamily::Name("Strong".into());
     let width = if status.is_empty() {
         0.0
     } else {
@@ -707,14 +958,16 @@ fn header(
             .min(ui.available_width() * 0.5)
     };
     split_row(ui, width, |left, right| {
+        left.set_row_height(24.0);
+        right.set_height(24.0);
         if let Some(emblem) = emblem {
             icons::show(left, emblem);
         }
-        left.add(egui::Label::new(RichText::new(title).strong()).wrap());
+        left.add(egui::Label::new(icons::strong(title)).wrap());
         information(left, details);
         extras(left);
         if !status.is_empty() {
-            right.add(egui::Label::new(status).wrap());
+            right.add(egui::Label::new(icons::strong(status)).wrap());
         }
     });
 }
@@ -763,33 +1016,115 @@ fn split_row(
     );
 }
 
-fn controls(ui: &mut egui::Ui, contents: impl FnOnce(&mut egui::Ui)) {
-    ui.menu_button("⚙", contents)
-        .response
-        .on_hover_text("Controls");
+fn controls(
+    ui: &mut egui::Ui,
+    label: &str,
+    contents: impl FnOnce(&mut egui::Ui),
+) -> egui::Response {
+    let (response, _) = egui::containers::menu::MenuButton::from_button(
+        Button::new("⚙").min_size(egui::vec2(24.0, 24.0)),
+    )
+    .ui(ui, contents);
+    response.widget_info(|| {
+        egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), label)
+    });
+    response.on_hover_text(label)
 }
 
 fn add(ui: &mut egui::Ui, commands: &mut Vec<Command>, label: &str, enabled: bool, action: Action) {
-    if ui.add_enabled(enabled, Button::new(label)).clicked() {
+    let primary = matches!(
+        action,
+        Action::Gather
+            | Action::Research(_)
+            | Action::Purchase(_)
+            | Action::Assign(_)
+            | Action::ApplyLoadout(_)
+            | Action::LaunchMission(_)
+            | Action::Craft(_, 1)
+            | Action::BuildBatch {
+                amount: BuildAmount::Count(1),
+                ..
+            }
+            | Action::BuildSpace {
+                amount: BuildAmount::Count(1),
+                ..
+            }
+            | Action::BuildTime {
+                amount: BuildAmount::Count(1),
+                ..
+            }
+            | Action::BuyReligious {
+                amount: BuildAmount::Count(1),
+                ..
+            }
+    );
+    let palette = crate::theme::palette(ui);
+    let button = if primary {
+        Button::new(RichText::new(label).color(palette.on_primary))
+            .fill(palette.primary)
+            .stroke(egui::Stroke::new(1.0_f32, palette.primary))
+    } else {
+        Button::new(label)
+    };
+    let response = ui.add_enabled(enabled, button);
+    if response.has_focus() {
+        ui.painter().rect_stroke(
+            response.rect.expand(2.0),
+            0,
+            egui::Stroke::new(2.0_f32, palette.warning),
+            egui::StrokeKind::Outside,
+        );
+    }
+    crate::theme::button_edges(ui, &response, primary);
+    if response.clicked() {
         commands.push(Command::Action(action));
         ui.close_kind(egui::UiKind::Menu);
     }
 }
 
-fn costs(ui: &mut egui::Ui, prices: &[Price]) {
+fn costs(ui: &mut egui::Ui, game: &Game, prices: &[Price]) {
     if prices.is_empty() {
         return;
     }
-    ui.horizontal_wrapped(|ui| {
-        for price in prices {
-            ui.label(
-                RichText::new(format!(
-                    "{} {}",
-                    price.resource.label(),
-                    number(price.amount)
-                ))
-                .color(icons::resource(price.resource).color),
+    ui.columns(prices.len(), |columns| {
+        for (ui, price) in columns.iter_mut().zip(prices) {
+            let width = ui.available_width();
+            let color = icons::resource(price.resource).color;
+            let label = format!("{} {}", price.resource.label(), number(price.amount));
+            let available = game.amount(price.resource);
+            let progress = if price.amount > 0.0 {
+                (available / price.amount).clamp(0.0, 1.0) as f32
+            } else {
+                1.0
+            };
+            let text = ui.painter().layout(
+                label.clone(),
+                egui::TextStyle::Body.resolve(ui.style()),
+                color,
+                (width - 8.0).max(1.0),
             );
+            let (rect, response) = ui
+                .allocate_exact_size(egui::vec2(width, text.size().y + 4.0), egui::Sense::hover());
+            response.widget_info(|| {
+                egui::WidgetInfo::labeled(
+                    egui::WidgetType::ProgressIndicator,
+                    ui.is_enabled(),
+                    format!(
+                        "{label}; available {}; {:.0}%",
+                        number(available),
+                        progress * 100.0
+                    ),
+                )
+            });
+            ui.painter()
+                .rect_filled(rect, 0, crate::theme::palette(ui).background);
+            ui.painter().rect_filled(
+                egui::Rect::from_min_size(rect.min, egui::vec2(width * progress, rect.height())),
+                0,
+                egui::Color32::from_rgba_unmultiplied(color.r(), color.g(), color.b(), 48),
+            );
+            ui.painter()
+                .galley(rect.min + egui::vec2(4.0, 2.0), text, color);
         }
     });
 }
@@ -851,8 +1186,288 @@ mod tests {
     use kitten_core::{Building, queue::QueueSource};
 
     #[test]
+    fn controls_have_a_24_point_target_and_keep_click_menu_behavior() {
+        let ctx = egui::Context::default();
+        icons::configure_fonts(&ctx);
+        let draw = |events| {
+            let mut response = None;
+            let mut open = false;
+            let _ = ctx.run(
+                egui::RawInput {
+                    events,
+                    ..Default::default()
+                },
+                |ctx| {
+                    egui::CentralPanel::default().show(ctx, |ui| {
+                        response = Some(controls(ui, "Building controls", |_| {
+                            open = true;
+                        }));
+                    });
+                },
+            );
+            (response.unwrap(), open)
+        };
+        let (response, open) = draw(Vec::new());
+        assert!(!open);
+        assert!(response.rect.width() >= 24.0 && response.rect.height() >= 24.0);
+        let pos = response.rect.center();
+        let mut events = vec![egui::Event::PointerMoved(pos)];
+        events.extend([true, false].map(|pressed| egui::Event::PointerButton {
+            pos,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: egui::Modifiers::NONE,
+        }));
+        draw(vec![egui::Event::PointerMoved(pos)]);
+        assert!(draw(events).1);
+    }
+
+    #[test]
+    fn requirements_distinguish_missing_stock_storage_and_native_gates() {
+        let mut game = Game::default();
+        game.resources[Resource::Wood].amount = 20.0;
+        game.resources[Resource::Wood].capacity = Some(30.0);
+        let prices = [Price {
+            resource: Resource::Wood,
+            amount: 100.0,
+        }];
+        let before = game.clone();
+        let requirements = resource_requirements(&game, &prices).join("\n");
+        assert!(requirements.contains("Missing 80 wood"));
+        assert!(requirements.contains("Storage capacity 30"));
+        assert_eq!(game, before);
+        game.resources[Resource::Wood].amount = 120.0;
+        assert!(resource_requirements(&game, &prices).is_empty());
+        assert!(
+            resource_requirements(
+                &game,
+                &[Price {
+                    resource: Resource::Wood,
+                    amount: 0.0
+                }]
+            )
+            .is_empty()
+        );
+        assert!(
+            resource_requirements(
+                &game,
+                &[Price {
+                    resource: Resource::Wood,
+                    amount: f64::INFINITY
+                }]
+            )[0]
+            .contains("No finite")
+        );
+
+        let entry = Entry {
+            title: "Library".to_owned(),
+            details: "Science storage".to_owned(),
+            kind: CardKind::Building(BuildingTarget::Bonfire(Building::Library)),
+        };
+        assert!(condition_details(&game, 1, &entry).contains("This building is locked."));
+        game.buildings[Building::Library].unlocked = true;
+        game.resources[Resource::Wood].amount = 1e9;
+        assert!(!condition_details(&game, 1, &entry).contains("This building is locked."));
+        assert!(!condition_details(&game, 1, &entry).contains("Storage capacity"));
+    }
+
+    #[test]
+    fn requirements_keep_batch_and_completed_research_semantics_explicit() {
+        let mut game = Game::default();
+        let pact = Entry {
+            title: "Pact".to_owned(),
+            details: "A religious Pact".to_owned(),
+            kind: CardKind::Pact(Pact::PactOfCleansing),
+        };
+        let before = game.clone();
+        let details = condition_details(&game, 10, &pact);
+        assert!(details.contains("up to 10 Pacts"));
+        assert!(details.contains("Prices are per Pact"));
+        assert_eq!(game, before);
+        let repair = Entry {
+            title: "Fix cryochambers".to_owned(),
+            details: "Repair used chambers".to_owned(),
+            kind: CardKind::Action {
+                action: Action::FixCryochambers(BuildAmount::Count(10)),
+                ready: false,
+                prices: game.fix_cryochamber_prices().to_vec(),
+            },
+        };
+        let details = condition_details(&game, 1, &repair);
+        assert!(details.contains("up to 10 repairs"));
+        assert!(details.contains("This item is locked."));
+        let research = Entry {
+            title: "Calendar".to_owned(),
+            details: "Track seasons".to_owned(),
+            kind: CardKind::Research(kitten_core::Tech::Calendar),
+        };
+        game.research.researched.insert(kitten_core::Tech::Calendar);
+        assert_eq!(condition_details(&game, 10, &research), research.details);
+    }
+
+    #[test]
+    fn information_icon_lines_up_with_adjacent_title() {
+        let ctx = egui::Context::default();
+        icons::configure_fonts(&ctx);
+        for theme in crate::theme::Theme::ALL {
+            crate::theme::configure(&ctx, theme);
+            for (width, scale) in [(252.0, 1.0), (420.0, 1.0), (252.0, 2.0), (420.0, 2.0)] {
+                ctx.set_pixels_per_point(scale);
+                let output = ctx.run(
+                    egui::RawInput {
+                        screen_rect: Some(egui::Rect::from_min_size(
+                            egui::Pos2::ZERO,
+                            egui::vec2(width, 200.0),
+                        )),
+                        ..Default::default()
+                    },
+                    |ctx| {
+                        egui::CentralPanel::default().show(ctx, |ui| {
+                            header(
+                                ui,
+                                "Catnip Field",
+                                "Grow catnip",
+                                "48",
+                                Some(icons::resource(Resource::Catnip)),
+                                |_| {},
+                            );
+                        });
+                    },
+                );
+                let ink_bounds = |label: &str| {
+                    output
+                        .shapes
+                        .iter()
+                        .find_map(|shape| {
+                            if let egui::epaint::Shape::Text(text) = &shape.shape
+                                && text.galley.job.text == label
+                            {
+                                Some(text.galley.mesh_bounds.translate(text.pos.to_vec2()))
+                            } else {
+                                None
+                            }
+                        })
+                        .unwrap_or_else(|| panic!("{label} missing in {theme:?}"))
+                };
+                let title = ink_bounds("Catnip Field");
+                let info = ink_bounds("ⓘ");
+                let baseline = |label: &str| {
+                    output
+                        .shapes
+                        .iter()
+                        .find_map(|shape| {
+                            if let egui::epaint::Shape::Text(text) = &shape.shape
+                                && text.galley.job.text == label
+                            {
+                                let row = &text.galley.rows[0];
+                                Some(text.pos.y + row.pos.y + row.glyphs[0].pos.y)
+                            } else {
+                                None
+                            }
+                        })
+                        .unwrap()
+                };
+                assert!(
+                    (baseline("Catnip Field") - baseline("48")).abs() <= 1.0,
+                    "{theme:?}: title and quantity baselines"
+                );
+                assert!(
+                    (title.center().y - info.center().y).abs() <= 1.0,
+                    "{theme:?} at {width}: title {title:?}, info {info:?}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn cost_backgrounds_share_width_and_track_each_resource_independently() {
+        let ctx = egui::Context::default();
+        icons::configure_fonts(&ctx);
+        let prices = [
+            Price {
+                resource: Resource::Wood,
+                amount: 100.0,
+            },
+            Price {
+                resource: Resource::Minerals,
+                amount: 200.0,
+            },
+            Price {
+                resource: Resource::Science,
+                amount: 0.0,
+            },
+        ];
+        let mut game = Game::default();
+        game.resources[Resource::Minerals].amount = 300.0;
+        for selected in crate::theme::Theme::ALL {
+            crate::theme::configure(&ctx, selected);
+            for width in [96.0, 280.0] {
+                for owned in [0.0, 25.0, 100.0, 150.0] {
+                    game.resources[Resource::Wood].amount = owned;
+                    let output = ctx.run(
+                        egui::RawInput {
+                            screen_rect: Some(egui::Rect::from_min_size(
+                                egui::Pos2::ZERO,
+                                egui::vec2(width + 16.0, 1200.0),
+                            )),
+                            ..Default::default()
+                        },
+                        |ctx| {
+                            egui::CentralPanel::default().show(ctx, |ui| {
+                                ui.set_width(width);
+                                costs(ui, &game, &prices);
+                            });
+                        },
+                    );
+                    let rectangles = |color| {
+                        output
+                            .shapes
+                            .iter()
+                            .filter_map(move |shape| {
+                                if let egui::epaint::Shape::Rect(rect) = &shape.shape
+                                    && rect.fill == color
+                                {
+                                    Some(rect.rect)
+                                } else {
+                                    None
+                                }
+                            })
+                            .collect::<Vec<_>>()
+                    };
+                    let tracks = rectangles(selected.palette().background);
+                    assert_eq!(tracks.len(), prices.len());
+                    for track in &tracks {
+                        assert!((track.width() - tracks[0].width()).abs() < 0.1);
+                        assert!((track.top() - tracks[0].top()).abs() < 0.1);
+                        assert!(track.width() > 0.0);
+                    }
+                    assert!(
+                        (tracks.last().unwrap().right() - tracks[0].left() - width).abs() <= 1.0,
+                        "{selected:?}, width {width}: {tracks:?}"
+                    );
+                    for (index, progress) in [(owned / 100.0).min(1.0) as f32, 1.0, 1.0]
+                        .into_iter()
+                        .enumerate()
+                    {
+                        let color = icons::resource(prices[index].resource).color;
+                        let fills = rectangles(egui::Color32::from_rgba_unmultiplied(
+                            color.r(),
+                            color.g(),
+                            color.b(),
+                            48,
+                        ));
+                        assert_eq!(fills.len(), 1);
+                        assert!((fills[0].width() - tracks[index].width() * progress).abs() < 0.1);
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
     fn building_rows_keep_quantities_sales_and_queue_on_the_right() {
         let ctx = egui::Context::default();
+        crate::theme::configure(&ctx, crate::theme::Theme::default());
         icons::configure_fonts(&ctx);
         let mut game = Game::default();
         game.buildings[Building::Library].unlocked = true;
@@ -866,7 +1481,11 @@ mod tests {
             details: "Science storage".into(),
             kind: CardKind::Building(BuildingTarget::Bonfire(Building::Library)),
         };
-        for width in [252.0, 290.0, 420.0] {
+        for (selected, width) in crate::theme::Theme::ALL
+            .into_iter()
+            .flat_map(|selected| [252.0, 290.0, 420.0].map(move |width| (selected, width)))
+        {
+            crate::theme::configure(&ctx, selected);
             let mut output = None;
             let mut bounds = egui::Rect::NOTHING;
             for _ in 0..2 {
@@ -880,7 +1499,7 @@ mod tests {
                     },
                     |ctx| {
                         egui::CentralPanel::default().show(ctx, |ui| {
-                            egui::Frame::group(ui.style()).show(ui, |ui| {
+                            crate::theme::card(ui, selected.palette().accent).show(ui, |ui| {
                                 bounds = ui.max_rect();
                                 ui.set_min_width(ui.available_width());
                                 show(ui, &game, 10, &entry, &mut Vec::new());

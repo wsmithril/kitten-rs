@@ -1,14 +1,20 @@
 mod app;
 mod challenges;
+mod feedback;
 mod icons;
 mod layout;
 mod loadouts;
 mod local_date;
 mod market;
 mod model;
+mod preview;
 mod religion;
+mod resource_panel;
 mod settings;
 mod space;
+mod status;
+mod summary;
+mod theme;
 mod time;
 
 use kitten_core::save::{SaveStore, sidecar};
@@ -78,7 +84,9 @@ fn arguments() -> io::Result<Option<PathBuf>> {
             }
             Some("--help" | "-h") => {
                 println!(
-                    "kitten-gui — Kittens Game alpha r3, Rust eframe UI\n\nUsage: kitten-gui [--save PATH]\nDefault: $HOME/.config/kitten-rs/game.json\n\nThe GUI and TUI share the core save format and file lock.\nGUI layout is stored in a separate .eframe.json sidecar.\nUse a tab's [▽] menu to pin it to columns 2, 3 or 4.\nCtrl/Cmd+S saves. Closing the window saves before exiting."
+                    "kitten-gui — Kittens Game alpha r3, Rust eframe UI\n\nUsage: kitten-gui [--save PATH]\nDefault: $HOME/.config/kitten-rs/game.json\n\nThe GUI and TUI share the core save format and file lock.\nGUI layout is stored in a separate .eframe.json sidecar.\nUse a tab's [▽] menu to pin it to columns 2, 3 or 4.\nCtrl/Cmd+S saves. Ctrl/Cmd+F searches the active column; Alt+1-4 focuses a visible column. Esc clears a focused search.
+Choose the theme in Settings. Resource search, filters, and favorites are saved with GUI preferences.
+Closing the window saves before exiting."
                 );
                 return Ok(None);
             }

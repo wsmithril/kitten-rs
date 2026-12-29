@@ -78,6 +78,9 @@ impl App {
         self.log.clear();
         self.batch = 1;
         self.game = replacement;
+        self.resource_history.clear();
+        self.action_feedback = crate::feedback::ActionFeedback::default();
+        self.unlock_notices = crate::feedback::UnlockNotices::new(&self.game);
         self.preferences.normalize(&self.game);
         self.next_tick = Instant::now() + Self::step();
         self.last_save = Instant::now();
@@ -123,7 +126,7 @@ impl App {
                     ScrollArea::vertical().id_salt("export-notices").max_height(170.0).show(ui,|ui|{for notice in &export.notices {ui.label(notice.to_string());}});
                 }
             }
-            if let Some(error)=&self.error {ui.colored_label(egui::Color32::LIGHT_RED,error);}
+            if let Some(error)=&self.error {ui.colored_label(ui.visuals().error_fg_color,error);}
             cancel=ui.button("Close / cancel").clicked();
         });
         if cancel || modal.should_close() {

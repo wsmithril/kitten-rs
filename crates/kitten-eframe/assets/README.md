@@ -9,5 +9,6 @@ Generation prompt:
 Bundled font sources and licenses:
 
 - [Hack](fonts/hack/README.md)
+- [Press Start 2P](fonts/press-start-2p/README.md)
 - [Noto Sans Symbols](fonts/noto-sans-symbols/README.md)
 - [Noto Sans Symbols 2](fonts/noto-sans-symbols-2/README.md)

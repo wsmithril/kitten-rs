@@ -1,5 +1,5 @@
 use super::{Command, add, costs, header, queue_buttons, split_row};
-use crate::{icons, model::BuildingTarget};
+use crate::{icons, model::BuildingTarget, summary};
 use eframe::egui;
 use kitten_core::{
     Action, ActivationChange, BuildAmount, Game, SaleAmount, TimeUpgrade,
@@ -16,7 +16,7 @@ impl BuildingTarget {
         }
     }
 
-    fn prices(self, game: &Game) -> Vec<Price> {
+    pub(super) fn prices(self, game: &Game) -> Vec<Price> {
         match self {
             Self::Bonfire(id) => game.building_prices(id),
             Self::Space(id) => game.space_building_prices(id),
@@ -33,11 +33,11 @@ impl BuildingTarget {
         }
     }
 
-    fn can_purchase(self, game: &Game) -> bool {
+    pub(super) fn purchase_check(self, game: &Game) -> Result<(), kitten_core::ActionError> {
         match self {
-            Self::Bonfire(id) => game.building_purchase_check(id).is_ok(),
-            Self::Space(id) => game.space_building_purchase_check(id).is_ok(),
-            Self::Time(id) => game.time_upgrade_purchase_check(id).is_ok(),
+            Self::Bonfire(id) => game.building_purchase_check(id),
+            Self::Space(id) => game.space_building_purchase_check(id),
+            Self::Time(id) => game.time_upgrade_purchase_check(id),
         }
     }
 
@@ -89,28 +89,42 @@ pub(super) fn show(
     commands: &mut Vec<Command>,
 ) {
     let count = target.count(game);
+    let summary = summary::building(game, target);
+    let details = if summary.is_some() {
+        std::borrow::Cow::Owned(format!("{details}\n\n{}", summary::BUILDING_SCOPE))
+    } else {
+        std::borrow::Cow::Borrowed(details)
+    };
     let emblem = match target {
         BuildingTarget::Bonfire(id) => icons::building(id, game.buildings[id].stage),
         BuildingTarget::Space(id) => icons::space(id),
         BuildingTarget::Time(id) => icons::time(id),
     };
-    header(ui, title, details, &count.to_string(), Some(emblem), |ui| {
-        if target.has_controls(game) {
-            ui.menu_button("⚙", |ui| {
-                let before = commands.len();
-                controls(ui, game, target, commands);
-                if commands.len() > before {
-                    ui.close();
-                }
-            })
-            .response
-            .on_hover_text("Building controls");
-        }
-    });
+    header(
+        ui,
+        title,
+        &details,
+        &count.to_string(),
+        Some(emblem),
+        |ui| {
+            if target.has_controls(game) {
+                super::controls(ui, "Building controls", |ui| {
+                    let before = commands.len();
+                    controls(ui, game, target, commands);
+                    if commands.len() > before {
+                        ui.close();
+                    }
+                });
+            }
+        },
+    );
     let Some(one) = target.purchase(BuildAmount::Count(1)) else {
+        if let Some(summary) = summary {
+            ui.weak(egui::RichText::new(summary).small());
+        }
         return;
     };
-    let ready = target.can_purchase(game);
+    let ready = target.purchase_check(game).is_ok();
     split_row(ui, 118.0, |left, right| {
         add(left, commands, "+1", ready, one);
         if let Some(all) = target.purchase(BuildAmount::All) {
@@ -124,9 +138,12 @@ pub(super) fn show(
         }
     });
     split_row(ui, 118.0, |left, right| {
-        costs(left, &target.prices(game));
+        costs(left, game, &target.prices(game));
         queue_buttons(right, game, target.queue_target(), commands);
     });
+    if let Some(summary) = summary {
+        ui.weak(egui::RichText::new(summary).small());
+    }
 }
 
 fn controls(ui: &mut egui::Ui, game: &Game, target: BuildingTarget, commands: &mut Vec<Command>) {
