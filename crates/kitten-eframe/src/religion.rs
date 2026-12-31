@@ -82,12 +82,12 @@ pub fn entries(game: &Game) -> Vec<Entry> {
         entries.push(Entry {
             title: transform.label().to_owned(),
             details: format!(
-                "Each: {} {} → {} {}\nCorruption: {:.8} / tick\nProgress: {:.4}%",
+                "Each: {} {} → {} {}\nCorruption: {:.8} /s\nProgress: {:.4}%",
                 number(price),
                 from.label(),
                 number(game.transform_yield(transform)),
                 to.label(),
-                game.corruption_rate(),
+                game.corruption_rate() * f64::from(kitten_core::TICKS_PER_SECOND),
                 game.religion.corruption_progress * 100.0
             ),
             kind: CardKind::Transform(transform),
@@ -101,8 +101,8 @@ pub fn entries(game: &Game) -> Vec<Entry> {
             title: "Refine tears".to_owned(),
             details: format!(
                 "Each: 10,000 tears → 1 sorrow\nSorrow: {} / {}",
-                number(game.amount(Resource::Sorrow)),
-                number(game.capacity(Resource::Sorrow).unwrap_or(0.0))
+                crate::formatting::number(game.amount(Resource::Sorrow)),
+                crate::formatting::number(game.capacity(Resource::Sorrow).unwrap_or(0.0))
             ),
             kind: CardKind::Tears,
         });

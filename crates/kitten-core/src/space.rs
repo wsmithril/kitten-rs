@@ -643,8 +643,16 @@ impl Game {
     }
 
     pub fn space_building_prices(&self, building: SpaceBuilding) -> Vec<Price> {
+        self.space_building_prices_at_count(building, self.item_count(building))
+    }
+
+    pub(crate) fn space_building_prices_at_count(
+        &self,
+        building: SpaceBuilding,
+        count: u32,
+    ) -> Vec<Price> {
         let ratio = building.definition().numbers.price_ratio.unwrap_or(1.15);
-        let count = f64::from(self.item_count(building));
+        let count = f64::from(count);
         building
             .definition()
             .prices

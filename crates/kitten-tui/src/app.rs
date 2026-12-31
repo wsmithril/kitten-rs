@@ -550,8 +550,8 @@ impl App {
                         .iter()
                         .map(|rate| {
                             format!(
-                                "{} {} / tick",
-                                number(rate.per_tick),
+                                "{} {} /s",
+                                number(rate.per_tick * f64::from(kitten_core::TICKS_PER_SECOND)),
                                 rate.resource.label().to_lowercase()
                             )
                         })

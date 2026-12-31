@@ -1,6 +1,7 @@
 pub mod achievements;
 mod actions;
 mod buildings;
+mod bulk;
 pub mod calendar;
 mod catalog;
 mod census;
@@ -27,6 +28,7 @@ mod progression;
 pub mod queue;
 pub mod religion;
 pub mod reset;
+mod resource_breakdown;
 mod resources;
 pub mod save;
 pub mod settings;
@@ -54,6 +56,10 @@ pub use prestige::{ResetBonus, ResetRewards};
 pub use progression::ResearchBehavior;
 pub use religion::{ReligionBehavior, ReligiousTransform, ReligiousUpgrade, TransformAmount};
 pub use reset::ResetMode;
+pub use resource_breakdown::{
+    ResourceRateBreakdown, ResourceRateLane, ResourceRateOperation, ResourceRateSource,
+    ResourceRateStep,
+};
 pub use resources::ResourceBehavior;
 pub use space::SpaceBuildingBehavior;
 pub use state::{Kitten, KittenId, Leadership};

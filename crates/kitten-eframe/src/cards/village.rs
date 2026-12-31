@@ -1,5 +1,6 @@
 use super::{Command, add, costs, header, split_row};
 use crate::{
+    formatting::number as resource_number,
     icons,
     model::{CardKind, Entry, number},
     summary,
@@ -25,23 +26,90 @@ pub(super) fn show(ui: &mut egui::Ui, game: &Game, entry: &Entry, commands: &mut
 fn job_card(ui: &mut egui::Ui, game: &Game, entry: &Entry, job: Job, commands: &mut Vec<Command>) {
     let workers = game.workers(job);
     let limit = game.job_limit(job);
-    header(
+    let font = egui::FontId::new(12.0, egui::FontFamily::Name("Strong".into()));
+    let numeric_width = ui
+        .painter()
+        .layout_no_wrap(workers.to_string(), font, ui.visuals().text_color())
+        .size()
+        .x;
+    let icons = worker_icon_count(workers);
+    let icon_step = if workers > 3 { 7.0 } else { 14.0 };
+    let icon_width = 12.0 + icons.saturating_sub(1) as f32 * icon_step;
+    let status_width = numeric_width + icon_width + 4.0;
+    let texture = icons::worker_texture(ui.ctx());
+    super::header_with_status(
         ui,
         &entry.title,
         &super::condition_details(game, 1, entry),
-        &format!("{workers} / {limit}"),
+        status_width,
         None,
         |_| {},
+        |ui| {
+            ui.spacing_mut().item_spacing.x = 2.0;
+            let response = ui.label(icons::strong(workers.to_string()).size(12.0));
+            response.widget_info(|| {
+                egui::WidgetInfo::labeled(
+                    egui::WidgetType::Label,
+                    ui.is_enabled(),
+                    format!("{workers} assigned {} workers", job.label()),
+                )
+            });
+            let (rect, _) =
+                ui.allocate_exact_size(egui::vec2(icon_width, 12.0), egui::Sense::hover());
+            for index in 0..icons {
+                let icon_rect = egui::Rect::from_min_size(
+                    rect.left_top() + egui::vec2(index as f32 * icon_step, 0.0),
+                    egui::vec2(12.0, 12.0),
+                );
+                egui::Image::new((texture.id(), egui::vec2(12.0, 12.0)))
+                    .tint(if workers == 0 {
+                        egui::Color32::WHITE.gamma_multiply(0.35)
+                    } else {
+                        egui::Color32::WHITE
+                    })
+                    .paint_at(ui, icon_rect);
+            }
+        },
     );
     ui.horizontal_wrapped(|ui| {
-        add(ui, commands, "-1", workers > 0, Action::Unassign(job));
-        add(
-            ui,
-            commands,
-            "+1",
-            game.free_kittens() > 0 && workers < limit,
-            Action::Assign(job),
-        );
+        let available = game.free_kittens().min(limit.saturating_sub(workers));
+        let palette = crate::theme::palette(ui);
+        for count in [1, 5] {
+            let response = ui.add_enabled(
+                game.job_unlocked(job) && available > 0,
+                egui::Button::new(
+                    egui::RichText::new(format!("+{count}")).color(palette.on_primary),
+                )
+                .fill(palette.primary)
+                .stroke(egui::Stroke::new(1.0_f32, palette.primary)),
+            );
+            worker_button_edges(ui, &response, true);
+            response.widget_info(|| {
+                egui::WidgetInfo::labeled(
+                    egui::WidgetType::Button,
+                    response.enabled(),
+                    format!("Assign up to {count} {} workers", job.label()),
+                )
+            });
+            if response.clicked() {
+                commands.push(Command::AssignWorkers { job, count });
+            }
+        }
+        ui.add_space(24.0);
+        for count in [1, 5] {
+            let response = ui.add_enabled(workers > 0, egui::Button::new(format!("-{count}")));
+            worker_button_edges(ui, &response, false);
+            response.widget_info(|| {
+                egui::WidgetInfo::labeled(
+                    egui::WidgetType::Button,
+                    response.enabled(),
+                    format!("Unassign up to {count} {} workers", job.label()),
+                )
+            });
+            if response.clicked() {
+                commands.push(Command::UnassignWorkers { job, count });
+            }
+        }
     });
     let production = job.resource_production(game);
     if production.is_empty() {
@@ -52,12 +120,32 @@ fn job_card(ui: &mut egui::Ui, game: &Game, entry: &Entry, job: Job, commands: &
             production
                 .iter()
                 .map(|rate| {
-                    format!("{} {} / tick", rate.resource.label(), number(rate.per_tick))
+                    format!(
+                        "{} {} /s",
+                        rate.resource.label(),
+                        resource_number(rate.per_tick * f64::from(kitten_core::TICKS_PER_SECOND))
+                    )
                 })
                 .collect::<Vec<_>>()
                 .join(", ")
         ));
     }
+}
+
+fn worker_icon_count(workers: usize) -> usize {
+    workers.clamp(1, 3)
+}
+
+fn worker_button_edges(ui: &egui::Ui, response: &egui::Response, primary: bool) {
+    if response.has_focus() {
+        ui.painter().rect_stroke(
+            response.rect.expand(2.0),
+            0,
+            egui::Stroke::new(2.0_f32, crate::theme::palette(ui).warning),
+            egui::StrokeKind::Outside,
+        );
+    }
+    crate::theme::button_edges(ui, response, primary);
 }
 
 fn craft_card(
@@ -75,7 +163,7 @@ fn craft_card(
             "{}\n\nCraft yield is per operation, before storage limits.",
             super::condition_details(game, 1, entry)
         ),
-        &number(game.amount(craft.resource())),
+        &resource_number(game.amount(craft.resource())),
         Some(icons::resource(craft.resource())),
         |_| {},
     );
@@ -91,13 +179,22 @@ fn craft_card(
             ("1%", CraftAmount::Small),
             ("5%", CraftAmount::Medium),
             ("10%", CraftAmount::Large),
-            ("All", CraftAmount::All),
+            ("", CraftAmount::All),
         ] {
+            let quantity = game.craft_quantity(craft, amount);
+            let label = if amount == CraftAmount::All {
+                number(quantity)
+            } else {
+                label.to_owned()
+            };
             add(
                 ui,
                 commands,
-                label,
-                game.craft_quantity(craft, amount) > 0.0,
+                &label,
+                quantity > 0.0
+                    && prices
+                        .iter()
+                        .all(|price| game.amount(price.resource) >= price.amount * quantity),
                 Action::CraftBatch { craft, amount },
             );
         }
@@ -213,12 +310,17 @@ fn hunt_card(ui: &mut egui::Ui, game: &Game, entry: &Entry, commands: &mut Vec<C
             ("x10", HuntAmount::Squads(10)),
             ("20%", HuntAmount::Fifth),
             ("50%", HuntAmount::Half),
-            ("All", HuntAmount::All),
+            ("", HuntAmount::All),
         ] {
+            let label = if matches!(amount, HuntAmount::All) {
+                number(game.hunt_squads(amount))
+            } else {
+                label.to_owned()
+            };
             add(
                 ui,
                 commands,
-                label,
+                &label,
                 game.hunt_squads(amount) >= 1.0,
                 Action::Hunt(amount),
             );
@@ -227,7 +329,7 @@ fn hunt_card(ui: &mut egui::Ui, game: &Game, entry: &Entry, commands: &mut Vec<C
     ui.label(format!(
         "{} {} / squad",
         Resource::Manpower.label(),
-        number(game.hunt_cost())
+        resource_number(game.hunt_cost())
     ));
 }
 
@@ -411,5 +513,130 @@ mod tests {
             click(&game, &hunt, "x10").as_slice(),
             [Command::Action(Action::Hunt(HuntAmount::Squads(10)))]
         ));
+        assert!(matches!(
+            click(&game, &hunt, &number(game.hunt_squads(HuntAmount::All))).as_slice(),
+            [Command::Action(Action::Hunt(HuntAmount::All))]
+        ));
+        assert!(matches!(
+            click(
+                &game,
+                &craft,
+                &number(game.craft_quantity(Craft::Beam, CraftAmount::All))
+            )
+            .as_slice(),
+            [Command::Action(Action::CraftBatch {
+                craft: Craft::Beam,
+                amount: CraftAmount::All
+            })]
+        ));
+    }
+
+    #[test]
+    fn worker_buttons_use_partial_batches_and_disable_unavailable_directions() {
+        let mut game = Game::default();
+        game.village.unlocked_jobs.insert(Job::Farmer);
+        for seed in 0..7 {
+            game.village.add_kitten(seed).unwrap();
+        }
+        let entry = Entry {
+            title: "Farmer".into(),
+            details: String::new(),
+            kind: CardKind::Job(Job::Farmer),
+        };
+        assert!(matches!(
+            click(&game, &entry, "+5").as_slice(),
+            [Command::AssignWorkers {
+                job: Job::Farmer,
+                count: 5
+            }]
+        ));
+        assert!(click(&game, &entry, "-5").is_empty());
+        for _ in 0..7 {
+            game.execute(Action::Assign(Job::Farmer), &mut || 0.5)
+                .unwrap();
+        }
+        assert!(click(&game, &entry, "+1").is_empty());
+        assert!(click(&game, &entry, "+5").is_empty());
+        assert!(matches!(
+            click(&game, &entry, "-5").as_slice(),
+            [Command::UnassignWorkers {
+                job: Job::Farmer,
+                count: 5
+            }]
+        ));
+        game.execute(Action::Unassign(Job::Farmer), &mut || 0.5)
+            .unwrap();
+        assert!(matches!(
+            click(&game, &entry, "+5").as_slice(),
+            [Command::AssignWorkers {
+                job: Job::Farmer,
+                count: 5
+            }]
+        ));
+    }
+
+    #[test]
+    fn worker_icons_are_bounded_and_use_the_bundled_kitten_image() {
+        for count in [0, 1, 3, 5, 10_000] {
+            assert_eq!(worker_icon_count(count), count.clamp(1, 3));
+        }
+        for count in [0, 1, 3, 7] {
+            let ctx = egui::Context::default();
+            icons::configure_fonts(&ctx);
+            crate::theme::configure(&ctx, crate::theme::Theme::default());
+            let mut game = Game::default();
+            game.village.unlocked_jobs.insert(Job::Farmer);
+            for seed in 0..count {
+                game.village.add_kitten(seed).unwrap();
+                game.execute(Action::Assign(Job::Farmer), &mut || 0.5)
+                    .unwrap();
+            }
+            let output = ctx.run(
+                egui::RawInput {
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        egui::vec2(250.0, 400.0),
+                    )),
+                    ..Default::default()
+                },
+                |ctx| {
+                    egui::CentralPanel::default().show(ctx, |ui| {
+                        let entry = Entry {
+                            title: "Farmer".into(),
+                            details: String::new(),
+                            kind: CardKind::Job(Job::Farmer),
+                        };
+                        show(ui, &game, &entry, &mut Vec::new());
+                    });
+                },
+            );
+            let texture = icons::worker_texture(&ctx);
+            assert!(texture.size()[0] > 0 && texture.size()[1] > 0);
+            let images = output
+                .shapes
+                .iter()
+                .filter_map(|shape| {
+                    if let egui::Shape::Rect(rect) = &shape.shape
+                        && rect.fill_texture_id() == texture.id()
+                    {
+                        Some(rect)
+                    } else {
+                        None
+                    }
+                })
+                .collect::<Vec<_>>();
+            assert_eq!(images.len(), worker_icon_count(count as usize));
+            assert!(
+                images
+                    .iter()
+                    .all(|image| image.rect.left() >= 8.0 && image.rect.right() <= 242.0)
+            );
+            assert!(images.iter().all(|image| if count == 0 {
+                image.fill.a() < 255
+            } else {
+                image.fill.a() == 255
+            }));
+            assert!(output.shapes.iter().any(|shape| matches!(&shape.shape, egui::Shape::Text(text) if text.galley.text() == count.to_string())));
+        }
     }
 }

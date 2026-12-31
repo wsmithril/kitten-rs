@@ -1,4 +1,4 @@
-use crate::{icons, model::number, theme};
+use crate::{formatting, icons, theme};
 use eframe::egui::{self, Button, RichText, ScrollArea, Ui};
 use kitten_core::{Game, Resource};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
@@ -67,7 +67,7 @@ impl ResourceHistory {
         }
     }
 
-    fn points(&self, resource: Resource, rect: egui::Rect) -> Vec<egui::Pos2> {
+    pub(crate) fn points(&self, resource: Resource, rect: egui::Rect) -> Vec<egui::Pos2> {
         let samples = &self.resources[resource as usize];
         let (Some(first), Some(last)) = (samples.front(), samples.back()) else {
             return Vec::new();
@@ -101,12 +101,8 @@ impl ResourceHistory {
     }
 }
 
-fn compact_number(amount: f64) -> String {
-    if amount.abs() >= 10_000.0 {
-        format!("{amount:.2e}")
-    } else {
-        number(amount)
-    }
+pub(crate) fn compact_number(amount: f64) -> String {
+    formatting::number(amount)
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -208,7 +204,7 @@ impl ResourcePreferences {
     }
 }
 
-fn discovered(game: &Game, resource: Resource) -> bool {
+pub(crate) fn discovered(game: &Game, resource: Resource) -> bool {
     let state = &game.resources[resource];
     resource == Resource::Catnip
         || state.unlocked
@@ -342,7 +338,7 @@ pub fn show(
                                 .wrap(),
                         );
                     });
-                    let rate = game.net_rate(resource) * f64::from(kitten_core::TICKS_PER_SECOND);
+                    let rate = formatting::resource_rate_per_second(game, resource);
                     let stock = format!(
                         "{}/{}",
                         compact_number(state.amount),
@@ -420,15 +416,39 @@ pub fn show(
                         ui.spacing_mut().item_spacing.x = 6.0;
                         let capacity_width = (ui.available_width() - 54.0).max(0.0);
                         ui.allocate_ui_with_layout(
-                            egui::vec2(capacity_width, 10.0),
-                            egui::Layout::top_down(egui::Align::Min),
+                            egui::vec2(capacity_width, 12.0),
+                            egui::Layout::left_to_right(egui::Align::Center),
                             |ui| {
                                 ui.set_min_width(capacity_width);
-                                ui.add_space(4.0);
+                                ui.spacing_mut().item_spacing.x = 4.0;
+                                if let Some(horizon) = formatting::resource_horizon(game, resource)
+                                {
+                                    let color = match horizon {
+                                        formatting::ResourceHorizon::Fill { .. } => {
+                                            palette.positive
+                                        }
+                                        formatting::ResourceHorizon::Empty { .. } => {
+                                            palette.negative
+                                        }
+                                        formatting::ResourceHorizon::Paused => palette.muted,
+                                    };
+                                    ui.label(RichText::new(horizon.label()).size(9.0).color(color));
+                                }
                                 if let Some(capacity) =
                                     state.capacity.filter(|capacity| *capacity > 0.0)
                                 {
-                                    theme::capacity_meter(ui, state.amount, capacity, emblem.color);
+                                    ui.allocate_ui_with_layout(
+                                        egui::vec2(ui.available_width(), 2.0),
+                                        egui::Layout::top_down(egui::Align::Min),
+                                        |ui| {
+                                            theme::capacity_meter(
+                                                ui,
+                                                state.amount,
+                                                capacity,
+                                                emblem.color,
+                                            )
+                                        },
+                                    );
                                 }
                             },
                         );
@@ -658,9 +678,7 @@ mod tests {
             );
             let rate_text = format!(
                 "−{}/s",
-                compact_number(
-                    (game.net_rate(resource) * f64::from(kitten_core::TICKS_PER_SECOND)).abs()
-                )
+                compact_number(formatting::resource_rate_per_second(&game, resource).abs())
             );
             let mut preferences = ResourcePreferences::default();
             preferences.favorites.toggle(resource);
@@ -708,6 +726,90 @@ mod tests {
             assert_eq!(numeric_rects.len(), 2);
             assert!(numeric_rects[0].right() + 4.0 <= numeric_rects[1].left());
             assert!((numeric_rects[0].top() - numeric_rects[1].top()).abs() < 0.1);
+        }
+    }
+
+    #[test]
+    fn capacity_horizons_keep_direction_colors_and_fit_beside_tracks_in_every_theme() {
+        for selected in theme::Theme::ALL {
+            for pixels_per_point in [1.0, 2.0] {
+                let ctx = egui::Context::default();
+                icons::configure_fonts(&ctx);
+                theme::configure(&ctx, selected);
+                ctx.set_pixels_per_point(pixels_per_point);
+                let _ = ctx.run(Default::default(), |_| {});
+                for (rate, paused) in [(10.0, false), (-10.0, false), (10.0, true)] {
+                    let mut game = Game {
+                        paused,
+                        ..Default::default()
+                    };
+                    game.resources[Resource::Science].amount = 50.0;
+                    game.resources[Resource::Science].capacity = Some(100.0);
+                    game.resources[Resource::Science].rate = rate;
+                    let horizon = formatting::resource_horizon(&game, Resource::Science)
+                        .expect("capped changing resource horizon");
+                    let palette = selected.palette();
+                    let color = match horizon {
+                        formatting::ResourceHorizon::Fill { .. } => palette.positive,
+                        formatting::ResourceHorizon::Empty { .. } => palette.negative,
+                        formatting::ResourceHorizon::Paused => palette.muted,
+                    };
+                    let label = horizon.label();
+                    let mut preferences = ResourcePreferences {
+                        query: "science".to_owned(),
+                        ..Default::default()
+                    };
+                    let output = ctx.run(
+                        egui::RawInput {
+                            screen_rect: Some(egui::Rect::from_min_size(
+                                egui::Pos2::ZERO,
+                                egui::vec2(230.0, 500.0),
+                            )),
+                            ..Default::default()
+                        },
+                        |ctx| {
+                            egui::CentralPanel::default().show(ctx, |ui| {
+                                show(
+                                    ui,
+                                    &game,
+                                    &mut preferences,
+                                    &ResourceHistory::default(),
+                                    &crate::feedback::ActionFeedback::default(),
+                                    false,
+                                );
+                            });
+                        },
+                    );
+                    let text = output
+                        .shapes
+                        .iter()
+                        .find_map(|shape| {
+                            if let egui::Shape::Text(text) = &shape.shape
+                                && text.galley.text() == label
+                            {
+                                Some(text)
+                            } else {
+                                None
+                            }
+                        })
+                        .expect("visible sidebar horizon");
+                    let rect = egui::Rect::from_min_size(text.pos, text.galley.size());
+                    assert!(
+                        rect.left() >= 7.5 && rect.right() < 168.0,
+                        "{selected:?}: {label} at {rect:?}"
+                    );
+                    assert_eq!(text.galley.job.sections[0].format.color, color);
+                    assert!(
+                        output.shapes.iter().any(|shape| {
+                            matches!(&shape.shape, egui::Shape::Rect(track)
+                            if track.rect.height() == 2.0
+                            && track.rect.left() >= rect.right() + 3.5
+                            && track.rect.right() < 168.0)
+                        }),
+                        "horizon leaves room for capacity track"
+                    );
+                }
+            }
         }
     }
 

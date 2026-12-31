@@ -315,6 +315,28 @@ impl Game {
         target: QueueTarget,
         amount: QueueAmount,
     ) -> Result<String, ActionError> {
+        let count = self.queue_request_count(target, amount)?;
+        if let Some(last) = self.queue.entries.back_mut()
+            && last.target.same_name(target)
+        {
+            last.count = NonZeroU64::new(last.count.get() + count.get()).unwrap();
+        } else {
+            self.queue.entries.push_back(QueueEntry { target, count });
+        }
+        Ok(format!("Queued {} x{count}.", target.label(self)))
+    }
+
+    /// Executable quantity for a queue request, including availability and duplicate gates.
+    pub fn queue_quantity(&self, target: QueueTarget, amount: QueueAmount) -> u64 {
+        self.queue_request_count(target, amount)
+            .map_or(0, NonZeroU64::get)
+    }
+
+    fn queue_request_count(
+        &self,
+        target: QueueTarget,
+        amount: QueueAmount,
+    ) -> Result<NonZeroU64, ActionError> {
         if target
             .source()
             .is_none_or(|source| !self.queue.sources.contains(source))
@@ -335,17 +357,16 @@ impl Game {
         let Some(count) = NonZeroU64::new(count) else {
             return Err(ActionError::QueueFull);
         };
-        if let Some(last) = self.queue.entries.back_mut()
-            && last.target.same_name(target)
+        if target.single_purchase()
+            && self
+                .queue
+                .entries
+                .back()
+                .is_some_and(|last| last.target.same_name(target))
         {
-            if target.single_purchase() {
-                return Err(ActionError::QueueDuplicate);
-            }
-            last.count = NonZeroU64::new(last.count.get() + count.get()).unwrap();
-        } else {
-            self.queue.entries.push_back(QueueEntry { target, count });
+            return Err(ActionError::QueueDuplicate);
         }
-        Ok(format!("Queued {} x{count}.", target.label(self)))
+        Ok(count)
     }
 
     pub(crate) fn remove_queued(

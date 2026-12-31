@@ -876,40 +876,85 @@ impl Game {
     }
 
     pub(crate) fn calculate_resource_rate(&self, resource: Resource) -> f64 {
-        let mut space_ratio = 1.0 + self.effect(Effect::SpaceRatio);
+        self.trace_resource_rate(resource, &mut |_| {}).0
+    }
+
+    pub(crate) fn trace_resource_rate(
+        &self,
+        resource: Resource,
+        trace: &mut impl FnMut(crate::ResourceRateStep),
+    ) -> (f64, f64, f64) {
+        use crate::{
+            ResourceRateLane as Lane, ResourceRateOperation as Operation,
+            ResourceRateSource as Source, ResourceRateStep,
+        };
+
+        macro_rules! start {
+            ($lane:ident, $source:expr, $value:expr) => {{
+                let value = $value;
+                trace(ResourceRateStep {
+                    lane: Lane::$lane,
+                    source: $source,
+                    operation: Operation::Set,
+                    input: value,
+                    before: 0.0,
+                    after: value,
+                });
+                value
+            }};
+        }
+        macro_rules! step {
+            ($lane:ident, $source:expr, $operation:ident, $target:ident, $assign:tt, $value:expr) => {{
+                let before = $target;
+                let input = $value;
+                $target $assign input;
+                trace(ResourceRateStep { lane: Lane::$lane, source: $source, operation: Operation::$operation, input, before, after: $target });
+            }};
+        }
+
+        let mut space_ratio = start!(
+            SpaceMultiplier,
+            Source::SpaceBonus,
+            1.0 + self.effect(Effect::SpaceRatio)
+        );
         if self.upgrade(Upgrade::SpaceManufacturing) && resource != Resource::Uranium {
-            space_ratio *= 1.0
+            step!(SpaceMultiplier, Source::SpaceManufacturing, Multiply, space_ratio, *=, 1.0
                 + f64::from(self.active(Building::Factory))
                     * Building::Factory
                         .effects(self)
                         .get(&Effect::CraftRatio)
                         .copied()
                         .unwrap_or(0.0)
-                    * 0.75;
+                    * 0.75);
         }
-        let mut rate = self.resource_effect(resource, ResourceEffect::PerTickBase)
-            + self.resource_effect(resource, ResourceEffect::PerTickBaseSpace) * space_ratio;
+        let mut rate = start!(
+            Production,
+            Source::BuildingBase,
+            self.resource_effect(resource, ResourceEffect::PerTickBase)
+        );
+        step!(Production, Source::SpaceBase, Add, rate, +=, self.resource_effect(resource, ResourceEffect::PerTickBaseSpace) * space_ratio);
         if resource == Resource::Catnip {
-            rate *= self.catnip_weather_modifier();
+            step!(Production, Source::Weather, Multiply, rate, *=, self.catnip_weather_modifier());
         }
-        let jobs = self.job_production(resource) * self.population_production_multiplier();
-        rate += jobs;
-        rate += jobs * self.resource_effect(resource, ResourceEffect::JobRatio);
+        let mut jobs = start!(JobOutput, Source::Jobs, self.job_production(resource));
+        step!(JobOutput, Source::PopulationScaling, Multiply, jobs, *=, self.population_production_multiplier());
+        step!(Production, Source::Jobs, Add, rate, +=, jobs);
+        step!(Production, Source::ResourceModifier(ResourceEffect::JobRatio), Add, rate, +=, jobs * self.resource_effect(resource, ResourceEffect::JobRatio));
         for suffix in [
             ResourceEffect::GlobalRatio,
             ResourceEffect::Ratio,
             ResourceEffect::RatioReligion,
             ResourceEffect::SuperRatio,
         ] {
-            rate *= 1.0 + self.resource_effect(resource, suffix);
+            step!(Production, Source::ResourceModifier(suffix), Multiply, rate, *=, 1.0 + self.resource_effect(resource, suffix));
         }
         if resource == Resource::Coal && self.active(Building::Steamworks) > 0 {
-            rate *= 1.0
+            step!(Production, Source::Steamworks, Multiply, rate, *=, 1.0
                 + Building::Steamworks
                     .effects(self)
                     .get(&Effect::CoalRatioGlobal)
                     .copied()
-                    .unwrap_or(0.0);
+                    .unwrap_or(0.0));
         }
         let paragon =
             if resource == Resource::Catnip && self.challenge_active(Challenge::WinterIsComing) {
@@ -917,17 +962,23 @@ impl Game {
             } else {
                 self.paragon_production_ratio()
             };
-        rate *= 1.0 + paragon;
-        let mut space_production = 1.0 + paragon * 0.05;
+        step!(Production, Source::Paragon, Multiply, rate, *=, 1.0 + paragon);
+        let mut space_production =
+            start!(AutomationMultiplier, Source::Paragon, 1.0 + paragon * 0.05);
         if resource == Resource::Catnip {
-            rate *= 1.0 + self.pollution.effects.catnip_ratio;
+            step!(Production, Source::Pollution, Multiply, rate, *=, 1.0 + self.pollution.effects.catnip_ratio);
         }
-        rate += self.resource_effect(resource, ResourceEffect::PerTickAutoprod)
-            * space_production
-            * (1.0
-                + self.leader().map_or(0.0, |leader| {
-                    f64::from(leader.rank) * self.effect(Effect::RankLeaderBonusConversion)
-                }));
+        let mut automated = start!(
+            BuildingAutomation,
+            Source::BuildingAutomation,
+            self.resource_effect(resource, ResourceEffect::PerTickAutoprod)
+        );
+        step!(BuildingAutomation, Source::Paragon, Multiply, automated, *=, space_production);
+        step!(BuildingAutomation, Source::Leader, Multiply, automated, *=, 1.0
+        + self.leader().map_or(0.0, |leader| {
+            f64::from(leader.rank) * self.effect(Effect::RankLeaderBonusConversion)
+        }));
+        step!(Production, Source::BuildingAutomation, Add, rate, +=, automated);
         if !resource.definition().flags.transient
             && resource != Resource::Catnip
             && self.active(Building::Magneto) > 0
@@ -938,56 +989,76 @@ impl Game {
                 1.0
             };
             if resource != Resource::Oil {
-                rate *= 1.0 + self.effect(Effect::MagnetoRatio) * boost;
+                step!(Production, Source::Magnetos, Multiply, rate, *=, 1.0 + self.effect(Effect::MagnetoRatio) * boost);
             }
-            space_production += space_production * self.effect(Effect::MagnetoRatio) * boost;
+            step!(AutomationMultiplier, Source::Magnetos, Add, space_production, +=, space_production * self.effect(Effect::MagnetoRatio) * boost);
         }
         if !resource.definition().flags.transient
             && !matches!(resource, Resource::Catnip | Resource::Uranium)
         {
-            rate *= 1.0 + self.effect(Effect::ProductionRatio);
-            space_production += space_production * self.effect(Effect::ProductionRatio);
+            step!(Production, Source::Reactors, Multiply, rate, *=, 1.0 + self.effect(Effect::ProductionRatio));
+            step!(AutomationMultiplier, Source::Reactors, Add, space_production, +=, space_production * self.effect(Effect::ProductionRatio));
         }
-        rate *= 1.0
-            + self.solar_revolution_ratio()
-                * (1.0
-                    + if matches!(resource, Resource::Wood | Resource::Catnip) {
-                        self.pollution.effects.solar_revolution_ratio
-                    } else {
-                        0.0
-                    });
+        step!(Production, Source::SolarRevolution, Multiply, rate, *=, 1.0
+        + self.solar_revolution_ratio()
+            * (1.0
+                + if matches!(resource, Resource::Wood | Resource::Catnip) {
+                    self.pollution.effects.solar_revolution_ratio
+                } else {
+                    0.0
+                }));
         if resource != Resource::Coal {
-            rate *= 1.0 + self.cosmic_radiation.bonus();
+            step!(Production, Source::CosmicRadiation, Multiply, rate, *=, 1.0 + self.cosmic_radiation.bonus());
         }
-        rate += self.resource_effect(resource, ResourceEffect::PerTickProd);
-        space_production *= 1.0 + self.solar_revolution_ratio();
-        rate += self.resource_effect(resource, ResourceEffect::PerTickAutoprodSpace)
-            * space_ratio
-            * (1.0 + (space_production - 1.0) * self.effect(Effect::ProdTransferBonus));
-        rate += self.resource_effect(resource, ResourceEffect::PerTickSpace) * space_ratio;
-        rate = self.cycle_festival_production(resource, rate);
-        rate += self.resource_effect(resource, ResourceEffect::PerTick)
-            * (1.0 + self.resource_effect(resource, ResourceEffect::PerTickRatio));
-        rate *= 1.0 + self.amount(Resource::Sorrow) * self.effect(Effect::BlsProductionBonus);
-        rate *= 1.0 + self.effect(Effect::PyramidGlobalProductionRatio);
+        step!(Production, Source::DirectBuildingProduction, Add, rate, +=, self.resource_effect(resource, ResourceEffect::PerTickProd));
+        step!(AutomationMultiplier, Source::SolarRevolution, Multiply, space_production, *=, 1.0 + self.solar_revolution_ratio());
+        let mut automated_space = start!(
+            SpaceAutomation,
+            Source::SpaceAutomation,
+            self.resource_effect(resource, ResourceEffect::PerTickAutoprodSpace)
+        );
+        step!(SpaceAutomation, Source::SpaceBonus, Multiply, automated_space, *=, space_ratio);
+        step!(SpaceAutomation, Source::ProductionTransfer, Multiply, automated_space, *=, 1.0 + (space_production - 1.0) * self.effect(Effect::ProdTransferBonus));
+        step!(Production, Source::SpaceAutomation, Add, rate, +=, automated_space);
+        let mut space = start!(
+            SpaceProduction,
+            Source::SpaceProduction,
+            self.resource_effect(resource, ResourceEffect::PerTickSpace)
+        );
+        step!(SpaceProduction, Source::SpaceBonus, Multiply, space, *=, space_ratio);
+        step!(Production, Source::SpaceProduction, Add, rate, +=, space);
+        step!(Production, Source::CycleFestival, Transform, rate, =, self.cycle_festival_production(resource, rate));
+        let mut direct = start!(
+            DirectProduction,
+            Source::DirectResourceFlow,
+            self.resource_effect(resource, ResourceEffect::PerTick)
+        );
+        step!(DirectProduction, Source::ResourceModifier(ResourceEffect::PerTickRatio), Multiply, direct, *=, 1.0 + self.resource_effect(resource, ResourceEffect::PerTickRatio));
+        step!(Production, Source::DirectResourceFlow, Add, rate, +=, direct);
+        step!(Production, Source::Sorrow, Multiply, rate, *=, 1.0 + self.amount(Resource::Sorrow) * self.effect(Effect::BlsProductionBonus));
+        step!(Production, Source::GlobalPyramids, Multiply, rate, *=, 1.0 + self.effect(Effect::PyramidGlobalProductionRatio));
         if resource == Resource::Faith {
-            rate *= 1.0 + self.effect(Effect::PyramidFaithRatio);
+            step!(Production, Source::FaithPyramids, Multiply, rate, *=, 1.0 + self.effect(Effect::PyramidFaithRatio));
         }
-        rate *= 1.0 + self.resource_effect(resource, ResourceEffect::PolicyRatio);
-        let mut consumption = match resource {
-            Resource::Catnip => -0.85,
-            Resource::Furs => -0.01,
-            Resource::Ivory => -0.007,
-            Resource::Spice => -0.001,
-            _ => 0.0,
-        } * self.village.kittens.len() as f64;
+        step!(Production, Source::ResourceModifier(ResourceEffect::PolicyRatio), Multiply, rate, *=, 1.0 + self.resource_effect(resource, ResourceEffect::PolicyRatio));
+        let mut consumption = start!(
+            Consumption,
+            Source::Kittens,
+            match resource {
+                Resource::Catnip => -0.85,
+                Resource::Furs => -0.01,
+                Resource::Ivory => -0.007,
+                Resource::Spice => -0.001,
+                _ => 0.0,
+            } * self.village.kittens.len() as f64
+        );
         if matches!(resource, Resource::Furs | Resource::Ivory | Resource::Spice) {
-            consumption *= 1.0 + self.effect(Effect::LuxuryDemandRatio);
+            step!(Consumption, Source::LuxuryDemand, Multiply, consumption, *=, 1.0 + self.effect(Effect::LuxuryDemandRatio));
             if self.calendar.festival_days > 0 {
-                consumption *= 1.0 + self.effect(Effect::FestivalLuxuryConsumptionRatio);
+                step!(Consumption, Source::FestivalDemand, Multiply, consumption, *=, 1.0 + self.effect(Effect::FestivalLuxuryConsumptionRatio));
             }
         }
-        consumption *= 1.0 + self.resource_effect(resource, ResourceEffect::DemandRatio);
+        step!(Consumption, Source::ResourceModifier(ResourceEffect::DemandRatio), Multiply, consumption, *=, 1.0 + self.resource_effect(resource, ResourceEffect::DemandRatio));
         if resource == Resource::Catnip
             && !self.village.kittens.is_empty()
             && self.happiness() > 1.0
@@ -1000,13 +1071,14 @@ impl Game {
             } else {
                 1.0 - self.free_kittens() as f64 / self.village.kittens.len() as f64
             };
-            consumption += consumption
+            step!(Consumption, Source::HappinessDemand, Add, consumption, +=, consumption
                 * extra
                 * (1.0 + self.effect(Effect::CatnipDemandWorkerRatioGlobal))
-                * workers;
+                * workers);
         }
+        let production = rate;
         rate += consumption;
-        rate
+        (rate, production, consumption)
     }
 }
 

@@ -75,6 +75,22 @@ pub fn strong(text: impl Into<String>) -> RichText {
     RichText::new(text).family(eframe::egui::FontFamily::Name("Strong".into()))
 }
 
+pub fn worker_texture(ctx: &eframe::egui::Context) -> eframe::egui::TextureHandle {
+    let id = eframe::egui::Id::new("worker-kitten-texture");
+    if let Some(texture) = ctx.data(|data| data.get_temp::<eframe::egui::TextureHandle>(id)) {
+        return texture;
+    }
+    let icon = eframe::icon_data::from_png_bytes(include_bytes!("../assets/app-icon.png"))
+        .expect("Embedded kitten icon is valid PNG");
+    let image = eframe::egui::ColorImage::from_rgba_unmultiplied(
+        [icon.width as usize, icon.height as usize],
+        &icon.rgba,
+    );
+    let texture = ctx.load_texture("Worker kitten", image, eframe::egui::TextureOptions::LINEAR);
+    ctx.data_mut(|data| data.insert_temp(id, texture.clone()));
+    texture
+}
+
 #[derive(Clone, Copy)]
 pub struct Emblem {
     pub glyph: &'static str,
@@ -276,6 +292,15 @@ pub fn time(id: kitten_core::time::TimeUpgrade) -> Emblem {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn worker_kittens_share_the_embedded_icon_texture() {
+        let ctx = eframe::egui::Context::default();
+        let first = worker_texture(&ctx);
+        let second = worker_texture(&ctx);
+        assert_eq!(first.id(), second.id());
+        assert!(first.size().into_iter().all(|dimension| dimension > 0));
+    }
+
     #[test]
     fn every_resource_and_building_has_an_icon_and_readable_dark_theme_color() {
         let ctx = eframe::egui::Context::default();

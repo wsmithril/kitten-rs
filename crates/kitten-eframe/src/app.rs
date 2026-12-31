@@ -33,6 +33,8 @@ enum Command {
     ImportWeb,
     ExportWeb,
     Action(Action),
+    AssignWorkers { job: kitten_core::Job, count: u8 },
+    UnassignWorkers { job: kitten_core::Job, count: u8 },
     Reset(ResetMode),
     Save,
     Quit,
@@ -268,6 +270,29 @@ impl App {
             return;
         }
         match command {
+            Command::AssignWorkers { job, count } => {
+                let available = self.game.free_kittens().min(
+                    self.game
+                        .job_limit(job)
+                        .saturating_sub(self.game.workers(job)),
+                );
+                for _ in 0..usize::from(count.min(5)).min(available) {
+                    let before = self.game.workers(job);
+                    self.execute_core_action(Action::Assign(job));
+                    if self.game.workers(job) == before {
+                        break;
+                    }
+                }
+            }
+            Command::UnassignWorkers { job, count } => {
+                for _ in 0..usize::from(count.min(5)).min(self.game.workers(job)) {
+                    let before = self.game.workers(job);
+                    self.execute_core_action(Action::Unassign(job));
+                    if self.game.workers(job) == before {
+                        break;
+                    }
+                }
+            }
             Command::SetTheme(selected) => {
                 self.preferences.theme = selected;
                 theme::configure(ctx, selected);
@@ -328,7 +353,7 @@ impl App {
                         title: "Burn paragon",
                         text: format!(
                             "Burn all {} Paragon? All points become Burned Paragon.",
-                            number(self.game.amount(Resource::Paragon))
+                            crate::formatting::number(self.game.amount(Resource::Paragon))
                         ),
                     });
                 } else {
@@ -939,6 +964,7 @@ impl App {
                             .id_salt(("content", index, page.name()))
                             .auto_shrink([false, false])
                             .show(ui, |ui| {
+                                crate::page_resources::show(ui, &self.game, page, index, &self.resource_history);
                                 if matching == 0 {
                                     ui.weak(if filter.is_empty() { "No items available on this tab yet." } else { "No matching items. Clear the filter to show all items." });
                                 }
@@ -1045,11 +1071,11 @@ impl App {
                 match step {
                     BurnStep::First => format!(
                         "Burn all {} Paragon? All points become Burned Paragon.",
-                        number(self.game.amount(Resource::Paragon))
+                        crate::formatting::number(self.game.amount(Resource::Paragon))
                     ),
                     BurnStep::Verify => format!(
                         "Confirm burning all {} Paragon?",
-                        number(self.game.amount(Resource::Paragon))
+                        crate::formatting::number(self.game.amount(Resource::Paragon))
                     ),
                     BurnStep::LeaveIronWill => "Confirm this burn and leave Iron Will?".to_owned(),
                 },
@@ -1487,6 +1513,102 @@ mod tests {
             0.0
         );
         assert!(!app.store.path().exists());
+    }
+
+    #[test]
+    fn worker_batches_follow_native_assignments_and_available_counts() {
+        use kitten_core::Job;
+        let directory = tempfile::tempdir().unwrap();
+        let ctx = egui::Context::default();
+        let mut app = app(&ctx, &directory.path().join("game.json"));
+        app.game.buildings[Building::Hut].count = 4;
+        app.game.buildings[Building::Hut].active = 4;
+        for seed in 0..7 {
+            app.game.village.add_kitten(seed).unwrap();
+        }
+        app.game.execute(Action::Gather, &mut || 0.5).unwrap();
+        let mut expected = app.game.clone();
+        for _ in 0..5 {
+            expected
+                .execute(Action::Assign(Job::Woodcutter), &mut || 0.5)
+                .unwrap();
+        }
+        app.request(
+            Command::AssignWorkers {
+                job: Job::Woodcutter,
+                count: 5,
+            },
+            &ctx,
+        );
+        assert_eq!(app.game, expected);
+        assert_eq!(app.game.workers(Job::Woodcutter), 5);
+        app.request(
+            Command::AssignWorkers {
+                job: Job::Woodcutter,
+                count: 5,
+            },
+            &ctx,
+        );
+        assert_eq!(app.game.workers(Job::Woodcutter), 7);
+        app.request(
+            Command::UnassignWorkers {
+                job: Job::Woodcutter,
+                count: 5,
+            },
+            &ctx,
+        );
+        assert_eq!(app.game.workers(Job::Woodcutter), 2);
+        app.request(
+            Command::UnassignWorkers {
+                job: Job::Woodcutter,
+                count: 5,
+            },
+            &ctx,
+        );
+        assert_eq!(app.game.workers(Job::Woodcutter), 0);
+        assert!(app.error.is_none(), "{:?}", app.error);
+        assert!(!app.store.path().exists());
+    }
+
+    #[test]
+    fn tab_resource_overview_precedes_cards_and_survives_column_filtering() {
+        let directory = tempfile::tempdir().unwrap();
+        let ctx = egui::Context::default();
+        let mut app = app(&ctx, &directory.path().join("game.json"));
+        app.next_tick = Instant::now() + Duration::from_secs(60);
+        app.game.buildings[Building::Library].count = 1;
+        app.game.resources[Resource::Science].unlocked = true;
+        app.game.resources[Resource::Science].amount = 120.0;
+        app.game.resources[Resource::Science].capacity = Some(200.0);
+        app.preferences.main = Some(Page::Science);
+        app.last_pages[0] = Some(Page::Science);
+        app.preferences.filters[0] = "no-match".to_owned();
+        let before = app.game.clone();
+        let text_position = |output: &egui::FullOutput, matches: &dyn Fn(&str) -> bool| {
+            output
+                .shapes
+                .iter()
+                .find_map(|shape| {
+                    if let egui::epaint::Shape::Text(text) = &shape.shape
+                        && text.pos.x < 730.0
+                        && matches(&text.galley.job.text)
+                    {
+                        return Some(text.pos);
+                    }
+                    None
+                })
+                .unwrap()
+        };
+        let output = frame(&ctx, &mut app, 960.0, Vec::new());
+        let resource_y = text_position(&output, &|text| text.ends_with(" science")).y;
+        let empty_y = text_position(&output, &|text| text.starts_with("No matching items")).y;
+        assert!(resource_y < empty_y);
+        app.preferences.filters[0].clear();
+        let output = frame(&ctx, &mut app, 960.0, Vec::new());
+        let resource_y = text_position(&output, &|text| text.ends_with(" science")).y;
+        let card_y = text_position(&output, &|text| text == "Calendar").y;
+        assert!(resource_y < card_y);
+        assert_eq!(app.game, before);
     }
 
     #[test]

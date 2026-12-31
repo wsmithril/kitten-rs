@@ -11,7 +11,7 @@ pub fn entries(game: &Game) -> Vec<Entry> {
             title: "Buy blackcoin".to_owned(),
             details: format!(
                 "Spend all {} relics at the current Blackcoin price.\nPrice: {price} relics per coin",
-                number(game.amount(Resource::Relic))
+                crate::formatting::number(game.amount(Resource::Relic))
             ),
             kind: CardKind::Action {
                 action: Action::BuyBlackcoin,
@@ -26,7 +26,7 @@ pub fn entries(game: &Game) -> Vec<Entry> {
             title: "Sell blackcoin".to_owned(),
             details: format!(
                 "Sell all {} blackcoins at the current price.\nPrice: {price} relics per coin",
-                number(game.amount(Resource::Blackcoin))
+                crate::formatting::number(game.amount(Resource::Blackcoin))
             ),
             kind: CardKind::Action {
                 action: Action::SellBlackcoin,
@@ -65,13 +65,16 @@ pub fn crash_confirmation(game: &Game) -> String {
     let mut text = if game.amount(Resource::Blackcoin) > 0.0 {
         format!(
             "You currently have {} blackcoins. Crashing the market will significantly affect their value.",
-            number(game.amount(Resource::Blackcoin))
+            crate::formatting::number(game.amount(Resource::Blackcoin))
         )
     } else {
         "This will significantly affect the value of blackcoins.".to_owned()
     };
     let cost = game.blackcoin_crash_price();
-    text.push_str(&format!("\n\nCost: {} Time Crystals", number(cost)));
+    text.push_str(&format!(
+        "\n\nCost: {} Time Crystals",
+        crate::formatting::number(cost)
+    ));
     if cost >= 0.01 * game.amount(Resource::TimeCrystal) {
         text.push_str(
             "\nThis operation will consume a significant fraction of your Time Crystals.",

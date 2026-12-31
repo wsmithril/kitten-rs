@@ -322,8 +322,8 @@ impl ViewModel<'_> {
                         .iter()
                         .map(|rate| {
                             format!(
-                                "{} {} / tick",
-                                number(rate.per_tick),
+                                "{} {} /s",
+                                number(rate.per_tick * f64::from(kitten_core::TICKS_PER_SECOND)),
                                 rate.resource.label().to_lowercase()
                             )
                         })
@@ -336,7 +336,7 @@ impl ViewModel<'_> {
                     };
                     entries.push(Entry {
                         title: job.label().to_owned(),
-                        details: format!("{}\n\nWorkers: {} / {}\nBase: {}\n\nSkill and happiness affect production.\nFree kittens: {}", job.label(), self.game.workers(job), self.game.job_limit(job), production, self.game.free_kittens()),
+                        details: format!("{}\n\nWorkers: {}\nBase: {}\n\nSkill and happiness affect production.\nFree kittens: {}", job.label(), self.game.workers(job), production, self.game.free_kittens()),
                         kind: CardKind::Job(job),
                     });
                 }
@@ -485,7 +485,7 @@ impl ViewModel<'_> {
                         title: "Burn paragon".to_owned(),
                         details: format!(
                             "Convert all {} Paragon into Burned Paragon.",
-                            number(self.game.amount(Resource::Paragon))
+                            crate::formatting::number(self.game.amount(Resource::Paragon))
                         ),
                         kind: CardKind::Action {
                             action: Action::BurnParagon,
@@ -599,7 +599,7 @@ pub fn prices_text(prices: &[Price]) -> String {
         .map(|price| {
             format!(
                 "{} {}",
-                number(price.amount),
+                crate::formatting::number(price.amount),
                 price.resource.label().to_lowercase()
             )
         })
@@ -622,6 +622,45 @@ mod tests {
             known_statistics: known,
         }
         .entries(page)
+    }
+
+    #[test]
+    fn job_and_corruption_details_convert_native_rates_to_per_second() {
+        let mut game = Game::default();
+        game.village.unlocked_jobs.insert(Job::Woodcutter);
+        let known = std::array::from_fn(|_| Cell::default());
+        let rows = cards(&game, Page::Village, &known);
+        let woodcutter = rows
+            .iter()
+            .find(|entry| matches!(entry.kind, CardKind::Job(Job::Woodcutter)))
+            .unwrap();
+        assert!(
+            woodcutter.details.contains("Base: 0.09 wood /s"),
+            "{}",
+            woodcutter.details
+        );
+
+        game.religion.visible = true;
+        game.buildings[Building::Ziggurat].count = 1;
+        game.buildings[Building::Ziggurat].active = 1;
+        game.resources[Resource::Alicorn].amount = 1.0;
+        game.effects
+            .insert(kitten_core::content::Effect::CorruptionRatio, 0.002);
+        let rows = cards(&game, Page::Religion, &known);
+        let sacrifice = rows
+            .iter()
+            .find(|entry| {
+                matches!(
+                    entry.kind,
+                    CardKind::Transform(kitten_core::ReligiousTransform::Unicorns)
+                )
+            })
+            .unwrap();
+        assert!(
+            sacrifice.details.contains("Corruption: 0.01000000 /s"),
+            "{}",
+            sacrifice.details
+        );
     }
 
     #[test]

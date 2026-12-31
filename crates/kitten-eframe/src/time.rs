@@ -13,9 +13,9 @@ pub fn entries(game: &Game, batch: u32) -> Vec<Entry> {
         title: "Time acceleration".to_owned(),
         details: format!(
             "Temporal flux: {} / {}\nTime acceleration spends Temporal Flux while the game runs.",
-            number(game.amount(Resource::TemporalFlux)),
+            crate::formatting::number(game.amount(Resource::TemporalFlux)),
             game.capacity(Resource::TemporalFlux)
-                .map_or_else(|| "∞".to_owned(), number)
+                .map_or_else(|| "∞".to_owned(), crate::formatting::number)
         ),
         kind: CardKind::Action {
             action: Action::ToggleTimeAcceleration,
@@ -134,9 +134,9 @@ pub fn entries(game: &Game, batch: u32) -> Vec<Entry> {
 pub fn header(game: &Game) -> String {
     format!(
         "Temporal Flux: {} / {}\nHeat: {} / {} | Furnace: {}",
-        number(game.amount(Resource::TemporalFlux)),
+        crate::formatting::number(game.amount(Resource::TemporalFlux)),
         game.capacity(Resource::TemporalFlux)
-            .map_or_else(|| "∞".to_owned(), number),
+            .map_or_else(|| "∞".to_owned(), crate::formatting::number),
         number(game.time.heat),
         number(game.effect(Effect::HeatMax)),
         number(game.items.chronoforge[C::BlastFurnace as usize].heat),

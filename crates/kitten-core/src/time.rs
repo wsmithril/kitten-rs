@@ -720,6 +720,14 @@ impl Game {
     }
 
     pub fn time_upgrade_prices(&self, upgrade: TimeUpgrade) -> Vec<Price> {
+        self.time_upgrade_prices_at_count(upgrade, self.item_count(upgrade.purchase()))
+    }
+
+    pub(crate) fn time_upgrade_prices_at_count(
+        &self,
+        upgrade: TimeUpgrade,
+        count: i64,
+    ) -> Vec<Price> {
         let item = upgrade.purchase();
         let row = item.definition();
         let ratio = match upgrade {
@@ -732,7 +740,7 @@ impl Game {
             .map(|price| Price {
                 resource: price.resource,
                 amount: price.amount
-                    * ratio.powf(self.item_count(item) as f64)
+                    * ratio.powf(count as f64)
                     * (1.0
                         - limited_dr(
                             self.resource_effect(price.resource, ResourceEffect::CostReduction),

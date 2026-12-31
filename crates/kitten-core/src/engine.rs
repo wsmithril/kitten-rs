@@ -315,19 +315,15 @@ impl Game {
             return 0.0;
         }
         let previous = self.amount(resource);
-        let limit = self
-            .capacity(resource)
-            .map_or(f64::MAX, |maximum| maximum.max(previous));
-        let mut value = (previous + delta).min(f64::MAX).min(limit);
-        if resource == Resource::Void {
-            value = value.floor();
-        }
-        if value < 1e-10 {
-            value = 0.0;
-        }
-        if resource == Resource::Karma {
-            self.karma_kittens = (2.5 * value * (value + 1.0)).round();
-            value = crate::math::unlimited_dr(self.karma_kittens, 5.0);
+        let adjustment = crate::resources::adjust_resource_balance(
+            resource,
+            previous,
+            self.capacity(resource),
+            delta,
+        );
+        let value = adjustment.amount;
+        if let Some(kittens) = adjustment.karma_kittens {
+            self.karma_kittens = kittens;
         }
         self.resources[resource].amount = value;
         if value == previous + delta {

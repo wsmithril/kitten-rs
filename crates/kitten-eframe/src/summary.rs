@@ -11,7 +11,7 @@ pub const BUILDING_SCOPE: &str = "Base summary: the current contribution from th
 enum Unit {
     Amount,
     Percent,
-    PerTick,
+    PerSecond,
 }
 
 struct Focus {
@@ -74,7 +74,7 @@ const FOCUS: &[Focus] = &[
     Focus {
         effect: Effect::HeatPerTick,
         label: "heat transfer",
-        unit: Unit::PerTick,
+        unit: Unit::PerSecond,
     },
     Focus {
         effect: Effect::TimeImpedance,
@@ -139,7 +139,7 @@ fn select(effects: &Effects, contribution: impl Fn(Effect) -> f64) -> Option<Str
     for resource in Resource::ALL {
         for (kind, unit, suffix) in [
             (ResourceEffect::Max, Unit::Amount, " storage"),
-            (ResourceEffect::PerTickBase, Unit::PerTick, ""),
+            (ResourceEffect::PerTickBase, Unit::PerSecond, ""),
         ] {
             if let Some(effect) = resource.effect(kind)
                 && let Some(unit_value) = effects.get(&effect)
@@ -162,14 +162,22 @@ fn format_effect(label: &str, value: f64, unit: Unit) -> String {
     let (value, suffix) = match unit {
         Unit::Amount => (value, ""),
         Unit::Percent => (value * 100.0, "%"),
-        Unit::PerTick => (value, "/tick"),
+        Unit::PerSecond => (value * f64::from(kitten_core::TICKS_PER_SECOND), "/s"),
     };
     let sign = if value < 0.0 { "−" } else { "+" };
-    format!("Base {label} {sign}{}{suffix}", number(value.abs()))
+    let value = if matches!(unit, Unit::Percent) {
+        number(value.abs())
+    } else {
+        crate::formatting::number(value.abs())
+    };
+    format!("Base {label} {sign}{value}{suffix}")
 }
 
 pub fn craft(game: &Game, craft: Craft) -> String {
-    format!("Yield / craft: {}", number(1.0 + game.craft_ratio(craft)))
+    format!(
+        "Yield / craft: {}",
+        crate::formatting::number(1.0 + game.craft_ratio(craft))
+    )
 }
 
 #[cfg(test)]
@@ -188,8 +196,19 @@ mod tests {
         game.buildings[Building::Barn].active = 0;
         let before = game.clone();
         let summary = building(&game, BuildingTarget::Bonfire(Building::Barn)).unwrap();
-        assert_eq!(summary, "Base catnip storage +15000");
+        assert_eq!(summary, "Base catnip storage +15.00K");
         assert_eq!(game, before);
+
+        game.buildings[Building::Field].count = 4;
+        game.buildings[Building::Field].active = 2;
+        assert_eq!(
+            building(&game, BuildingTarget::Bonfire(Building::Field)).unwrap(),
+            "Base catnip +1.25/s"
+        );
+        assert_eq!(
+            format_effect("heat transfer", 0.02, Unit::PerSecond),
+            "Base heat transfer +0.10/s"
+        );
 
         game.buildings[Building::Pasture].count = 4;
         game.buildings[Building::Pasture].active = 2;
@@ -229,17 +248,17 @@ mod tests {
         space.recalculate(&mut game);
         assert_eq!(
             building(&game, BuildingTarget::Space(space)).unwrap(),
-            "Base energy +30"
+            "Base energy +30.00"
         );
 
         let time = ChronoforgeUpgrade::TemporalBattery;
         game.items.chronoforge[time as usize].count = 4;
         game.items.chronoforge[time as usize].active = 2;
         let target = BuildingTarget::Time(TimeUpgrade::Chronoforge(time));
-        assert_eq!(building(&game, target).unwrap(), "Base flux storage +0");
+        assert_eq!(building(&game, target).unwrap(), "Base flux storage +0.00");
         game.items.upgrades.researched.insert(Upgrade::Chronoforge);
         let before = game.clone();
-        assert_eq!(building(&game, target).unwrap(), "Base flux storage +1500");
+        assert_eq!(building(&game, target).unwrap(), "Base flux storage +1.50K");
         assert_eq!(game, before);
     }
 

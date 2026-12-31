@@ -1,12 +1,14 @@
 mod app;
 mod challenges;
 mod feedback;
+mod formatting;
 mod icons;
 mod layout;
 mod loadouts;
 mod local_date;
 mod market;
 mod model;
+mod page_resources;
 mod preview;
 mod religion;
 mod resource_panel;

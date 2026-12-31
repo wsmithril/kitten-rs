@@ -194,6 +194,15 @@ impl Game {
         building: Building,
         temporary: bool,
     ) -> Vec<Price> {
+        self.building_prices_at_count(building, temporary, self.count(building))
+    }
+
+    pub(crate) fn building_prices_at_count(
+        &self,
+        building: Building,
+        temporary: bool,
+        count: u32,
+    ) -> Vec<Price> {
         let row = building.definition();
         let stage = self.buildings[building].stage.index();
         let base_ratio = row.price_ratio(stage);
@@ -204,8 +213,8 @@ impl Game {
                     + self.effect(Effect::MapPriceReduction),
                 base_ratio - 1.0,
             );
-        let exponent = f64::from(self.count(building))
-            + self.building_modifier(building, BuildingEffect::FakeBought);
+        let exponent =
+            f64::from(count) + self.building_modifier(building, BuildingEffect::FakeBought);
         let discount = 1.0
             - limited_dr(
                 self.building_modifier(building, BuildingEffect::CostReduction),
@@ -222,7 +231,7 @@ impl Game {
                         && stage == BuildingStage::Upgraded.index()
                         && price.resource == Resource::Starchart
                     {
-                        1.35_f64.powf(f64::from(self.count(building)))
+                        1.35_f64.powf(f64::from(count))
                     } else {
                         1.0
                     }
@@ -235,7 +244,7 @@ impl Game {
             })
             .collect();
         if building == Building::Calciner
-            && self.count(building) == 0
+            && count == 0
             && self.challenge_active(crate::content::Challenge::BlackSky)
         {
             for price in &mut prices {
@@ -246,7 +255,7 @@ impl Game {
                 };
             }
         }
-        let count = f64::from(self.count(building));
+        let count = f64::from(count);
         if self.challenge_active(crate::content::Challenge::Pacifism)
             && building == Building::Steamworks
             && count == 0.0

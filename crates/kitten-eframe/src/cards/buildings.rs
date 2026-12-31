@@ -1,4 +1,6 @@
-use super::{Command, add, costs, header, queue_buttons, split_row};
+use super::{
+    Command, add, add_quantity, costs, header, quantity_group_width, queue_buttons, split_row,
+};
 use crate::{icons, model::BuildingTarget, summary};
 use eframe::egui;
 use kitten_core::{
@@ -30,6 +32,14 @@ impl BuildingTarget {
             Self::Space(building) => Some(Action::BuildSpace { building, amount }),
             Self::Time(TimeUpgrade::VoidSpace(VoidUpgrade::UsedCryochambers)) => None,
             Self::Time(upgrade) => Some(Action::BuildTime { upgrade, amount }),
+        }
+    }
+
+    fn all_quantity(self, game: &Game) -> u32 {
+        match self {
+            Self::Bonfire(id) => game.building_all_quantity(id),
+            Self::Space(id) => game.space_building_all_quantity(id),
+            Self::Time(id) => game.time_upgrade_all_quantity(id),
         }
     }
 
@@ -125,19 +135,56 @@ pub(super) fn show(
         return;
     };
     let ready = target.purchase_check(game).is_ok();
-    split_row(ui, 118.0, |left, right| {
-        add(left, commands, "+1", ready, one);
+    let all_quantity = target.all_quantity(game);
+    let queued = game.queue_quantity(target.queue_target(), kitten_core::queue::QueueAmount::Fill);
+    let right_width =
+        quantity_group_width(ui, "Queue", queued).max(if target.sale(SaleAmount::All).is_some() {
+            quantity_group_width(ui, "Sell", count.max(0) as u64)
+        } else {
+            0.0
+        });
+    split_row(ui, right_width, |left, right| {
+        add_quantity(
+            left,
+            commands,
+            "+1",
+            &format!("Build 1 {title}"),
+            ready,
+            one,
+        );
         if let Some(all) = target.purchase(BuildAmount::All) {
-            add(left, commands, "+All", ready, all);
+            add_quantity(
+                left,
+                commands,
+                &format!("+{all_quantity}"),
+                &format!("Build all {all_quantity} {title}"),
+                all_quantity > 0,
+                all,
+            );
         }
         if let Some(all) = target.sale(SaleAmount::All) {
-            add(right, commands, "ALL", count > 0, all);
+            add_quantity(
+                right,
+                commands,
+                &count.max(0).to_string(),
+                &format!("Sell all {} {title}", count.max(0)),
+                count > 0,
+                all,
+            );
         }
         if let Some(one) = target.sale(SaleAmount::Count(1)) {
-            add(right, commands, "Sell 1", count > 0, one);
+            add_quantity(
+                right,
+                commands,
+                "1",
+                &format!("Sell 1 {title}"),
+                count > 0,
+                one,
+            );
+            right.label(egui::RichText::new("Sell").size(12.0));
         }
     });
-    split_row(ui, 118.0, |left, right| {
+    split_row(ui, right_width, |left, right| {
         costs(left, game, &target.prices(game));
         queue_buttons(right, game, target.queue_target(), commands);
     });

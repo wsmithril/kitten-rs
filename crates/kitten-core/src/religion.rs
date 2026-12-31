@@ -797,9 +797,17 @@ impl Game {
         }
     }
     pub fn religious_prices(&self, upgrade: ReligiousUpgrade) -> Vec<Price> {
+        self.religious_prices_at_count(upgrade, self.item_count(upgrade.purchase()) as u32)
+    }
+
+    pub(crate) fn religious_prices_at_count(
+        &self,
+        upgrade: ReligiousUpgrade,
+        count: u32,
+    ) -> Vec<Price> {
         let item = upgrade.purchase();
         let row = item.definition();
-        let count = self.item_count(item) as f64;
+        let count = f64::from(count);
         let mut prices: Vec<_> = row
             .prices
             .iter()

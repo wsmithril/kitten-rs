@@ -21,6 +21,8 @@ Default save: `$HOME/.config/kitten-rs/game.json`. Use `--save PATH` to choose a
 
 GUI shortcuts: `Ctrl/Cmd+F` searches the active column, `Alt+1–4` focuses a visible column, and `Esc` clears the focused search. The resource sidebar supports search, status filters, saved favorites, and recent inventory trends for every visible resource. Building cards show a concise base-effect summary; the event log includes the current queue item and its waiting status. Settings provides **Reduce motion** for action feedback and fading unlock markers.
 
+Related tabs show resource overviews above their cards, with capacity and inventory-history backgrounds. Click a resource row for production, consumption, and bonus or penalty details. Rates use per-second units. Resource amounts use two-decimal K/M/B/T/P notation; signed estimates show wall time to capacity or depletion. Bulk buttons display their current executable quantities, and job cards offer grouped +1/+5 and -1/-5 actions with kitten indicators.
+
 ![GUI screenshot](docs/images/gui.png)
 
 Bundled fonts, sources, and licenses:

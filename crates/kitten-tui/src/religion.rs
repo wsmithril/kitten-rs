@@ -80,7 +80,7 @@ pub fn entries(game: &Game, batch: u32) -> Vec<Entry> {
             (TransformAmount::All, "All"),
         ] {
             let count = game.transform_quantity(transform, amount);
-            entries.push(Entry{label:format!("{} {label}",transform.label()),details:format!("{count:.0} transformations\nEach: {} {} → {} {}\nCorruption: {:.8} / tick\nProgress: {:.4}%",number(price),from.label(),number(game.transform_yield(transform)),to.label(),game.corruption_rate(),game.religion.corruption_progress*100.0),action:Some(Action::ReligiousTransform{transform,amount}),ready:count>0.0&&game.amount(from)>=price*count});
+            entries.push(Entry{label:format!("{} {label}",transform.label()),details:format!("{count:.0} transformations\nEach: {} {} → {} {}\nCorruption: {:.8} /s\nProgress: {:.4}%",number(price),from.label(),number(game.transform_yield(transform)),to.label(),game.corruption_rate() * f64::from(kitten_core::TICKS_PER_SECOND),game.religion.corruption_progress*100.0),action:Some(Action::ReligiousTransform{transform,amount}),ready:count>0.0&&game.amount(from)>=price*count});
         }
     }
     if game.active(kitten_core::Building::Ziggurat) > 0

@@ -99,7 +99,7 @@ for (const [suffix,kind]of [["Max","Capacity"],["Ratio","Ratio"]]) {
 }
 rust += "_=>super::EffectKind::Other,}}}\n";
 for (const [type, owner, rows, suffixes] of [["ResourceEffect", "Resource", catalog.resources, resourceSuffixes], ["BuildingEffect", "Building", catalog.buildings, buildingSuffixes]]) {
-  rust += `#[derive(Clone, Copy, Debug)]\npub enum ${type} { ${suffixes.join(", ")} }\n`;
+  rust += `#[derive(Clone, Copy, Debug, PartialEq, Eq)]\npub enum ${type} { ${suffixes.join(", ")} }\n`;
   rust += `impl ${owner} { pub fn effect(self, effect: ${type}) -> Option<Effect> { match effect {\n`;
   for (const suffix of suffixes) {
     const matches=rows.filter(row=>effects.has(row.name+suffix)).map(row => `Self::${pascal(row.name)} => Some(Effect::${pascal(row.name + suffix)}),`);

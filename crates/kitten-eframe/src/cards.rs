@@ -1,5 +1,6 @@
 use super::{Command, information};
 use crate::{
+    formatting::number as resource_number,
     icons,
     model::{CardKind, Entry, number},
 };
@@ -76,7 +77,7 @@ pub(super) fn show(
                 add(
                     ui,
                     commands,
-                    "Feed All",
+                    &format!("Feed {}", number(game.amount(Resource::Necrocorn).floor())),
                     true,
                     Action::FeedElders(FeedAmount::All),
                 );
@@ -106,13 +107,18 @@ pub(super) fn show(
                     ("x1", TransformAmount::Count(1)),
                     ("20%", TransformAmount::Fifth),
                     ("50%", TransformAmount::Half),
-                    ("All", TransformAmount::All),
+                    ("", TransformAmount::All),
                 ] {
                     let count = game.transform_quantity(*transform, amount);
+                    let label = if matches!(amount, TransformAmount::All) {
+                        number(count)
+                    } else {
+                        label.to_owned()
+                    };
                     add(
                         ui,
                         commands,
-                        label,
+                        &label,
                         count > 0.0 && game.amount(from) >= price * count,
                         Action::ReligiousTransform {
                             transform: *transform,
@@ -124,9 +130,9 @@ pub(super) fn show(
             ui.label(format!(
                 "{} {} → {} {}",
                 from.label(),
-                number(price),
+                resource_number(price),
                 to.label(),
-                number(game.transform_yield(*transform))
+                resource_number(game.transform_yield(*transform))
             ));
         }
         CardKind::Tears => {
@@ -346,13 +352,13 @@ pub(super) fn show(
             };
             header(ui, &entry.title, &details(), status, emblem, |_| {});
             ui.horizontal_wrapped(|ui| {
-                add(ui, commands, &action_label(*action), *ready, *action);
+                add(ui, commands, &action_label(game, *action), *ready, *action);
                 if matches!(action, Action::FixCryochambers(_)) {
                     add(
                         ui,
                         commands,
-                        "Fix All",
-                        game.can_afford(&game.fix_cryochamber_prices()),
+                        &format!("Fix {}", game.fix_cryochamber_all_quantity()),
+                        game.fix_cryochamber_all_quantity() > 0,
                         Action::FixCryochambers(BuildAmount::All),
                     );
                 }
@@ -368,7 +374,7 @@ pub(super) fn show(
     }
 }
 
-fn action_label(action: Action) -> String {
+fn action_label(game: &Game, action: Action) -> String {
     match action {
         Action::Gather => "Gather".into(),
         Action::Refine => "Refine".into(),
@@ -379,8 +385,11 @@ fn action_label(action: Action) -> String {
         Action::CreateLoadout => "Save assignment".into(),
         Action::ToggleDefaultLoadouts => "Show / hide defaults".into(),
         Action::DeleteAllLoadouts => "Delete all".into(),
-        Action::BuyBlackcoin => "Buy All".into(),
-        Action::SellBlackcoin => "Sell All".into(),
+        Action::BuyBlackcoin => format!(
+            "Buy {}",
+            number(game.amount(Resource::Relic) / game.blackcoin_price())
+        ),
+        Action::SellBlackcoin => format!("Sell {}", number(game.amount(Resource::Blackcoin))),
         Action::CrashBlackcoin => "Crash".into(),
         Action::SetBlackcoinMode(_) => "Switch mode".into(),
         Action::ToggleTimeAcceleration | Action::AutoPinElders => "Toggle".into(),
@@ -388,7 +397,9 @@ fn action_label(action: Action) -> String {
             format!("Shatter x{amount}")
         }
         Action::FixCryochambers(BuildAmount::Count(amount)) => format!("Fix x{amount}"),
-        Action::FixCryochambers(BuildAmount::All) => "Fix All".into(),
+        Action::FixCryochambers(BuildAmount::All) => {
+            format!("Fix {}", game.fix_cryochamber_all_quantity())
+        }
         Action::ClaimReserves => "Reclaim".into(),
         Action::BurnParagon => "Burn paragon".into(),
         Action::Praise => "Praise".into(),
@@ -623,10 +634,10 @@ fn resource_requirements(game: &Game, prices: &[Price]) -> Vec<String> {
             }
             let mut text = format!(
                 "Missing {} {} (have {}; need {}).",
-                number(price.amount - available),
+                resource_number(price.amount - available),
                 price.resource.label(),
-                number(available),
-                number(price.amount)
+                resource_number(available),
+                resource_number(price.amount)
             );
             if let Some(capacity) = game
                 .capacity(price.resource)
@@ -634,8 +645,8 @@ fn resource_requirements(game: &Game, prices: &[Price]) -> Vec<String> {
             {
                 text.push_str(&format!(
                     " Storage capacity {} is below the required {}.",
-                    number(capacity),
-                    number(price.amount)
+                    resource_number(capacity),
+                    resource_number(price.amount)
                 ));
             }
             Some(text)
@@ -726,6 +737,19 @@ fn religion(
     let count = game.item_count(upgrade.purchase());
     let repeatable = game.religious_upgrade_repeatable(upgrade);
     let prices = game.religious_prices(upgrade);
+    let quantity = game.religious_upgrade_all_quantity(upgrade);
+    let sellable = if let kitten_core::ReligiousUpgrade::Sun(id) = upgrade {
+        if game.religion.repeatable.contains(id) {
+            count.saturating_sub(1).max(0) as u64
+        } else {
+            0
+        }
+    } else {
+        0
+    };
+    let queued = game.queue_quantity(QueueTarget::Purchase(upgrade.purchase()), QueueAmount::Fill);
+    let right_width =
+        quantity_group_width(ui, "Sell", sellable).max(quantity_group_width(ui, "Queue", queued));
     header(
         ui,
         &entry.title,
@@ -734,23 +758,25 @@ fn religion(
         None,
         |_| {},
     );
-    split_row(ui, 110.0, |left, right| {
-        add(
+    split_row(ui, right_width, |left, right| {
+        add_quantity(
             left,
             commands,
             "+1",
-            (repeatable || count == 0) && game.can_afford(&prices),
+            &format!("Purchase 1 {}", entry.title),
+            quantity > 0,
             Action::BuyReligious {
                 upgrade,
                 amount: BuildAmount::Count(1),
             },
         );
         if repeatable {
-            add(
+            add_quantity(
                 left,
                 commands,
-                "+All",
-                true,
+                &format!("+{quantity}"),
+                &format!("Purchase all {quantity} {}", entry.title),
+                quantity > 0,
                 Action::BuyReligious {
                     upgrade,
                     amount: BuildAmount::All,
@@ -758,29 +784,32 @@ fn religion(
             );
         }
         if let kitten_core::ReligiousUpgrade::Sun(id) = upgrade {
-            add(
+            add_quantity(
                 right,
                 commands,
-                "ALL",
-                count > 1,
+                &sellable.to_string(),
+                &format!("Sell all {sellable} {}", entry.title),
+                sellable > 0,
                 Action::SellReligious {
                     upgrade: id,
                     amount: SaleAmount::All,
                 },
             );
-            add(
+            add_quantity(
                 right,
                 commands,
-                "Sell 1",
-                count > 1,
+                "1",
+                &format!("Sell 1 {}", entry.title),
+                sellable > 0,
                 Action::SellReligious {
                     upgrade: id,
                     amount: SaleAmount::Count(1),
                 },
             );
+            right.label(RichText::new("Sell").size(12.0));
         }
     });
-    split_row(ui, 124.0, |left, right| {
+    split_row(ui, right_width, |left, right| {
         costs(left, game, &prices);
         queue_buttons(
             right,
@@ -828,14 +857,19 @@ fn trade(ui: &mut egui::Ui, game: &Game, entry: &Entry, race: Race, commands: &m
             ("x100", TradeAmount::Count(100)),
             ("20%", TradeAmount::Fifth),
             ("50%", TradeAmount::Half),
-            ("All", TradeAmount::All),
+            ("", TradeAmount::All),
         ] {
             let count = game.trade_quantity(race, amount);
+            let label = if matches!(amount, TradeAmount::All) {
+                number(count)
+            } else {
+                label.to_owned()
+            };
             let ready = count > 0.0
                 && prices
                     .iter()
                     .all(|price| game.amount(price.resource) >= price.amount * count);
-            add(ui, commands, label, ready, Action::Trade { race, amount });
+            add(ui, commands, &label, ready, Action::Trade { race, amount });
         }
     });
     costs(ui, game, &prices);
@@ -844,6 +878,7 @@ fn trade(ui: &mut egui::Ui, game: &Game, entry: &Entry, race: Race, commands: &m
         .filter(|nation| game.embassy_available(*nation))
     {
         let prices = game.embassy_prices(nation);
+        let quantity = game.embassy_all_quantity(nation);
         split_row(ui, 124.0, |left, right| {
             add(
                 left,
@@ -858,8 +893,8 @@ fn trade(ui: &mut egui::Ui, game: &Game, entry: &Entry, race: Race, commands: &m
             add(
                 left,
                 commands,
-                "+All",
-                game.can_afford(&prices),
+                &format!("+{quantity}"),
+                quantity > 0,
                 Action::BuildEmbassy {
                     nation,
                     amount: BuildAmount::All,
@@ -957,7 +992,23 @@ fn header(
             .x
             .min(ui.available_width() * 0.5)
     };
-    split_row(ui, width, |left, right| {
+    header_with_status(ui, title, details, width, emblem, extras, |right| {
+        if !status.is_empty() {
+            right.add(egui::Label::new(icons::strong(status)).wrap());
+        }
+    });
+}
+
+fn header_with_status(
+    ui: &mut egui::Ui,
+    title: &str,
+    details: &str,
+    status_width: f32,
+    emblem: Option<icons::Emblem>,
+    extras: impl FnOnce(&mut egui::Ui),
+    status: impl FnOnce(&mut egui::Ui),
+) {
+    split_row(ui, status_width, |left, right| {
         left.set_row_height(24.0);
         right.set_height(24.0);
         if let Some(emblem) = emblem {
@@ -966,9 +1017,7 @@ fn header(
         left.add(egui::Label::new(icons::strong(title)).wrap());
         information(left, details);
         extras(left);
-        if !status.is_empty() {
-            right.add(egui::Label::new(icons::strong(status)).wrap());
-        }
+        status(right);
     });
 }
 
@@ -1032,6 +1081,47 @@ fn controls(
 }
 
 fn add(ui: &mut egui::Ui, commands: &mut Vec<Command>, label: &str, enabled: bool, action: Action) {
+    add_described(ui, commands, label, label, enabled, action, false);
+}
+
+fn add_quantity(
+    ui: &mut egui::Ui,
+    commands: &mut Vec<Command>,
+    label: &str,
+    description: &str,
+    enabled: bool,
+    action: Action,
+) {
+    add_described(ui, commands, label, description, enabled, action, true);
+}
+
+fn quantity_group_width(ui: &egui::Ui, label: &str, count: u64) -> f32 {
+    let text_width = |text: String| {
+        ui.painter()
+            .layout_no_wrap(
+                text,
+                egui::FontId::monospace(12.0),
+                ui.visuals().text_color(),
+            )
+            .size()
+            .x
+    };
+    text_width(label.to_owned())
+        + text_width("1".to_owned())
+        + text_width(count.to_string())
+        + ui.spacing().button_padding.x * 4.0
+        + ui.spacing().item_spacing.x * 2.0
+}
+
+fn add_described(
+    ui: &mut egui::Ui,
+    commands: &mut Vec<Command>,
+    label: &str,
+    description: &str,
+    enabled: bool,
+    action: Action,
+    quantity: bool,
+) {
     let primary = matches!(
         action,
         Action::Gather
@@ -1059,14 +1149,24 @@ fn add(ui: &mut egui::Ui, commands: &mut Vec<Command>, label: &str, enabled: boo
             }
     );
     let palette = crate::theme::palette(ui);
+    let text = if quantity {
+        RichText::new(label).size(12.0)
+    } else {
+        RichText::new(label)
+    };
     let button = if primary {
-        Button::new(RichText::new(label).color(palette.on_primary))
+        Button::new(text.color(palette.on_primary))
             .fill(palette.primary)
             .stroke(egui::Stroke::new(1.0_f32, palette.primary))
     } else {
-        Button::new(label)
+        Button::new(text)
     };
-    let response = ui.add_enabled(enabled, button);
+    let response = ui
+        .push_id(format!("{action:?}"), |ui| ui.add_enabled(enabled, button))
+        .inner;
+    response.widget_info(|| {
+        egui::WidgetInfo::labeled(egui::WidgetType::Button, response.enabled(), description)
+    });
     if response.has_focus() {
         ui.painter().rect_stroke(
             response.rect.expand(2.0),
@@ -1090,7 +1190,11 @@ fn costs(ui: &mut egui::Ui, game: &Game, prices: &[Price]) {
         for (ui, price) in columns.iter_mut().zip(prices) {
             let width = ui.available_width();
             let color = icons::resource(price.resource).color;
-            let label = format!("{} {}", price.resource.label(), number(price.amount));
+            let label = format!(
+                "{} {}",
+                price.resource.label(),
+                resource_number(price.amount)
+            );
             let available = game.amount(price.resource);
             let progress = if price.amount > 0.0 {
                 (available / price.amount).clamp(0.0, 1.0) as f32
@@ -1111,7 +1215,7 @@ fn costs(ui: &mut egui::Ui, game: &Game, prices: &[Price]) {
                     ui.is_enabled(),
                     format!(
                         "{label}; available {}; {:.0}%",
-                        number(available),
+                        resource_number(available),
                         progress * 100.0
                     ),
                 )
@@ -1133,43 +1237,51 @@ fn queue_buttons(ui: &mut egui::Ui, game: &Game, target: QueueTarget, commands: 
     if !game.queue_options().contains(&target) {
         return;
     }
-    let enabled = game.queue.len() < game.queue.capacity;
+    let remaining = game.queue_quantity(target, QueueAmount::Fill);
+    let enabled = remaining > 0;
+    let title = target.label(game);
     if ui.layout().main_dir() == egui::Direction::RightToLeft {
-        add(
+        add_quantity(
             ui,
             commands,
-            "all",
+            &remaining.to_string(),
+            &format!("Fill queue with {remaining} {title}"),
             enabled,
             Action::Enqueue {
                 target,
                 amount: QueueAmount::Fill,
             },
         );
-        add(
+        add_quantity(
             ui,
             commands,
-            "Queue 1",
+            "1",
+            &format!("Queue 1 {title}"),
             enabled,
             Action::Enqueue {
                 target,
                 amount: QueueAmount::Count(1),
             },
         );
+        ui.label(RichText::new("Queue").size(12.0));
     } else {
-        add(
+        ui.label(RichText::new("Queue").size(12.0));
+        add_quantity(
             ui,
             commands,
-            "Queue 1",
+            "1",
+            &format!("Queue 1 {title}"),
             enabled,
             Action::Enqueue {
                 target,
                 amount: QueueAmount::Count(1),
             },
         );
-        add(
+        add_quantity(
             ui,
             commands,
-            "all",
+            &remaining.to_string(),
+            &format!("Fill queue with {remaining} {title}"),
             enabled,
             Action::Enqueue {
                 target,
@@ -1233,8 +1345,8 @@ mod tests {
         }];
         let before = game.clone();
         let requirements = resource_requirements(&game, &prices).join("\n");
-        assert!(requirements.contains("Missing 80 wood"));
-        assert!(requirements.contains("Storage capacity 30"));
+        assert!(requirements.contains("Missing 80.00 wood"));
+        assert!(requirements.contains("Storage capacity 30.00"));
         assert_eq!(game, before);
         game.resources[Resource::Wood].amount = 120.0;
         assert!(resource_requirements(&game, &prices).is_empty());
@@ -1509,11 +1621,11 @@ mod tests {
                 ));
             }
             let output = output.unwrap();
-            let text_rect = |label: &str| {
+            let text_rects = |label: &str| {
                 output
                     .shapes
                     .iter()
-                    .find_map(|shape| {
+                    .filter_map(|shape| {
                         if let egui::epaint::Shape::Text(text) = &shape.shape
                             && text.galley.job.text == label
                         {
@@ -1531,18 +1643,27 @@ mod tests {
                             None
                         }
                     })
-                    .unwrap_or_else(|| panic!("{label} missing at {width}"))
+                    .collect::<Vec<_>>()
             };
-            let quantity = text_rect("11");
-            let buy = text_rect("+All");
-            let sell = text_rect("Sell 1");
-            let sell_all = text_rect("ALL");
-            let queue = text_rect("Queue 1");
-            let queue_all = text_rect("all");
-            assert!(quantity.left() > text_rect("Library").right());
-            assert!(buy.right() < sell.left(), "buttons overlap at {width}");
-            assert!(sell.right() < sell_all.left());
-            assert!(queue.right() < queue_all.left());
+            let quantity = text_rects("11")[0];
+            let buy = text_rects(&format!(
+                "+{}",
+                game.building_all_quantity(Building::Library)
+            ))[0];
+            let ones = text_rects("1");
+            let sell = ones[0];
+            let sell_all = text_rects("11")[1];
+            let queue = ones[1];
+            let queue_all = text_rects("30")[0];
+            let sell_label = text_rects("Sell")[0];
+            let queue_label = text_rects("Queue")[0];
+            assert!(quantity.left() > text_rects("Library")[0].right());
+            assert!(
+                buy.right() < sell_label.left(),
+                "buttons overlap at {width}"
+            );
+            assert!(sell_label.right() < sell.left() && sell.right() < sell_all.left());
+            assert!(queue_label.right() < queue.left() && queue.right() < queue_all.left());
             assert!(sell.top() > quantity.top());
             assert!(queue.top() > sell.top());
             for right in [quantity.right(), sell_all.right(), queue_all.right()] {
@@ -1555,6 +1676,112 @@ mod tests {
                     "right alignment at {width}"
                 );
             }
+        }
+    }
+
+    #[test]
+    fn repeated_numeric_labels_keep_sale_and_queue_actions_distinct() {
+        let ctx = egui::Context::default();
+        icons::configure_fonts(&ctx);
+        let mut game = Game::default();
+        game.buildings[Building::Library].unlocked = true;
+        game.buildings[Building::Library].count = 1;
+        game.buildings[Building::Library].active = 1;
+        game.queue.sources.insert(QueueSource::Buildings);
+        game.queue.capacity = 1;
+        let entry = Entry {
+            title: "Library".into(),
+            details: String::new(),
+            kind: CardKind::Building(BuildingTarget::Bonfire(Building::Library)),
+        };
+        let mut commands = Vec::new();
+        let draw = |commands: &mut Vec<Command>, events| {
+            ctx.run(
+                egui::RawInput {
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        egui::vec2(420.0, 700.0),
+                    )),
+                    events,
+                    ..Default::default()
+                },
+                |ctx| {
+                    egui::CentralPanel::default().show(ctx, |ui| {
+                        show(ui, &game, 1, &entry, commands);
+                    });
+                },
+            )
+        };
+        draw(&mut commands, Vec::new());
+        let output = draw(&mut commands, Vec::new());
+        let mut ones = output
+            .shapes
+            .iter()
+            .filter_map(|shape| {
+                if let egui::Shape::Text(text) = &shape.shape
+                    && text.galley.text() == "1"
+                {
+                    Some(egui::Rect::from_min_size(text.pos, text.galley.size()))
+                } else {
+                    None
+                }
+            })
+            .collect::<Vec<_>>();
+        ones.sort_by(|left, right| {
+            left.top()
+                .total_cmp(&right.top())
+                .then_with(|| left.left().total_cmp(&right.left()))
+        });
+        assert_eq!(ones.len(), 5);
+        for (index, expected) in [
+            (1, "sale-one"),
+            (2, "sale-all"),
+            (3, "queue-one"),
+            (4, "queue-fill"),
+        ] {
+            let pos = ones[index].center();
+            draw(&mut commands, vec![egui::Event::PointerMoved(pos)]);
+            draw(
+                &mut commands,
+                [true, false]
+                    .map(|pressed| egui::Event::PointerButton {
+                        pos,
+                        button: egui::PointerButton::Primary,
+                        pressed,
+                        modifiers: egui::Modifiers::NONE,
+                    })
+                    .to_vec(),
+            );
+            let valid = matches!(
+                (expected, commands.as_slice()),
+                (
+                    "sale-one",
+                    [Command::Action(Action::SellBatch {
+                        building: Building::Library,
+                        amount: SaleAmount::Count(1),
+                    }),],
+                ) | (
+                    "sale-all",
+                    [Command::Action(Action::SellBatch {
+                        building: Building::Library,
+                        amount: SaleAmount::All,
+                    }),],
+                ) | (
+                    "queue-one",
+                    [Command::Action(Action::Enqueue {
+                        target: QueueTarget::Building(Building::Library),
+                        amount: QueueAmount::Count(1),
+                    }),],
+                ) | (
+                    "queue-fill",
+                    [Command::Action(Action::Enqueue {
+                        target: QueueTarget::Building(Building::Library),
+                        amount: QueueAmount::Fill,
+                    }),],
+                )
+            );
+            assert!(valid, "{expected} dispatch");
+            commands.clear();
         }
     }
 }

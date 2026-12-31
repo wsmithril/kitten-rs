@@ -443,6 +443,10 @@ impl Game {
         };
     }
     pub fn embassy_prices(&self, nation: EmbassyNation) -> Vec<Price> {
+        self.embassy_prices_at_level(nation, self.diplomacy.embassy_level(nation))
+    }
+
+    pub(crate) fn embassy_prices_at_level(&self, nation: EmbassyNation, level: u32) -> Vec<Price> {
         nation
             .race()
             .definition()
@@ -452,10 +456,7 @@ impl Game {
                 resource: price.resource,
                 amount: price.amount
                     * (1.0 - self.effect(Effect::EmbassyCostReduction))
-                    * 1.15_f64.powf(
-                        f64::from(self.diplomacy.embassy_level(nation))
-                            + self.effect(Effect::EmbassyFakeBought),
-                    ),
+                    * 1.15_f64.powf(f64::from(level) + self.effect(Effect::EmbassyFakeBought)),
             })
             .collect()
     }

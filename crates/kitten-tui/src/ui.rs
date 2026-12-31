@@ -417,9 +417,9 @@ fn confirmation(app: &App) -> Option<(&'static str, String)> {
         Overlay::ConfirmCraft { craft, .. } => (
             " Refine all catnip ",
             format!(
-                "Craft all {}?\n\nCatnip supplies may not last through winter.\nCached food estimate: {:.3} catnip / tick",
+                "Craft all {}?\n\nCatnip supplies may not last through winter.\nCached food estimate: {:.3} catnip /s",
                 craft.resource().label(),
-                game.village.food_advisor_rate
+                game.village.food_advisor_rate * f64::from(TICKS_PER_SECOND)
             ),
         ),
         Overlay::ConfirmHousing { building, queued } => (
@@ -689,6 +689,22 @@ mod tests {
     use crate::app::Preferences;
     use kitten_core::Game;
     use ratatui::{Terminal, backend::TestBackend};
+
+    #[test]
+    fn cached_food_confirmation_displays_per_second() {
+        let mut game = Game::default();
+        game.village.food_advisor_rate = -1.25;
+        let mut app = App::new(game, Preferences::default());
+        app.overlay = Some(Overlay::ConfirmCraft {
+            craft: kitten_core::content::Craft::Wood,
+            amount: kitten_core::CraftAmount::All,
+        });
+        let (_, text) = confirmation(&app).unwrap();
+        assert!(
+            text.contains("Cached food estimate: -6.250 catnip /s"),
+            "{text}"
+        );
+    }
 
     #[test]
     fn temporal_paradox_days_keep_their_sign_in_the_calendar() {

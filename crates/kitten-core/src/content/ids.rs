@@ -5278,7 +5278,7 @@ impl Effect {
         }
     }
 }
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ResourceEffect {
     Max,
     MaxRatio,
@@ -5480,7 +5480,7 @@ impl Resource {
         }
     }
 }
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum BuildingEffect {
     PriceRatio,
     FakeBought,
